@@ -325,17 +325,20 @@
     }
 
     /**
-     * 值使门落宫：从旬首本宫（地盘旬首六仪宫）起，按「时支与旬首地支的差值」顺(阳)/逆(阴)移动。
-     * 步数必须用「时支序数 − 旬首地支序数」(0..11)，不能用「时支绝对序数 − 1」，
-     * 否则只对甲子旬正确，甲戌/甲申/甲午/甲辰/甲寅旬（含其甲X时）会整体错位。
-     * 例：甲戌时（甲戌旬，旬首地支=戌）→ 时支戌与旬首戌差 0 → 值使仍落旬首宫。
+     * 值使门落宫（转盘口径）：从旬首宫起，按八卦八宫环序移动。
+     * 八卦环序 = {坎0, 艮7, 震2, 巽3, 离8, 坤1, 兑6, 乾5}，跳过中宫。
+     * 步数 = (时支 − 旬首地支 + 12) % 12；中宫寄坤二。
      */
     function getZhiShiPalace(xunShouPalace, xunShou, timeZhi, isYangDun) {
         const zhiIndex = DIZHI.indexOf(timeZhi);
         const shouZhiIndex = DIZHI.indexOf(xunShou.charAt(1));
         const steps = (zhiIndex - shouZhiIndex + 12) % 12;
-        if (isYangDun) return (xunShouPalace + steps) % 9;
-        return ((xunShouPalace - steps) % 9 + 9) % 9;
+        const ring = [0, 7, 2, 3, 8, 1, 6, 5]; // 八卦八宫环序
+        const seat = xunShouPalace === 4 ? 1 : xunShouPalace; // 中宫寄坤二
+        let pos = 0;
+        for (let k = 0; k < 8; k++) if (ring[k] === seat) { pos = k; break; }
+        const target = isYangDun ? (pos + steps) % 8 : ((pos - steps) % 8 + 8) % 8;
+        return ring[target];
     }
 
     /**
@@ -359,68 +362,77 @@
 
     /* ===================== 九星 / 八门 / 八神 ===================== */
     function arrangeNineStarsStandard(zhiFuStar, zhiFuPalace, isYangDun) {
+        // 转盘口径：八卦环序旋转八星，天禽固定中宫
+        const ring = [0, 7, 2, 3, 8, 1, 6, 5]; // 坎 艮 震 巽 离 坤 兑 乾
+        const ringStars = ['天蓬', '天任', '天冲', '天辅', '天英', '天芮', '天柱', '天心'];
+        let starPos = ringStars.indexOf(zhiFuStar);
+        if (starPos < 0) starPos = 5; // 天禽随天芮（ringStars[5] = 天芮）
+        const ringPosOf = (palace) => {
+            const seat = palace === 4 ? 1 : palace;
+            for (let k = 0; k < 8; k++) if (ring[k] === seat) return k;
+            return 0;
+        };
+        const offset = (ringPosOf(zhiFuPalace) - starPos + 8) % 8;
         const result = new Array(9);
-        const jiuxingOrder = ['天蓬', '天芮', '天冲', '天辅', '天禽', '天心', '天柱', '天任', '天英'];
-        let zhiFuIndex = jiuxingOrder.indexOf(zhiFuStar);
-        if (zhiFuIndex < 0) zhiFuIndex = 0;
-        for (let i = 0; i < 9; i++) {
-            const pos = isYangDun ? (zhiFuPalace + i) % 9 : (zhiFuPalace - i + 9) % 9;
-            result[pos] = jiuxingOrder[(zhiFuIndex + i) % 9];
-        }
+        for (let k = 0; k < 8; k++) result[ring[k]] = ringStars[(k - offset + 8) % 8];
+        result[4] = '天禽'; // 天禽固定中宫
         return result;
     }
 
     function arrangeEightDoorsStandard(zhiShiDoor, zhiShiPalace, isYangDun) {
+        // 转盘口径：八卦环序旋转八门，中宫为空
+        const ring = [0, 7, 2, 3, 8, 1, 6, 5]; // 坎 艮 震 巽 离 坤 兑 乾
+        const ringDoors = ['休', '生', '伤', '杜', '景', '死', '惊', '开'];
+        let doorPos = ringDoors.indexOf(zhiShiDoor);
+        if (doorPos < 0) doorPos = 0;
+        const ringPosOf = (palace) => {
+            const seat = palace === 4 ? 1 : palace;
+            for (let k = 0; k < 8; k++) if (ring[k] === seat) return k;
+            return 0;
+        };
+        const offset = (ringPosOf(zhiShiPalace) - doorPos + 8) % 8;
         const result = new Array(9);
-        const bamenOrder = ['休', '生', '伤', '杜', '景', '死', '惊', '开'];
-        let zhiShiIndex = bamenOrder.indexOf(zhiShiDoor);
-        if (zhiShiIndex < 0) zhiShiIndex = 0;
-        let currentDoorIndex = zhiShiIndex;
-        for (let i = 0; i < 9; i++) {
-            const pos = isYangDun ? (zhiShiPalace + i) % 9 : (zhiShiPalace - i + 9) % 9;
-            if (pos === 4) {
-                result[pos] = '';
-            } else {
-                result[pos] = bamenOrder[currentDoorIndex];
-                currentDoorIndex = (currentDoorIndex + 1) % 8;
-            }
-        }
+        for (let k = 0; k < 8; k++) result[ring[k]] = ringDoors[(k - offset + 8) % 8];
+        result[4] = ''; // 中宫无门
         return result;
     }
 
     /**
-     * 排天盘三奇六仪：天盘随地盘整体旋转，使「旬首六仪」（值符星原本携带之干）落值符宫。
-     * 例：阳遁一局己巳时，旬首甲子(戊)原在坎，值符落坤 → 天盘坤宫为戊，而非时干己。
+     * 转盘口径排天盘三奇六仪：地盘八宫整体旋转，使「旬首六仪」落「值符落宫」。
+     * 旋转按八卦八宫环序进行，中宫干不随盘旋转。
      */
     function arrangeTianPanTianGanStandard(diPan, xunShouGan, zhiFuPalace, isYangDun) {
+        const ring = [0, 7, 2, 3, 8, 1, 6, 5]; // 坎 艮 震 巽 离 坤 兑 乾
+        const diRing = ring.map(k => diPan[k]); // 地盘在八卦环序中的 8 个干
+        let ganPos = 5; // 默认坤（若旬首六仪在中宫）
+        for (let k = 0; k < 8; k++) if (diRing[k] === xunShouGan) { ganPos = k; break; }
+        const ringPosOf = (palace) => {
+            const seat = palace === 4 ? 1 : palace;
+            for (let k = 0; k < 8; k++) if (ring[k] === seat) return k;
+            return 0;
+        };
+        const offset = (ringPosOf(zhiFuPalace) - ganPos + 8) % 8;
         const result = new Array(9);
-        const order = ['戊', '己', '庚', '辛', '壬', '癸', '丁', '丙', '乙'];
-        let startIdx = order.indexOf(xunShouGan);
-        if (startIdx < 0) startIdx = 0;
-        for (let i = 0; i < 9; i++) {
-            const pos = isYangDun ? (zhiFuPalace + i) % 9 : (zhiFuPalace - i + 9) % 9;
-            result[pos] = order[(startIdx + i) % 9];
-        }
+        for (let k = 0; k < 8; k++) result[ring[k]] = diRing[(k - offset + 8) % 8];
+        result[4] = diPan[4]; // 中宫干不旋转
         return result;
     }
 
     function arrangeEightGodsStandard(zhiFuPalace, isYangDun) {
+        // 转盘口径：八卦环序顺/逆布，跳过中宫
         const result = new Array(9);
+        const ring = [0, 7, 2, 3, 8, 1, 6, 5]; // 坎 艮 震 巽 离 坤 兑 乾
         const yangShenOrder = ['值符', '螣蛇', '太阴', '六合', '白虎', '玄武', '九地', '九天'];
         const yinShenOrder = ['值符', '九天', '九地', '玄武', '白虎', '六合', '太阴', '螣蛇'];
         const bashenOrder = isYangDun ? yangShenOrder : yinShenOrder;
-        if (isYangDun) {
-            let cur = 0, pos = zhiFuPalace;
-            while (cur < 8) {
-                if (pos !== 4) { result[pos] = bashenOrder[cur]; cur++; }
-                pos = (pos + 1) % 9;
-            }
-        } else {
-            let cur = 0, pos = zhiFuPalace;
-            while (cur < 8) {
-                if (pos !== 4) { result[pos] = bashenOrder[cur]; cur++; }
-                pos = (pos - 1 + 9) % 9;
-            }
+
+        const seat = zhiFuPalace === 4 ? 1 : zhiFuPalace; // 中宫寄坤
+        let ringIdx = 0;
+        for (let k = 0; k < 8; k++) if (ring[k] === seat) { ringIdx = k; break; }
+
+        for (let i = 0; i < 8; i++) {
+            result[ring[ringIdx]] = bashenOrder[i];
+            ringIdx = isYangDun ? (ringIdx + 1) % 8 : (ringIdx - 1 + 8) % 8;
         }
         result[4] = '';
         return result;

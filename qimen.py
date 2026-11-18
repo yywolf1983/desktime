@@ -387,26 +387,36 @@ class QiMenDunJia:
         return xunshou_zhishi_map.get(xunshou, "休")
 
     def pai_tianpan(self, xunshou_gan, zhifu_pos, yinyang):
-        """排天盘三奇六仪（移植自Java版 arrangeTianPanTianGanStandard）
-        天盘随地盘整体旋转，使'旬首六仪'（值符星原本携带之干）落值符宫。
         """
-        tianpan_order = ["戊", "己", "庚", "辛", "壬", "癸", "丁", "丙", "乙"]
-        tianpan = [""] * 9
+        转盘口径排天盘三奇六仪（移植自Java arrangeTianPanTianGanStandard）：
+        天盘 = 地盘八宫整体旋转，使「旬首六仪」落「值符落宫」
+        旋转按八卦八宫环序进行，中宫干不随盘旋转
+        """
+        ring = [0, 7, 2, 3, 8, 1, 6, 5]  # 坎 艮 震 巽 离 坤 兑 乾
 
-        # 旬首六仪在天盘顺序中的位置
-        start_idx = 0
-        for i in range(9):
-            if tianpan_order[i] == xunshou_gan:
-                start_idx = i
+        # 地盘在八卦环序中的 8 个干
+        di_ring = [self.dipan[ring[k]] for k in range(8)]
+
+        # 旬首六仪在八卦环序中的位置（若在中宫寄坤二宫，默认坤）
+        gan_pos = 5  # ring[5] = 坤
+        for k in range(8):
+            if di_ring[k] == xunshou_gan:
+                gan_pos = k
                 break
 
-        if yinyang == '阳':
-            for i in range(9):
-                tianpan[(zhifu_pos + i) % 9] = tianpan_order[(start_idx + i) % 9]
-        else:
-            for i in range(9):
-                tianpan[(zhifu_pos - i + 9) % 9] = tianpan_order[(start_idx + i) % 9]
+        # 值符落宫在八卦环序中的位置
+        def ring_pos_of(palace):
+            seat = 1 if palace == 4 else palace
+            for k in range(8):
+                if ring[k] == seat:
+                    return k
+            return 0
 
+        offset = (ring_pos_of(zhifu_pos) - gan_pos + 8) % 8
+        tianpan = [""] * 9
+        for k in range(8):
+            tianpan[ring[k]] = di_ring[(k - offset + 8) % 8]
+        tianpan[4] = self.dipan[4]  # 中宫干不旋转
         return tianpan
     
     def pai_pan(self):
@@ -495,115 +505,108 @@ class QiMenDunJia:
         }
     
     def pai_bamen(self, yinyang):
-        """排八门：从值使位置开始，按八门顺序排布
-        传统规则：
-        - 八门顺序：休生伤杜景死惊开
-        - 值使门落在值使落宫位置
-        - 阳遁顺时针排布，阴遁逆时针排布
-        - 八门不入中五宫（中五宫寄坤二宫）
         """
+        转盘口径排八门（移植自Java arrangeEightDoorsStandard）：
+        1. 八门相对次序固定：休(坎)、生(艮)、伤(震)、杜(巽)、景(离)、死(坤)、惊(兑)、开(乾)
+        2. 整体旋转使「值使门」落「值使落宫」
+        3. 按八卦八宫环序进行（跳过中宫），中宫为空
+        4. 阴阳遁已体现在值使落宫，不再额外反向
+        """
+        ring = [0, 7, 2, 3, 8, 1, 6, 5]  # 坎 艮 震 巽 离 坤 兑 乾
+        ring_doors = ["休", "生", "伤", "杜", "景", "死", "惊", "开"]
+
+        zhishi = self.zhishi
+        zhishi_pos = self.zhishi_pos
+
+        # 找值使门在八卦环序中的位置
+        door_pos = 0
+        for k in range(8):
+            if ring_doors[k] == zhishi:
+                door_pos = k
+                break
+
+        # 八卦环序中位置查找
+        def ring_pos_of(palace):
+            seat = 1 if palace == 4 else palace
+            for k in range(8):
+                if ring[k] == seat:
+                    return k
+            return 0
+
+        offset = (ring_pos_of(zhishi_pos) - door_pos + 8) % 8
         bamen = [""] * 9
-        
-        if not hasattr(self, 'zhishi') or self.zhishi is None:
-            return bamen
-        
-        # 八门顺序（永远按此顺序）
-        bamen_order = ["休", "生", "伤", "杜", "景", "死", "惊", "开"]
-        
-        # 值使在八门中的索引
-        try:
-            zhishi_idx = bamen_order.index(self.zhishi)
-        except ValueError:
-            zhishi_idx = 0
-        
-        # 值使落宫位置（已在determine_zhifu_zhishi中计算）
-        start_pos = getattr(self, 'zhishi_pos', 0)
-        
-        # 从值使位置开始排八门
-        # 阳遁顺时针，阴遁逆时针
-        if yinyang == '阳':
-            direction = 1
-        else:
-            direction = -1
-        
-        # 当前要放置的门索引
-        current_bamen_idx = zhishi_idx
-        
-        # 从起始位置开始，按方向遍历九宫
-        for i in range(9):
-            pos = (start_pos + i * direction) % 9
-            
-            if pos == 4:  # 跳过中五宫
-                continue
-            
-            bamen[pos] = bamen_order[current_bamen_idx]
-            current_bamen_idx = (current_bamen_idx + 1) % 8
-        
+        for k in range(8):
+            bamen[ring[k]] = ring_doors[(k - offset + 8) % 8]
+        bamen[4] = ""  # 中宫无门
         return bamen
 
     def pai_jiuxing(self, ju, yinyang):
-        """排九星：值符落宫起，九星依次分布
-        传统规则：
-        - 九星原始宫位：天蓬(坎一)、天芮(坤二)、天冲(震三)、天辅(巽四)、
-          天禽(中五)、天心(乾六)、天柱(兑七)、天任(艮八)、天英(离九)
-        - 值符星落在值符落宫（时干在地盘的宫位）
-        - 其他八星按九宫顺序依次填入
-        - 阳遁顺时针排列，阴遁逆时针排列
         """
-        jiuxing_original = ["天蓬", "天芮", "天冲", "天辅", "天禽", "天心", "天柱", "天任", "天英"]
-        jiuxing = [""] * 9
+        转盘口径排九星（移植自Java arrangeNineStarsStandard）：
+        1. 九星相对次序固定（坎蓬、艮任、震冲、巽辅、离英、坤芮、兑柱、乾心）
+        2. 天禽星固定居中宫（寄坤随天芮，但本身不落坤）
+        3. 旋转使「值符星」落「值符落宫」；旋转按八卦八宫环序进行
+        4. 阴阳遁已体现在值符落宫，不再额外反向
+        """
+        ring = [0, 7, 2, 3, 8, 1, 6, 5]  # 坎 艮 震 巽 离 坤 兑 乾
+        ring_stars = ["天蓬", "天任", "天冲", "天辅", "天英", "天芮", "天柱", "天心"]
 
         zhifu = self.zhifu
         zhifu_pos = self.zhifu_pos
 
-        zhifu_idx = jiuxing_original.index(zhifu)
+        # 找值符星在八卦环序中的位置
+        star_pos = 0
+        for k in range(8):
+            if ring_stars[k] == zhifu:
+                star_pos = k
+                break
+        # 天禽随天芮旋转
+        if zhifu == "天禽":
+            star_pos = 5  # 天芮在 ring_stars[5]
 
-        direction = 1 if yinyang == '阳' else -1
+        # 八卦环序中天盘起始位置
+        def ring_pos_of(palace):
+            seat = 1 if palace == 4 else palace
+            for k in range(8):
+                if ring[k] == seat:
+                    return k
+            return 0
 
-        # 以值符落宫为起点，按方向依次放置九星
-        # 九星顺序保持不变，只是位置按方向旋转
-        for i in range(9):
-            if yinyang == '阳':
-                # 阳遁顺时针：值符星在zhifu_pos，然后依次向右
-                pos = (zhifu_pos + i) % 9
-                jiuxing[pos] = jiuxing_original[(zhifu_idx + i) % 9]
-            else:
-                # 阴遁逆时针：值符星在zhifu_pos，然后依次向左
-                pos = (zhifu_pos - i) % 9
-                jiuxing[pos] = jiuxing_original[(zhifu_idx + i) % 9]
-
+        offset = (ring_pos_of(zhifu_pos) - star_pos + 8) % 8
+        jiuxing = [""] * 9
+        for k in range(8):
+            jiuxing[ring[k]] = ring_stars[(k - offset + 8) % 8]
+        jiuxing[4] = "天禽"  # 天禽固定中宫
         return jiuxing
     
     def pai_bashen(self, yinyang):
-        """排八神（移植自Java版 arrangeEightGodsStandard）
+        """排八神（转盘口径，移植自Java arrangeEightGodsStandard）
         阳遁八神顺序：值符→螣蛇→太阴→六合→白虎→玄武→九地→九天
         阴遁八神顺序：值符→九天→九地→玄武→白虎→六合→太阴→螣蛇（逆转）
-        从值符落宫开始排布，不入中五宫。
+        从值符落宫起，按八卦八宫环序顺/逆布，不入中宫。
         """
         yang_shen_order = ["值符", "螣蛇", "太阴", "六合", "白虎", "玄武", "九地", "九天"]
         yin_shen_order  = ["值符", "九天", "九地", "玄武", "白虎", "六合", "太阴", "螣蛇"]
         bashen_order = yang_shen_order if yinyang == '阳' else yin_shen_order
         bashen = [""] * 9
 
+        ring = [0, 7, 2, 3, 8, 1, 6, 5]  # 八卦八宫环序
+
         start_pos = getattr(self, 'zhifu_pos', 0)
+        # 值符落中宫时寄坤二
+        ring_idx = 0
+        for k in range(8):
+            if ring[k] == (1 if start_pos == 4 else start_pos):
+                ring_idx = k
+                break
 
-        if yinyang == '阳':
-            current_idx = 0
-            pos = start_pos
-            while current_idx < 8:
-                if pos != 4:
-                    bashen[pos] = bashen_order[current_idx]
-                    current_idx += 1
-                pos = (pos + 1) % 9
-        else:
-            current_idx = 0
-            pos = start_pos
-            while current_idx < 8:
-                if pos != 4:
-                    bashen[pos] = bashen_order[current_idx]
-                    current_idx += 1
-                pos = (pos - 1 + 9) % 9
-
+        for i in range(8):
+            bashen[ring[ring_idx]] = bashen_order[i]
+            if yinyang == '阳':
+                ring_idx = (ring_idx + 1) % 8
+            else:
+                ring_idx = (ring_idx - 1 + 8) % 8
+        bashen[4] = ""
         return bashen
 
     def get_wangshuai(self, jieqi=None):
@@ -707,16 +710,25 @@ class QiMenDunJia:
         except ValueError:
             self.zhifu_pos = 0
 
-        # 5. 值使落宫：阳遁从旬首宫 + (时支 − 旬首地支) 顺数，阴遁逆数
+        # 5. 值使落宫：用八卦八宫环序（跳过中宫）移动，非九宫数序
+        #    环序 = {坎0, 艮7, 震2, 巽3, 离8, 坤1, 兑6, 乾5}
+        #    中宫寄坤二：旬首落中宫时 seat = 坤二(1)
         xunshou_zhi = xunshou[1]  # 旬首地支
         zhi_idx = self.dizhi.index(shi_zhi)
         shou_zhi_idx = self.dizhi.index(xunshou_zhi)
         steps = (zhi_idx - shou_zhi_idx + 12) % 12  # 0..11
-
+        ring = [0, 7, 2, 3, 8, 1, 6, 5]
+        seat = 1 if xunshou_palace == 4 else xunshou_palace
+        pos = 0
+        for k in range(8):
+            if ring[k] == seat:
+                pos = k
+                break
         if self.yinyang == '阳':
-            self.zhishi_pos = (xunshou_palace + steps) % 9
+            target = (pos + steps) % 8
         else:
-            self.zhishi_pos = (xunshou_palace - steps + 9) % 9
+            target = ((pos - steps) % 8 + 8) % 8
+        self.zhishi_pos = ring[target]
     
     def print_jiugong_layout(self):
         """修正九宫打印顺序（洛书标准顺序：坎1、坤2、震3、巽4、中5、乾6、兑7、艮8、离9）"""
