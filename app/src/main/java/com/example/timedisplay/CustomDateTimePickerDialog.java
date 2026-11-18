@@ -113,6 +113,9 @@ public class CustomDateTimePickerDialog extends Dialog {
         // 月：网格点选
         monthGrid.setOnItemClickListener((parent, view, position, id) -> {
             selMonth = position + 1;
+            // 换月后若原日超出新月天数（如1月31日→2月），需回退到月末，避免日期进位错位。
+            int max = maxDay(selYear, selMonth);
+            if (selDay > max) selDay = max;
             refreshRows();
             refreshSummary();
             updateYiJi();
@@ -216,6 +219,9 @@ public class CustomDateTimePickerDialog extends Dialog {
         yearGrid.setAdapter(makeAdapter(years, selYear - yearPageBase));
         yearGrid.setOnItemClickListener((parent, view, position, id) -> {
             selYear = yearPageBase + position;
+            // 换年后若遇闰年2月29日→平年，需回退到月末，避免日期进位错位。
+            int max = maxDay(selYear, selMonth);
+            if (selDay > max) selDay = max;
             refreshRows();
             refreshSummary();
             updateYiJi();

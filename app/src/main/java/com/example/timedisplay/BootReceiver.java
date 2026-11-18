@@ -14,15 +14,15 @@ public class BootReceiver extends BroadcastReceiver {
             Intent startIntent = new Intent(context, MainActivity.class);
             startIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             
+            // Android 10/11 起后台启动 Activity 同样受限制，所有分支统一捕获，
+            // 避免开机自启时抛 BackgroundActivityStartException 导致 receiver 崩溃。
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 startIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS);
-                try {
-                    context.startActivity(startIntent);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            } else {
+            }
+            try {
                 context.startActivity(startIntent);
+            } catch (Exception e) {
+                e.printStackTrace();
             }
         }
     }

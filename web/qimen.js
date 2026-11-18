@@ -2,7 +2,7 @@
  * qimen.js —— 奇门遁甲时家转盘排盘计算引擎（唯一权威实现）
  *
  * 算法移植自 Java 端 QiMenCalculator / JieqiData（已与标准奇门规则核对）：
- *  - 用局：节气 + 节气内第几天（三元：上/中/下元）查表
+ *  - 用局：节气 + 日柱符头（拆补法定三元：上/中/下元）查表
  *  - 地盘：阳遁自局数宫顺排戊己庚辛壬癸丁丙乙；阴遁自局数宫逆排戊乙丙丁癸壬辛庚己
  *  - 旬首：时辰干支落于六十甲子哪一旬，值符星/值使门 = 地盘该旬首宫固定九星/八门（中宫寄坤）
  *  - 天盘：随值符旋转，使「旬首六仪」落值符宫（值符随时干）
@@ -277,15 +277,32 @@
         return YANG_DUN_JIEQI.indexOf(jieqi) >= 0;
     }
 
-    // 三元序号：0上元(1-5日)、1中元(6-10日)、2下元(11-15日)，dayInJieqi 为 1 基
-    function getYuanIndex(dayInJieqi) {
+    // 符头定三元（拆补法），与 Java getYuanIndexByFuTou / Python get_yuan_index_by_futou 一致：
+    // 六十甲子中日干为甲/己者为符头，每 5 日一符头统辖 5 日为一元；
+    // 取日柱之前(含当日)最近符头，按其地支判元：
+    //   子午卯酉(四正)→上元(0)；寅申巳亥(四生)→中元(1)；辰戌丑未(四墓)→下元(2)。
+    // 返回 0/1/2；日柱无效返回 -1。
+    function getYuanIndexByFuTou(dayPillar) {
+        if (!dayPillar || dayPillar.length < 2) return -1;
+        const idx = LIUJIAZI.indexOf(dayPillar);
+        if (idx < 0) return -1;
+        const fuTouIdx = Math.floor(idx / 5) * 5;      // 往前最近符头(序号能被5整除→甲/己日)
+        const fuTouZhi = fuTouIdx % 12;                // 符头地支
+        if ([0, 3, 6, 9].indexOf(fuTouZhi) >= 0) return 0;   // 子卯午酉 上元
+        if ([2, 5, 8, 11].indexOf(fuTouZhi) >= 0) return 1;  // 寅巳申亥 中元
+        return 2;                                            // 丑辰未戌 下元
+    }
+
+    // 旧三等分法，仅作回退兼容（日柱缺失时）
+    function getYuanIndexByDay(dayInJieqi) {
         if (dayInJieqi <= 5) return 0;
         if (dayInJieqi <= 10) return 1;
         return 2;
     }
 
-    function getJuShuByJieqi(jieqi, dayInJieqi) {
-        const yuan = getYuanIndex(dayInJieqi);
+    function getJuShuByJieqi(jieqi, dayInJieqi, dayPillar) {
+        let yuan = getYuanIndexByFuTou(dayPillar);
+        if (yuan < 0) yuan = getYuanIndexByDay(dayInJieqi); // 回退旧法，保证不返回错误结果
         for (let i = 0; i < YANG_DUN_JIEQI.length; i++) {
             if (YANG_DUN_JIEQI[i] === jieqi) return YANG_DUN_JU[i][yuan];
         }
@@ -521,8 +538,8 @@
         const jieqi = getCurrentJieqi(year, month, day, 12); // 节气名取正午 12:00 为界（与 App 一致）
         const isYangDun = isYangDunByJieqi(jieqi);
         const daysInto = getDaysIntoJieqi(year, month, day, jieqi); // 0..14
-        const dayInJieqi = daysInto + 1;                            // 1..15（1 基）
-        const ju = getJuShuByJieqi(jieqi, dayInJieqi);
+        const dayInJieqi = daysInto + 1;                            // 1..15（1 基，仅回退兼容）
+        const ju = getJuShuByJieqi(jieqi, dayInJieqi, sizhu.dayPillar); // 符头定元，与 Java/Python 一致
 
         const timeGan = sizhu.timePillar.charAt(0);
         const timeZhi = sizhu.timePillar.charAt(1);

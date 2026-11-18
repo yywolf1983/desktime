@@ -4,6 +4,8 @@ import sys
 import subprocess
 import os
 
+import jieqi_util  # 二十四节气统一算法（寿星公式），与 Java JieqiData / Web app.js 同口径
+
 # 日志配置
 class Logger:
     def __init__(self):
@@ -73,25 +75,9 @@ class QiMenDunJia:
         self.zhifu_pos = -1
         self.zhishi_pos = -1
         
-        self.jieqi_list = [
-            "立春", "雨水", "惊蛰", "春分", "清明", "谷雨",
-            "立夏", "小满", "芒种", "夏至", "小暑", "大暑", 
-            "立秋", "处暑", "白露", "秋分", "寒露", "霜降",
-            "立冬", "小雪", "大雪", "冬至", "小寒", "大寒"
-        ]
-        
-        # 节气日期表（每年可能有±1-2天误差，这里取最常见日期）
-        # 格式：(月, 日, 节气名)
-        self.jieqi_dates = [
-            (1, 5, "小寒"), (1, 20, "大寒"),
-            (2, 3, "立春"), (2, 18, "雨水"), (3, 5, "惊蛰"),
-            (3, 20, "春分"), (4, 4, "清明"), (4, 20, "谷雨"),
-            (5, 5, "立夏"), (5, 21, "小满"), (6, 5, "芒种"),
-            (6, 21, "夏至"), (7, 7, "小暑"), (7, 22, "大暑"),
-            (8, 7, "立秋"), (8, 23, "处暑"), (9, 7, "白露"),
-            (9, 23, "秋分"), (10, 8, "寒露"), (10, 23, "霜降"),
-            (11, 7, "立冬"), (11, 22, "小雪"), (12, 7, "大雪"), (12, 21, "冬至")
-        ]
+        # 节气列表与算法统一由 jieqi_util 提供（寿星公式，与 Java/Web 同口径）。
+        self.jieqi_list = jieqi_util.SOLAR_TERMS
+        self.jieqi_dates = []  # deprecated: 保留属性名兼容旧引用，实际推断见 jieqi_util
         
         self.gongwei = ["坎一宫", "坤二宫", "震三宫", "巽四宫", "中五宫", "乾六宫", "兑七宫", "艮八宫", "离九宫"]
         self.fangwei = ["北方", "西南", "东方", "东南", "中方", "西北", "西方", "东北", "南方"]
@@ -240,61 +226,18 @@ class QiMenDunJia:
                         "春分", "清明", "谷雨", "立夏", "小满", "芒种"]
         return '阳' if jieqi_name in yang_dun_jieqi else '阴'
     
-    def get_jieqi_from_date(self, year, month, day):
-        """根据日期自动推断节气"""
+    def get_jieqi_from_date(self, year, month, day, hour=12):
+        """根据日期推断节气：委托 jieqi_util（寿星公式，与 Java/Web 同口径）。"""
         if not all([year, month, day]):
             return None
-        
-        input_date = datetime.date(year, month, day)
-        
-        # 精确匹配（±1天容差）
-        for offset in [0, -1, 1, -2, 2]:
-            try:
-                check_date = input_date + datetime.timedelta(days=offset)
-                for jq_month, jq_day, jq_name in self.jieqi_dates:
-                    if check_date.month == jq_month and check_date.day == jq_day:
-                        return jq_name
-            except:
-                continue
-        
-        # 使用节气区间判断
-        for i, (jq_month, jq_day, jq_name) in enumerate(self.jieqi_dates):
-            jq_date = datetime.date(year, jq_month, jq_day)
-            next_jq = self.jieqi_dates[(i + 1) % len(self.jieqi_dates)]
-            next_month, next_day, next_name = next_jq
-            
-            # 处理跨年情况（年末节气到次年）
-            if i == len(self.jieqi_dates) - 1:  # 冬至(12月21日)之后
-                next_date = datetime.date(year + 1, next_month, next_day)
-                if input_date >= jq_date or input_date < next_date:
-                    return jq_name
-            else:
-                next_date = datetime.date(year, next_month, next_day)
-                if jq_date <= input_date < next_date:
-                    return jq_name
-        
-        return None
+        return jieqi_util.get_jieqi(year, month, day, hour)
 
-    def get_day_in_jieqi(self, year, month, day, jieqi_name):
-        """计算当前日期距离所处节气开始有多少天（1基）"""
+    def get_day_in_jieqi(self, year, month, day, jieqi_name, hour=12):
+        """当前日期在节气内第几天（1 基）：委托 jieqi_util。"""
         if not jieqi_name:
             return 1
-        input_date = datetime.date(year, month, day)
-        for jq_month, jq_day, jq_name in self.jieqi_dates:
-            if jq_name == jieqi_name:
-                try:
-                    jq_date = datetime.date(year, jq_month, jq_day)
-                except ValueError:
-                    continue
-                # 如果日期在节气之前，说明是上一年的节气
-                if input_date < jq_date:
-                    try:
-                        jq_date = datetime.date(year - 1, jq_month, jq_day)
-                    except ValueError:
-                        continue
-                diff = (input_date - jq_date).days + 1
-                return max(1, min(diff, 15))
-        return 1
+        d0 = jieqi_util.get_days_into_jieqi(year, month, day, jieqi_name, hour)
+        return d0 + 1 if d0 >= 0 else 1
     
     def get_yuan_index_by_futou(self, day_ganzhi):
         """符头定三元（拆补法）：六十甲子中日干为甲/己者为符头，每5日一符头，统辖5日为一元。
@@ -796,8 +739,13 @@ class QiMenDunJia:
         print(f"节气: {self.jieqi or '未知'}")
         
         # 显示阴阳、用局、方法
-        method_name = {'zhebu': '拆补法', 'zhirun': '置闰法', 'maoshan': '茅山法'}.get(self.method, self.method)
-        print(f"阴阳: {self.yinyang}遁  用局: {self.ju}  方法: {method_name}")
+        # 诚实标注：当前仅实现拆补法（符头定元）。zhirun/maoshan 为预留参数，
+        # 尚未真正分派算法，无论传入何值排盘结果均与拆补法一致——不虚假宣称。
+        if self.method == 'zhebu':
+            method_label = '拆补法（符头定元）'
+        else:
+            method_label = f"{self.method}（预留未实现；当前按拆补法排盘）"
+        print(f"阴阳: {self.yinyang}遁  用局: {self.ju}  起局: {method_label}")
         print(f"值符: {self.zhifu}  值使: {self.zhishi}")
         print()
         print("-" * 60)
@@ -1112,6 +1060,7 @@ def print_help():
     print("  年 月 日 时: 年月日时，例: 2026 4 28 23")
     print("  分      : 可选，默认为0")
     print("  方法    : 可选 zhebu/zhirun/maoshan，默认zhebu")
+    print("            （当前仅 zhebu 拆补法实装；zhirun/maoshan 为预留，排盘同拆补法）")
     print("  --debug : 可选，开启调试模式显示详细计算过程")
     print()
     print("自动推断（无需手动输入）:")

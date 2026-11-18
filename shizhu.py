@@ -9,6 +9,8 @@ import sys
 from datetime import datetime, timedelta
 from typing import Dict, Tuple
 
+import jieqi_util  # 节气统一算法（寿星公式），与 Java JieqiData / Web app.js 同口径
+
 class FourPillarsCalculator:
     def __init__(self):
         # 天干地支
@@ -27,20 +29,8 @@ class FourPillarsCalculator:
         
         # 十二生肖
         self.zodiac = ["鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"]
-        
-        # 节气对应月支
-        self.solar_terms_month_zhi = {
-            "立春": "寅", "惊蛰": "卯", "清明": "辰", "立夏": "巳",
-            "芒种": "午", "小暑": "未", "立秋": "申", "白露": "酉",
-            "寒露": "戌", "立冬": "亥", "大雪": "子", "小寒": "丑"
-        }
-        
-        # 节气近似日期（简化版）
-        self.solar_terms_days = {
-            1: ("小寒", 5), 2: ("立春", 4), 3: ("惊蛰", 5), 4: ("清明", 4),
-            5: ("立夏", 5), 6: ("芒种", 5), 7: ("小暑", 7), 8: ("立秋", 7),
-            9: ("白露", 7), 10: ("寒露", 8), 11: ("立冬", 7), 12: ("大雪", 7)
-        }
+
+        # 节气/节月判定统一由 jieqi_util 提供（寿星公式），不再使用本地固定近似表。
         
         # 月支表
         self.month_zhi_list = ["寅", "卯", "辰", "巳", "午", "未", 
@@ -76,15 +66,11 @@ class FourPillarsCalculator:
         self.base_ganzhi_index = 10  # 甲戌在60甲子中的索引
     
     def calculate_year_pillar(self, year: int, month: int, day: int) -> Tuple[str, str]:
-        """计算年柱：八字年柱以立春为界（近似≈2月4日，精确判定见 get_month_zhi）"""
-        # 用节月分界判断立春前（丑月或小寒前1月1-4日的子月）→ 退上一年
-        month_zhi = self.get_month_zhi(month, day)
-        if month_zhi == "丑":
+        """计算年柱：八字年柱以立春为界（寿星公式精确判定）。"""
+        # 立春之前（无论丑月或子月）统一退上一年，与 Android MainActivity 口径一致。
+        if jieqi_util.is_before_lichun(year, month, day):
             year = year - 1
-        elif month_zhi == "子" and month == 1:
-            # 1月的子月（小寒前）属上一年
-            year = year - 1
-        
+
         # 计算年干支（1900年为庚子年）
         base_year = 1900  # 庚子年
         base_index = 36   # 庚子年在60甲子中的索引
@@ -100,41 +86,17 @@ class FourPillarsCalculator:
         
         return f"{year_gan}{year_zhi}", year_gan
     
-    def get_month_zhi(self, month: int, day: int) -> str:
+    def get_month_zhi(self, year: int, month: int, day: int) -> str:
+        """获取月支（节月：以二十四节气的「节」为分界）。
+
+        统一委托 jieqi_util（寿星公式），与 Android MainActivity.getMonthZhi、
+        Web app.js 口径一致；不再使用脚本内的固定近似日期表。
         """
-        获取月支（节月：以二十四节气的「节」为分界）。
-        遍历节月分界表，取「当前日期 >= 节日期」的最后一个，即为当前月支。
-        节月顺序：立春(寅)→惊蛰(卯)→清明(辰)→立夏(巳)→芒种(午)→小暑(未)
-                  →立秋(申)→白露(酉)→寒露(戌)→立冬(亥)→大雪(子)→小寒(丑)
-        （小寒在次年1月，是子月→丑月的转换）
-        """
-        # 节月分界近似表（每个「节」的公历日期 + 对应月支）
-        # 按公历时间顺序排列，取「当前日期 >= 节日期」的最后一个即为当前月支
-        jieqi_boundaries = [
-            (1, 5,  "丑"),   # 小寒  ≈ 1月5日 起 丑月（跨年起点，必须排最前）
-            (2, 4,  "寅"),   # 立春  ≈ 2月4日 起 寅月
-            (3, 6,  "卯"),   # 惊蛰  ≈ 3月6日 起 卯月
-            (4, 5,  "辰"),   # 清明  ≈ 4月5日 起 辰月
-            (5, 6,  "巳"),   # 立夏  ≈ 5月6日 起 巳月
-            (6, 6,  "午"),   # 芒种  ≈ 6月6日 起 午月
-            (7, 7,  "未"),   # 小暑  ≈ 7月7日 起 未月
-            (8, 8,  "申"),   # 立秋  ≈ 8月8日 起 申月
-            (9, 8,  "酉"),   # 白露  ≈ 9月8日 起 酉月
-            (10, 8, "戌"),   # 寒露  ≈ 10月8日 起 戌月
-            (11, 7, "亥"),   # 立冬  ≈ 11月7日 起 亥月
-            (12, 7, "子"),   # 大雪  ≈ 12月7日 起 子月
-        ]
-        # 遍历取「当前日期 >= 节日期」的最后一个
-        # 默认：小寒前的1月1-4日属上一年的子月
-        result_zhi = "子"
-        for jq_m, jq_d, jq_zhi in jieqi_boundaries:
-            if month > jq_m or (month == jq_m and day >= jq_d):
-                result_zhi = jq_zhi
-        return result_zhi
+        return jieqi_util.get_month_zhi(year, month, day)
     
     def calculate_month_pillar(self, year: int, month: int, day: int, year_gan: str) -> str:
         """计算月柱"""
-        month_zhi = self.get_month_zhi(month, day)
+        month_zhi = self.get_month_zhi(year, month, day)
         
         # 使用五虎遁诀计算月干
         yin_month_gan = self.wuhudun.get(year_gan, "丙")

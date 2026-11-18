@@ -387,7 +387,8 @@ public class FullNinePalaceActivity extends Activity {
         int baseIndex = 36;
 
         int yearDiff = year - baseYear;
-        int yearIndex = (baseIndex + yearDiff) % 60;
+        // 归一化到 0..59：Java 的 % 对负数返回负余数，早于 1864 年会越界崩溃。
+        int yearIndex = ((baseIndex + yearDiff) % 60 + 60) % 60;
 
         int yearGanIndex = yearIndex % 10;
         int yearZhiIndex = yearIndex % 12;

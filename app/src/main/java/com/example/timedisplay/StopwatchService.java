@@ -121,7 +121,12 @@ public class StopwatchService extends Service {
     public void onDestroy() {
         super.onDestroy();
         handler.removeCallbacks(updateRunnable);
-        unregisterReceiver(commandReceiver);
+        // 注册未完成或某些 ROM 重复回调 onDestroy 时，注销未注册接收机会抛异常。
+        try {
+            unregisterReceiver(commandReceiver);
+            commandReceiver = null;
+        } catch (Exception ignored) {
+        }
     }
 
     private void startTimer() {

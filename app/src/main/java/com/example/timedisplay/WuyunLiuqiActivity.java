@@ -363,8 +363,9 @@ public class WuyunLiuqiActivity extends Activity {
             long diff = calendar.getTimeInMillis() - baseCalendar.getTimeInMillis();
             diff = diff / (1000 * 60 * 60 * 24);
             
-            int ganIndex = (6 + (int) diff) % 10;
-            int zhiIndex = (0 + (int) diff) % 12;
+            // 归一化到非负：Java 的 % 对负数返回负余数，早于 1900 年会越界。
+            int ganIndex = ((6 + (int) diff) % 10 + 10) % 10;
+            int zhiIndex = (((int) diff) % 12 + 12) % 12;
             return TIANGAN[ganIndex] + DIZHI[zhiIndex];
         } catch (Exception e) {
             return "甲子";
@@ -659,8 +660,9 @@ public class WuyunLiuqiActivity extends Activity {
         int baseIndex = 36;
         
         int yearDiff = year - baseYear;
-        int yearIndex = (baseIndex + yearDiff) % 60;
-        
+        // 归一化到 0..59：Java 的 % 对负数返回负余数，早于 1864 年会越界崩溃。
+        int yearIndex = ((baseIndex + yearDiff) % 60 + 60) % 60;
+
         int ganIndex = yearIndex % 10;
         int zhiIndex = yearIndex % 12;
         

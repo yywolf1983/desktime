@@ -82,7 +82,8 @@ public class DestinyActivity extends android.app.Activity {
     }
 
     private String defaultIfNull(String s, String def) {
-        return s != null ? s : def;
+        // 下游对干支做 substring(0,1)/(1,2)，长度不足同样会崩，需一并回退。
+        return (s != null && s.length() >= 2) ? s : def;
     }
 
     private void calcStrength() {

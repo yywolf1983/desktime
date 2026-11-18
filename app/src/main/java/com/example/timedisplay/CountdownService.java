@@ -233,7 +233,12 @@ public class CountdownService extends Service {
             } catch (Exception ignored) {
             }
         }
-        unregisterReceiver(commandReceiver);
+        // 注册未完成或某些 ROM 重复回调 onDestroy 时，注销未注册接收机会抛异常。
+        try {
+            unregisterReceiver(commandReceiver);
+            commandReceiver = null;
+        } catch (Exception ignored) {
+        }
     }
 
     private void startCountdown(long durationMs) {
