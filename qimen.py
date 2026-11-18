@@ -214,20 +214,21 @@ class QiMenDunJia:
         # 如果用户明确指定了阴阳和局数，直接使用
         if self.yinyang_input and self.ju_input:
             return self.yinyang_input, self.ju_input
-        
+
+        day_ganzhi = self.ganzhi_input.get('day')
         # 如果有节气，自动推断阴阳遁和用局
         if self.jieqi:
             yinyang = self.get_yinyang_from_jieqi(self.jieqi)
-            ju = self.get_ju_from_jieqi(self.jieqi, self.day_in_jieqi)
+            ju = self.get_ju_from_jieqi(self.jieqi, self.day_in_jieqi, day_ganzhi)
             return yinyang, ju
-        
+
         # 尝试从日期自动推断节气
         if self.year and self.month and self.day:
             inferred_jieqi = self.get_jieqi_from_date(self.year, self.month, self.day)
             if inferred_jieqi:
                 self.jieqi = inferred_jieqi
                 yinyang = self.get_yinyang_from_jieqi(self.jieqi)
-                ju = self.get_ju_from_jieqi(self.jieqi, self.day_in_jieqi)
+                ju = self.get_ju_from_jieqi(self.jieqi, self.day_in_jieqi, day_ganzhi)
                 return yinyang, ju
         
         # 无法自动确定
@@ -295,10 +296,30 @@ class QiMenDunJia:
                 return max(1, min(diff, 15))
         return 1
     
-    def get_ju_from_jieqi(self, jieqi_name, day_in_jieqi=1):
-        """根据节气 + 节气内第几天 确定用局（三元上/中/下元）
-        移植自Java版 getJuShuByJieqi + getYuanIndex
-        day_in_jieqi: 节气内第几天（1基，1..15）
+    def get_yuan_index_by_futou(self, day_ganzhi):
+        """符头定三元（拆补法）：六十甲子中日干为甲/己者为符头，每5日一符头，统辖5日为一元。
+        取日柱之前(含当日)最近符头，按地支判元：
+          子午卯酉(四正)→上元(0)；寅申巳亥(四生)→中元(1)；辰戌丑未(四墓)→下元(2)。
+        :return 0/1/2，日柱无效返回 -1
+        """
+        if not day_ganzhi or len(day_ganzhi) < 2:
+            return -1
+        if day_ganzhi not in self.liujiazi:
+            return -1
+        idx = self.liujiazi.index(day_ganzhi)   # 0..59
+        fu_tou_idx = (idx // 5) * 5             # 往前最近符头(序号能被5整除→天干甲/己)
+        fu_tou_zhi = fu_tou_idx % 12            # 符头地支
+        if fu_tou_zhi in (0, 3, 6, 9):
+            return 0                            # 子卯午酉 上元
+        if fu_tou_zhi in (2, 5, 8, 11):
+            return 1                            # 寅巳申亥 中元
+        return 2                                # 丑辰未戌 下元
+
+    def get_ju_from_jieqi(self, jieqi_name, day_in_jieqi=1, day_ganzhi=None):
+        """根据节气 + 符头 确定用局（三元上/中/下元），与Java版 getJuShuByFuTou 一致。
+        优先用日柱符头定元（拆补法）；日柱缺失时回退到节气内天数的旧三等分法。
+        day_ganzhi: 日柱干支，如'戊辰'
+        day_in_jieqi: 节气内第几天（1基，1..15），仅作回退兼容
         """
         def get_yuan_index(dij):
             if dij <= 5: return 0   # 上元
@@ -320,7 +341,9 @@ class QiMenDunJia:
             [7,1,4],[6,9,3],[5,8,2],[6,9,3],[5,8,2],[4,7,1]
         ]
 
-        yuan = get_yuan_index(day_in_jieqi)
+        yuan = self.get_yuan_index_by_futou(day_ganzhi)
+        if yuan < 0:
+            yuan = get_yuan_index(day_in_jieqi)   # 回退旧法，保证不返回错误结果
         if jieqi_name in yang_dun_order:
             idx = yang_dun_order.index(jieqi_name)
             return yang_dun_ju[idx][yuan]

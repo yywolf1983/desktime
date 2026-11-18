@@ -108,7 +108,9 @@ public final class QiMenCalculator {
                                    String jieqi, int dayInJieqi) {
         Result r = new Result();
         r.jieqi = jieqi;
-        r.ju = getJuShuByJieqi(jieqi, dayInJieqi);
+        // 三元用局改由日柱符头判定（拆补法）：符头每5日一换，上/中/下元由符头地支决定，
+        // 不再按「节气内第几天」机械三等分。dayInJieqi 仅保留作接口兼容。
+        r.ju = getJuShuByFuTou(jieqi, dayPillar, dayInJieqi);
         r.isYangDun = isYangDunByJieqi(jieqi);
 
         String timeGan = (timePillar != null && timePillar.length() >= 1) ? timePillar.substring(0, 1) : "甲";
@@ -166,16 +168,43 @@ public final class QiMenCalculator {
         return false;
     }
 
-    /** 三元序号：0上元(第1-5日)、1中元(第6-10日)、2下元(第11-15日)，dayInJieqi 为 1 基。 */
+    /**
+     * 符头定三元（拆补法）：六十甲子中日干为「甲」或「己」者为符头，每 5 日一符头，
+     * 符头统辖 5 日为一元。取当前日柱之前（含当日）最近的符头，按其地支判元：
+     *   子午卯酉(四正) → 上元(0)；寅申巳亥(四生) → 中元(1)；辰戌丑未(四墓) → 下元(2)。
+     * 该序列与六十甲子每 15 日一轮回的上/中/下元严格自洽。
+     *
+     * @param dayPillar 日柱干支，如「戊辰」
+     * @return 0=上元, 1=中元, 2=下元；日柱无效时返回 -1
+     */
+    public static int getYuanIndexByFuTou(String dayPillar) {
+        if (dayPillar == null || dayPillar.length() < 2) return -1;
+        int gan = -1, zhi = -1;
+        for (int i = 0; i < 10; i++) if (TIANGAN[i].equals(dayPillar.substring(0, 1))) gan = i;
+        for (int i = 0; i < 12; i++) if (DIZHI[i].equals(dayPillar.substring(1, 2))) zhi = i;
+        if (gan < 0 || zhi < 0) return -1;
+        // 求当前日在六十甲子中的序号(0..59)：满足 idx%10=gan 且 idx%12=zhi
+        int idx = -1;
+        for (int i = 0; i < 60; i++) {
+            if (i % 10 == gan && i % 12 == zhi) { idx = i; break; }
+        }
+        if (idx < 0) return -1;
+        int fuTouIdx = (idx / 5) * 5;                 // 往前最近符头(天干为甲/己，序号能被5整除)
+        int fuTouZhi = fuTouIdx % 12;                 // 符头地支
+        if (fuTouZhi == 0 || fuTouZhi == 3 || fuTouZhi == 6 || fuTouZhi == 9) return 0; // 子卯午酉 上元
+        if (fuTouZhi == 2 || fuTouZhi == 5 || fuTouZhi == 8 || fuTouZhi == 11) return 1; // 寅巳申亥 中元
+        return 2;                                     // 丑辰未戌 下元
+    }
+
+    /** 兼容旧接口：按「节气内第几天」判元（旧的三等分法，仅供接口兼容，不建议新代码使用）。 */
     public static int getYuanIndex(int dayInJieqi) {
         if (dayInJieqi <= 5) return 0;
         if (dayInJieqi <= 10) return 1;
         return 2;
     }
 
-    /** 根据节气与节气内第几天确定用局数（上中下三元）。 */
-    public static int getJuShuByJieqi(String jieqi, int dayInJieqi) {
-        int yuan = getYuanIndex(dayInJieqi);
+    /** 按三元序号从节气局数表取局。 */
+    private static int juFromYuan(String jieqi, int yuan) {
         for (int i = 0; i < YANG_DUN_JIEQI.length; i++) {
             if (YANG_DUN_JIEQI[i].equals(jieqi)) return YANG_DUN_JU[i][yuan];
         }
@@ -183,6 +212,18 @@ public final class QiMenCalculator {
             if (YIN_DUN_JIEQI[i].equals(jieqi)) return YIN_DUN_JU[i][yuan];
         }
         return 1;
+    }
+
+    /** 符头法定局：日柱有效时用符头定元；否则回退到节气内天数的旧法，保证不返回错误结果。 */
+    public static int getJuShuByFuTou(String jieqi, String dayPillar, int dayInJieqi) {
+        int yuan = getYuanIndexByFuTou(dayPillar);
+        if (yuan < 0) yuan = getYuanIndex(dayInJieqi);
+        return juFromYuan(jieqi, yuan);
+    }
+
+    /** 兼容旧接口：按节气与节气内第几天确定用局数（旧三等分法）。 */
+    public static int getJuShuByJieqi(String jieqi, int dayInJieqi) {
+        return juFromYuan(jieqi, getYuanIndex(dayInJieqi));
     }
 
     // ===================== 地盘 / 天盘 =====================
