@@ -947,7 +947,9 @@ function renderNinePalace(palaceData) {
     const container = document.getElementById('ninePalace');
     container.innerHTML = '';
 
-    const displayOrder = [5, 0, 7, 2, 4, 6, 1, 8, 3];
+    // 洛书九宫排布，与 App NinePalacePanel.PALACE_POSITIONS 一致（上北下南、左西右东）：
+    // 第一行 乾(西北5) 坎(北0) 艮(东北7) / 第二行 兑(西6) 中(4) 震(东2) / 第三行 坤(西南1) 离(南8) 巽(东南3)
+    const displayOrder = [5, 0, 7, 6, 4, 2, 1, 8, 3];
 
     displayOrder.forEach((index) => {
         const data = palaceData[index];
@@ -1337,7 +1339,9 @@ function renderAnalysisGrid(palaceData) {
 // 生成各宫详细分析（紧凑版：要素标签行 + 一句旺衰启示）
 function generatePalaceAnalysis(palaceData, gongwei) {
     let html = '';
-    const displayOrder = [5, 0, 7, 2, 4, 6, 1, 8, 3];
+    // 洛书九宫排布，与 App NinePalacePanel.PALACE_POSITIONS 一致（上北下南、左西右东）：
+    // 第一行 乾(西北5) 坎(北0) 艮(东北7) / 第二行 兑(西6) 中(4) 震(东2) / 第三行 坤(西南1) 离(南8) 巽(东南3)
+    const displayOrder = [5, 0, 7, 6, 4, 2, 1, 8, 3];
 
     displayOrder.forEach((index) => {
         const data = palaceData[index];

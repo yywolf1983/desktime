@@ -507,12 +507,14 @@ body::before {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
+    width: 100%;
     max-width: 400px;
     margin: 0 auto 20px;
 }
 
 .palace {
     aspect-ratio: 1;
+    min-height: 116px;
     background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-primary) 100%);
     border: 1px solid var(--border-color);
     border-radius: 10px;
