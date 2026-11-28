@@ -623,8 +623,16 @@ function updateQiMen(date) {
     document.getElementById('zhifu').textContent = q.zhiFuStar;
     document.getElementById('zhishi').textContent = q.zhiShiDoor + '门';
 
-    const sizhuStr = q.yearPillar + ' ' + q.monthPillar + ' ' + q.dayPillar + ' ' + q.timePillar;
-    document.getElementById('sizhu').textContent = sizhuStr;
+    const sizhuEl = document.getElementById('sizhu');
+    const sizhuPillars = [
+        { label: '年', value: q.yearPillar },
+        { label: '月', value: q.monthPillar },
+        { label: '日', value: q.dayPillar },
+        { label: '时', value: q.timePillar }
+    ];
+    sizhuEl.innerHTML = sizhuPillars.map(p =>
+        `<div class="sizhu-pillar"><span class="sizhu-pillar-label">${p.label}</span><strong>${p.value}</strong></div>`
+    ).join('');
 
     // 计算空亡
     const kongwang = getKongWang(q.dayPillar);
@@ -960,6 +968,7 @@ function renderNinePalace(palaceData) {
         if (data.luck === '大凶' || data.luck === '凶') classes.push('unlucky');
 
         div.className = classes.join(' ');
+        div.setAttribute('data-gua', data.gua || '');
         div.innerHTML = `
             <div class="palace-header">
                 <span class="palace-name">${data.palaceName}</span>

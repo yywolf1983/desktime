@@ -12,6 +12,7 @@
         <!-- 头部 -->
         <div class="header">
             <div class="header-content">
+                <div class="rune-band" aria-hidden="true"><span>☰</span><span>☱</span><span>☲</span><span>☳</span><span>☴</span><span>☵</span><span>☶</span><span>☷</span></div>
                 <h1 class="title">奇门遁甲</h1>
                 <p class="subtitle">洞察天地 · 运筹帷幄</p>
                 
@@ -25,6 +26,7 @@
 
         <!-- 时间显示区域 -->
         <div class="time-display-section">
+            <div class="time-axis-label" aria-hidden="true"><span class="axis-line"></span>TEMPORAL AXIS · 时空坐标<span class="axis-line"></span></div>
             <div id="clickableTime" class="time-display">
                 <span class="seven-segment" id="hour1">0</span>
                 <span class="seven-segment" id="hour2">0</span>
@@ -78,9 +80,6 @@
                                     <span class="sub-label">落宫：</span><strong id="zhishiPalace">--</strong>
                                 </div>
                                 <div class="info-row">
-                                    <span>四柱：</span><strong id="sizhu">--</strong>
-                                </div>
-                                <div class="info-row">
                                     <span>日干：</span><strong id="riGan" class="text-gold">--</strong>
                                     <span class="sub-label">落宫：</span><strong id="riGanPalace">--</strong>
                                 </div>
@@ -89,6 +88,11 @@
                                     <span class="sub-label">落宫：</span><strong id="shiGanPalace">--</strong>
                                 </div>
                             </div>
+                        </div>
+                        <!-- 四柱：独立成行，跨整卡宽度展示 -->
+                        <div class="sizhu-section">
+                            <div class="sizhu-section-label">四柱 · 干支</div>
+                            <div id="sizhu" class="sizhu-grid"></div>
                         </div>
                     </div>
 
