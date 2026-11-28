@@ -1219,7 +1219,7 @@ function renderAnalysisGrid(palaceData) {
         if (data.luck === '大吉' || data.luck === '吉' || data.luck === '平吉') {
             luckyPalaces.push(gongName);
             luckyDirections.push(`${data.direction} ${gongName}`);
-        } else if (data.luck === '大凶' || data.luck === '凶') {
+        } else if (data.luck === '大凶' || data.luck === '凶' || data.luck === '平凶') {
             unluckyPalaces.push(gongName);
             unluckyDirections.push(`${data.direction} ${gongName}`);
         }

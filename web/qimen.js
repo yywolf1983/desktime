@@ -718,6 +718,23 @@
         return wc;
     }
 
+    // 全盘基调：取整体排盘四核心宫（值符/值使/日干/时干）的星门神旺衰基础分，
+    // 得出本盘宏观吉凶倾向（−1 偏凶 / 0 均衡 / +1 偏吉）。与 App calcBoardBias 一致。
+    function calcBoardBias(nineStars, eightDoors, eightGods, wangCui,
+                           zhiFuPalace, zhiShiPalace, riGanPalace, shiGanPalace) {
+        const used = new Array(9).fill(false);
+        const core = [zhiFuPalace, zhiShiPalace, riGanPalace, shiGanPalace];
+        let sum = 0;
+        for (const p of core) {
+            if (p < 0 || p >= 9 || used[p]) continue;
+            used[p] = true;
+            sum += luckScore(nineStars[p], eightDoors[p], eightGods[p], wangCui[p]);
+        }
+        if (sum >= 8) return 1;
+        if (sum <= -8) return -1;
+        return 0;
+    }
+
     // 综合评等原始分：星+门+神+旺衰（不含格局，格局由 calculate 分层并入）
     function luckScore(star, door, god, wangCui) {
         let score = 0;
@@ -809,16 +826,22 @@
 
         const wangCui = calculateWangCui(jieqi);
 
-        // 分层融合：把「格局克应」作为综合评等的输入项并入打分（与 App QiMenCalculator 一致），
-        // 消除「综合大吉却含凶格」的表面矛盾。
+        // 全盘校准评分（基于整体排盘，与 App QiMenCalculator 一致）：
+        // ① 定位日干宫、时干宫（主体/事体用神宫）
         const dayGan = sizhu.dayPillar.charAt(0);
+        const riGanPalace = tianPan.indexOf(dayGan);
+        const shiGanPalace = tianPan.indexOf(timeGan);
+        // ② 全盘基调：四核心宫基础分 → 宏观倾向（−1/0/+1）
+        const boardBias = calcBoardBias(nineStars, eightDoors, eightGods, wangCui,
+                                        zhiFuPalace, zhiShiPalace, riGanPalace, shiGanPalace);
+        // ③ 分层融合：逐宫 = 基础分 + 格局净分 + 全盘基调；大凶格局封顶「平吉」
         const gj = geJuPerPalace(tianPan, diPan, eightDoors, eightGods, nineStars,
                                  dayGan, timeGan, sizhu.timePillar, zhiShiPalace, xunShou);
         const luck = new Array(9);
         for (let i = 0; i < 9; i++) {
-            let score = luckScore(nineStars[i], eightDoors[i], eightGods[i], wangCui[i]) + gj[i][0];
-            // 大凶格局（门迫/击刑/伏吟/反吟）硬降级：综合评等不得高于「平凶」
-            if (gj[i][1] === 1 && score > -3) score = -3;
+            let score = luckScore(nineStars[i], eightDoors[i], eightGods[i], wangCui[i])
+                      + gj[i][0] + boardBias;
+            if (gj[i][1] === 1 && score > 1) score = 1;   // 大凶格局封顶「平吉」
             luck[i] = scoreToLabel(score);
         }
 

@@ -133,22 +133,29 @@ public final class QiMenCalculator {
 
         r.wangCui = calculateWangCui(jieqi);
 
-        // 分层融合：把「格局克应」作为综合评等的输入项并入打分，
-        // 消除「综合大吉却含凶格」的表面矛盾。
-        int[][] gj = QiMenGeJu.geJuPerPalace(r.tianPanTianGan, r.diPanTianGan, r.eightDoors,
-                r.eightGods, r.nineStars, dayGan, timeGan, timePillar, r.zhiShiPalace, r.xunShou);
-        for (int i = 0; i < 9; i++) {
-            int score = luckScore(r.nineStars[i], r.eightDoors[i], r.eightGods[i], r.wangCui[i]) + gj[i][0];
-            // 大凶格局（门迫/击刑/伏吟/反吟）硬降级：综合评等不得高于「平凶」
-            if (gj[i][1] == 1 && score > -3) score = -3;
-            r.luck[i] = scoreToLabel(score);
-        }
-
+        // 全盘校准评分（基于整体排盘）：
+        // ① 先定位日干宫、时干宫（整体排盘的主体/事体用神宫）
         r.riGanPalace = -1;
         r.shiGanPalace = -1;
         for (int i = 0; i < 9; i++) {
             if (r.tianPanTianGan[i].equals(dayGan)) r.riGanPalace = i;
             if (r.tianPanTianGan[i].equals(timeGan)) r.shiGanPalace = i;
+        }
+
+        // ② 全盘基调：取值符宫/值使宫/日干宫/时干宫四个核心宫的基础分，
+        //    得出本盘宏观吉凶倾向（−1 偏凶 / 0 均衡 / +1 偏吉），温和校准各宫。
+        int boardBias = calcBoardBias(r);
+
+        // ③ 分层融合：逐宫 = 基础分 + 格局净分 + 全盘基调。
+        //    大凶格局（门迫/击刑/伏吟/反吟）由「一刀切压到平凶」改为「封顶平吉」——
+        //    保留凶象对吉格的压制，但不再把顶级吉象（如开门+值符+旺）抹成凶。
+        int[][] gj = QiMenGeJu.geJuPerPalace(r.tianPanTianGan, r.diPanTianGan, r.eightDoors,
+                r.eightGods, r.nineStars, dayGan, timeGan, timePillar, r.zhiShiPalace, r.xunShou);
+        for (int i = 0; i < 9; i++) {
+            int score = luckScore(r.nineStars[i], r.eightDoors[i], r.eightGods[i], r.wangCui[i])
+                      + gj[i][0] + boardBias;
+            if (gj[i][1] == 1 && score > 1) score = 1;   // 大凶格局封顶「平吉」
+            r.luck[i] = scoreToLabel(score);
         }
         return r;
     }
@@ -504,6 +511,25 @@ public final class QiMenCalculator {
                (a.equals("土") && b.equals("水")) ||
                (a.equals("金") && b.equals("木")) ||
                (a.equals("水") && b.equals("火"));
+    }
+
+    /**
+     * 全盘基调：依据整体排盘四个核心宫（值符/值使/日干/时干）的星门神旺衰基础分，
+     * 得出本盘宏观吉凶倾向。返回 −1（偏凶）/ 0（均衡）/ +1（偏吉）。
+     * 仅依赖基础分，不依赖 luck，避免循环依赖；无效宫与重复宫跳过。
+     */
+    private static int calcBoardBias(Result r) {
+        boolean[] used = new boolean[9];
+        int[] core = {r.zhiFuPalace, r.zhiShiPalace, r.riGanPalace, r.shiGanPalace};
+        int sum = 0;
+        for (int p : core) {
+            if (p < 0 || p >= 9 || used[p]) continue;
+            used[p] = true;
+            sum += luckScore(r.nineStars[p], r.eightDoors[p], r.eightGods[p], r.wangCui[p]);
+        }
+        if (sum >= 8) return 1;
+        if (sum <= -8) return -1;
+        return 0;
     }
 
     /** 综合评等原始分：星+门+神+旺衰（不含格局，格局由 calculate 分层并入）。 */
