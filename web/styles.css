@@ -718,6 +718,11 @@ body::after {
         inset 0 0 18px rgba(196, 123, 94, 0.05);
 }
 
+.palace.mild-unlucky {
+    border-color: rgba(196, 123, 94, 0.36);
+    box-shadow: inset 0 0 14px rgba(196, 123, 94, 0.03);
+}
+
 .palace-header {
     display: flex;
     flex-direction: column;
@@ -2302,3 +2307,22 @@ body::after {
         font-size: 0.85rem;
     }
 }
+
+/* ===== 排版阶梯补充：平板 / 横屏与最小可读字号 ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container { padding: 24px; }
+    .nine-palace-container { max-width: 620px; margin: 0 auto; }
+    .analysis-section { max-width: 100%; }
+    .palace-analysis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1025px) {
+    .container { max-width: 1280px; }
+    .palace-analysis-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 注释类文字不小于 12.8px，正文不小于 16px（流式） */
+.time-axis-label,
+.sizhu-pillar-label,
+.footer-note,
+.section-sub { font-size: clamp(0.8rem, 2.4vw, 0.95rem); }

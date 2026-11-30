@@ -32,7 +32,7 @@
                 android:textColor="@color/gold_light"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:letterSpacing="0.08"/>
+                android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
         </LinearLayout>
 
         <LinearLayout
@@ -74,7 +74,7 @@
                         android:textSize="16sp"
                         android:textColor="@color/gold_light"
                         android:textStyle="bold"
-                        android:letterSpacing="0.1" />
+                        android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
 
                     <TextView
                         android:id="@+id/luopanSummary"
@@ -102,14 +102,14 @@
                             android:textSize="22sp"
                             android:textColor="@color/gold_light"
                             android:textStyle="bold"
-                            android:layout_marginRight="16dp" />
+                            android:layout_marginRight="16dp" android:lineSpacingExtra="4dp" />
                         <TextView
                             android:id="@+id/mountainInfo"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="坐山: 子"
                             android:textSize="16sp"
-                            android:textColor="@color/text_primary" />
+                            android:textColor="@color/text_primary" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
 
                 <TextView
@@ -140,7 +140,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="地支: 子"
+                            android:text="当前方位子"
                             android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/text_accent"
                             android:gravity="center" />
@@ -257,7 +257,7 @@
                         android:textColor="@color/gold_light"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp"/>
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -606,7 +606,7 @@
                         android:textColor="@color/gold_light"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp"/>
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -617,7 +617,7 @@
                         android:id="@+id/shanshuiFengshui"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="山水相依，藏风聚气。左青龙右白虎，前朱雀后玄武。山管人丁水管财，山环水绕富贵来。"
+                        android:text="山水相依，藏风聚气。左青龙右白虎，前朱雀后玄武。山管人丁水管财，看山看水先看来路与去口。"
                         android:textSize="14sp"
                         android:textColor="@color/text_primary"
                         android:lineSpacingExtra="4dp" />
@@ -642,7 +642,7 @@
                             android:layout_height="wrap_content"
                             android:text="▶"
                             android:textSize="16sp"
-                            android:textColor="@color/text_accent"/>
+                            android:textColor="@color/text_accent" android:lineSpacingExtra="4dp" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -651,7 +651,7 @@
                             android:textColor="@color/gold_light"
                             android:textStyle="bold"
                             android:letterSpacing="0.05"
-                            android:layout_marginLeft="8dp"/>
+                            android:layout_marginLeft="8dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                     <View
                         android:layout_width="match_parent"
@@ -668,7 +668,7 @@
                             android:id="@+id/yinzhaiFengshui"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="寻龙点穴，择吉而葬。龙真穴的，砂水环绕，明堂开阔，水口紧锁。"
+                            android:text="正在读取方位与形势说明…"
                             android:textSize="14sp"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp" />
@@ -689,7 +689,7 @@
                         android:textSize="16sp"
                         android:textColor="@color/gold_light"
                         android:textStyle="bold"
-                        android:letterSpacing="0.1" />
+                        android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -708,7 +708,7 @@
                         android:textColor="@color/gold_light"
                         android:layout_marginBottom="4dp"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05" />
+                        android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -748,7 +748,7 @@
                         android:textColor="@color/gold_light"
                         android:layout_marginBottom="4dp"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05" />
+                        android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -788,7 +788,7 @@
                         android:textColor="@color/gold_light"
                         android:layout_marginBottom="4dp"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05" />
+                        android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"

@@ -40,7 +40,7 @@
                         android:layout_height="wrap_content"
                         android:text="←"
                         android:textSize="22sp"
-                        android:textColor="@color/gold"/>
+                        android:textColor="@color/gold" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
                 <TextView
@@ -52,7 +52,7 @@
                     android:textColor="@color/gold"
                     android:gravity="center"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08"/>
+                    android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
 
                 <View
                     android:layout_width="36dp"
@@ -81,7 +81,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="38sp"
                         android:textColor="@color/gold"
-                        android:textStyle="bold"/>
+                        android:textStyle="bold" android:lineSpacingExtra="4dp" />
 
                     <TextView
                         android:id="@+id/jieqiEnglish"
@@ -89,7 +89,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="15sp"
                         android:textColor="@color/text_primary"
-                        android:layout_marginTop="4dp"/>
+                        android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
 
                     <TextView
                         android:id="@+id/jieqiDate"
@@ -97,7 +97,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="15sp"
                         android:textColor="@color/warning"
-                        android:layout_marginTop="4dp"/>
+                        android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -114,7 +114,7 @@
                             android:textColor="@color/gold"
                             android:textStyle="bold"
                             android:letterSpacing="0.05"
-                            android:layout_marginBottom="4dp"/>
+                            android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
@@ -151,7 +151,7 @@
                                 android:layout_height="wrap_content"
                                 android:textSize="14sp"
                                 android:textColor="@color/text_accent"
-                                android:fontFamily="sans-serif-light"/>
+                                android:fontFamily="sans-serif-light" android:lineSpacingExtra="4dp" />
                         </LinearLayout>
 
                         <View
@@ -167,7 +167,7 @@
                             android:textSize="14sp"
                             android:textColor="@color/text_primary"
                             android:fontFamily="sans-serif-light"
-                            android:paddingHorizontal="12dp"/>
+                            android:paddingHorizontal="12dp" android:lineSpacingExtra="4dp" />
 
                         <View
                             android:layout_width="1dp"
@@ -189,7 +189,7 @@
                                 android:layout_height="wrap_content"
                                 android:textSize="14sp"
                                 android:textColor="@color/text_accent"
-                                android:fontFamily="sans-serif-light"/>
+                                android:fontFamily="sans-serif-light" android:lineSpacingExtra="4dp" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
@@ -220,7 +220,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:textSize="15sp"
-                                android:textColor="@color/gold"/>
+                                android:textColor="@color/gold" android:lineSpacingExtra="4dp" />
                             <TextView
                                 android:id="@+id/hou1Days"
                                 android:layout_width="wrap_content"
@@ -228,7 +228,7 @@
                                 android:textSize="15sp"
                                 android:textColor="@color/gold"
                                 android:textStyle="bold"
-                                android:paddingStart="8dp"/>
+                                android:paddingStart="8dp" android:lineSpacingExtra="4dp" />
                         </LinearLayout>
                         <TextView
                             android:id="@+id/hou1Desc"
@@ -237,7 +237,7 @@
                             android:textSize="15sp"
                             android:textColor="@color/text_secondary"
                             android:paddingTop="3dp"
-                            android:paddingStart="4dp"/>
+                            android:paddingStart="4dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
 
                     <View
@@ -263,7 +263,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:textSize="15sp"
-                                android:textColor="@color/gold"/>
+                                android:textColor="@color/gold" android:lineSpacingExtra="4dp" />
                             <TextView
                                 android:id="@+id/hou2Days"
                                 android:layout_width="wrap_content"
@@ -271,7 +271,7 @@
                                 android:textSize="15sp"
                                 android:textColor="@color/gold"
                                 android:textStyle="bold"
-                                android:paddingStart="8dp"/>
+                                android:paddingStart="8dp" android:lineSpacingExtra="4dp" />
                         </LinearLayout>
                         <TextView
                             android:id="@+id/hou2Desc"
@@ -280,7 +280,7 @@
                             android:textSize="15sp"
                             android:textColor="@color/text_secondary"
                             android:paddingTop="3dp"
-                            android:paddingStart="4dp"/>
+                            android:paddingStart="4dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
 
                     <View
@@ -305,7 +305,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:textSize="15sp"
-                                android:textColor="@color/gold"/>
+                                android:textColor="@color/gold" android:lineSpacingExtra="4dp" />
                             <TextView
                                 android:id="@+id/hou3Days"
                                 android:layout_width="wrap_content"
@@ -313,7 +313,7 @@
                                 android:textSize="15sp"
                                 android:textColor="@color/gold"
                                 android:textStyle="bold"
-                                android:paddingStart="8dp"/>
+                                android:paddingStart="8dp" android:lineSpacingExtra="4dp" />
                         </LinearLayout>
                         <TextView
                             android:id="@+id/hou3Desc"
@@ -322,7 +322,7 @@
                             android:textSize="15sp"
                             android:textColor="@color/text_secondary"
                             android:paddingTop="3dp"
-                            android:paddingStart="4dp"/>
+                            android:paddingStart="4dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
 
                     <TextView
@@ -334,7 +334,7 @@
                         android:fontFamily="sans-serif-light"
                         android:gravity="center"
                         android:padding="8dp"
-                        android:layout_marginTop="4dp"/>
+                        android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -365,7 +365,7 @@
                         android:textSize="15sp"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05"/>
+                        android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"

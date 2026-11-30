@@ -137,7 +137,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:background="@drawable/btn_round_transparent"
-                    android:contentDescription="吉日查询" />
+                    android:contentDescription="吉日查询" android:lineSpacingExtra="4dp" />
 
                 <TextView
                     android:id="@+id/resetTimeButton"
@@ -151,7 +151,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:background="@drawable/btn_round_transparent"
-                    android:contentDescription="恢复当前时间" />
+                    android:contentDescription="恢复当前时间" android:lineSpacingExtra="4dp" />
 
             </LinearLayout>
 
@@ -209,12 +209,12 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:background="@android:color/transparent"
-                tools:text="甲辰年 丙子月 乙未日 甲申时" />
+                tools:text="甲辰年 丙子月 乙未日 甲申时" android:lineSpacingExtra="4dp" />
 
             <TextView
                 android:id="@+id/copyButton"
                 android:layout_width="28dp"
-                android:layout_height="28dp"
+                android:minHeight="28dp" android:layout_height="wrap_content"
                 android:text="⧉"
                 android:textSize="16sp"
                 android:textColor="@color/gold_faint"
@@ -223,7 +223,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:background="@drawable/btn_round_transparent"
-                android:contentDescription="复制排盘信息" />
+                android:contentDescription="复制排盘信息" android:lineSpacingExtra="4dp" />
 
         </LinearLayout>
 

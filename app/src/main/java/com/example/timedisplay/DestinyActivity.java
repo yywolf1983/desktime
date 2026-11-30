@@ -87,39 +87,44 @@ public class DestinyActivity extends android.app.Activity {
     }
 
     private void calcStrength() {
+        // 展示用个数统计（天干 + 日支），保留原有含义。
         shengCount = 0;
         keCount = 0;
         biCount = 0;
         for (int i = 0; i < pillars.length; i++) {
             String pGanWuXing = DestinyCalculator.getWuXing(pillars[i][0]);
-            String pZhiWuXing = DestinyCalculator.getWuXing(pillars[i][1]);
             if (pGanWuXing.equals(dayGanWuXing)) { if (i != 2) biCount++; }
             else if (DestinyCalculator.isSheng(pGanWuXing, dayGanWuXing)) shengCount++;
             else keCount++;
+        }
 
-            if (i == 2) {
-                if (pZhiWuXing.equals(dayGanWuXing)) { /* 日支不算 */ }
-                else if (DestinyCalculator.isSheng(pZhiWuXing, dayGanWuXing)) shengCount++;
-                else keCount++;
+        // 强弱判定：地支按藏干加权（月令 3、日支 2、其余 1），生克对称计分。
+        // 旧实现日支同类直接跳过，其余支只加不扣，会把禄刃盘判反。
+        int score = 0;
+        for (int i = 0; i < pillars.length; i++) {
+            if (i != 2) {
+                String ganWx = DestinyCalculator.getWuXing(pillars[i][0]);
+                score += relationScore(ganWx) * (i == 1 ? 2 : 1);
+            }
+            String zhi = pillars[i][1];
+            int weight = (i == 1) ? 3 : (i == 2 ? 2 : 1);
+            String[] hidden = DestinyCalculator.getHiddenStems(zhi);
+            for (String stem : hidden) {
+                String role = DestinyCalculator.getHiddenStemRole(zhi, stem);
+                int roleWeight = "本气".equals(role) ? weight : ("中气".equals(role) ? Math.max(1, weight / 2) : 1);
+                score += relationScore(DestinyCalculator.getWuXing(stem)) * roleWeight;
             }
         }
-        // 加权评分：月令（得令/失令）权重最高，地支通根次之；个数法仅用于上方展示
-        int score = shengCount + biCount - keCount;
-        String monthZhiWx = DestinyCalculator.getWuXing(monthZhi);
-        if (monthZhiWx.equals(dayGanWuXing)) score += 3;                  // 月令比和，得令
-        else if (DestinyCalculator.isSheng(monthZhiWx, dayGanWuXing)) score += 3; // 月令生我
-        else if (DestinyCalculator.isSheng(dayGanWuXing, monthZhiWx)) score -= 2; // 我生月令（泄）
-        else if (DestinyCalculator.isKe(monthZhiWx, dayGanWuXing)) score -= 3;    // 月令克我
-        else score -= 1;                                                  // 我克月令
-        // 地支通根：年/时支有日主同五行之根
-        for (int i = 0; i < pillars.length; i++) {
-            if (i == 2) continue;
-            String pZhiWx = DestinyCalculator.getWuXing(pillars[i][1]);
-            if (pZhiWx.equals(dayGanWuXing)) score += 1;
-        }
-        isStrong = (score >= 4);
-        isWeak = (score <= -2);
+        isStrong = (score >= 8);
+        isWeak = (score <= -8);
         isBalance = (!isStrong && !isWeak);
+    }
+
+    /** 他五行对日主的扶抑：比和/生我 +1；我生/我克/克我 −1。 */
+    private int relationScore(String wx) {
+        if (wx.equals(dayGanWuXing)) return 1;
+        if (DestinyCalculator.isSheng(wx, dayGanWuXing)) return 1;
+        return -1;
     }
 
     private void initViews() {
@@ -243,8 +248,8 @@ public class DestinyActivity extends android.app.Activity {
 
     private void populateZodiac() {
         // 生肖
-        setText(zodiacLabel, zodiac);
-        setText(zodiacYearLabel, "年支 " + yearZhi);
+        setText(zodiacLabel, "八字属" + zodiac);
+        setText(zodiacYearLabel, "年支 " + yearZhi + "（立春界，可能与农历生肖不同）");
         if (zodiacIcon != null) zodiacIcon.setText(zodiacEmoji);
     }
 

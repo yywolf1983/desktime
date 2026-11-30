@@ -33,7 +33,7 @@
                 android:textColor="@color/gold"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:letterSpacing="0.08"/>
+                android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
         </LinearLayout>
 
         <LinearLayout
@@ -59,7 +59,7 @@
                     android:textStyle="bold"
                     android:fontFamily="sans-serif-light"
                     android:letterSpacing="0.08"
-                    tools:text="甲辰年" />
+                    tools:text="甲辰年" android:lineSpacingExtra="4dp" />
 
                 <TextView
                     android:id="@+id/wuyunJieqi"
@@ -135,7 +135,7 @@
                         android:textSize="16sp"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.1" />
+                        android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -153,7 +153,7 @@
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp"/>
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -185,7 +185,7 @@
                         android:textSize="15sp"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp"/>
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -199,7 +199,7 @@
                         android:textSize="15sp" android:letterSpacing="0.12"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
+                        android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView
                         android:id="@+id/currentShichenInfo"
                         android:layout_width="match_parent"
@@ -216,7 +216,7 @@
                         android:textSize="15sp" android:letterSpacing="0.12"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
+                        android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView
                         android:id="@+id/shichenDetail"
                         android:layout_width="match_parent"
@@ -233,7 +233,7 @@
                         android:textSize="15sp" android:letterSpacing="0.12"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
+                        android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView
                         android:id="@+id/wuyunInfo"
                         android:layout_width="match_parent"
@@ -250,7 +250,7 @@
                         android:textSize="15sp" android:letterSpacing="0.12"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
+                        android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView
                         android:id="@+id/liuqiInfo"
                         android:layout_width="match_parent"
@@ -267,7 +267,7 @@
                         android:textSize="15sp" android:letterSpacing="0.12"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
+                        android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView
                         android:id="@+id/yunqiShichenRelation"
                         android:layout_width="match_parent"
@@ -291,7 +291,7 @@
                         android:textSize="16sp"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.1" />
+                        android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -305,12 +305,12 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="年度运势综合研判"
+                        android:text="运气组合解读"
                         android:textColor="@color/gold"
                         android:textSize="15sp"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp" />
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -342,7 +342,7 @@
                         android:textSize="15sp"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp" />
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -374,7 +374,7 @@
                         android:textSize="15sp"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp" />
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"

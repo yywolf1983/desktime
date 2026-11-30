@@ -965,7 +965,7 @@ public class DestinyCalculator {
         sb.append(getLifeAdviceRich(dayGan, dayGanWuXing, zodiac, shengHao, xieHao, isStrong, isWeak, isBalance));
         sb.append("<br/><br/>");
         
-        sb.append("<font color='#7C8C9C'><i>※ 以上解读基于四柱命理分析，仅供参考。命运掌握在自己手中，积极努力、保持善良才是最好的风水。</i></font>");
+        sb.append("<font color='#7C8C9C'><i>※ 以上解读基于四柱命理分析，仅供参考。命运掌握在自己手中，积极行动、好好生活比一句评语更重要。</i></font>");
         
         return sb.toString();
     }
@@ -1142,17 +1142,17 @@ public class DestinyCalculator {
         sb.append("配偶宫").append(dayZhi).append("（属").append(dayZodiac).append("），");
         
         if (ganZhiRel.contains("比和")) {
-            sb.append("与伴侣志趣相侔，琴瑟相和，贵在相让。");
+            sb.append("与伴侣志趣相投，彼此尊重、遇事相让，关系更稳。");
         } else if (ganZhiRel.contains("得助") || ganZhiRel.contains("生天干")) {
-            sb.append("伴侣乃贵，温恭相扶，宜宝此缘。");
+            sb.append("伴侣能给你支持，遇事多商量，关系更稳。");
         } else if (ganZhiRel.contains("泄秀") || ganZhiRel.contains("天干生")) {
-            sb.append("君多付出，亦当学受，情义均平。");
+            sb.append("你付出较多，也要学会接受对方的好意，关系才平衡。");
         } else if (ganZhiRel.contains("制杀") || ganZhiRel.contains("天干克")) {
-            sb.append("君主于家，勿忘相敬，婚乃二人共舞。");
+            sb.append("你在关系里较主动，记得给对方决定权，别一个人拍板。");
         } else if (ganZhiRel.contains("受制") || ganZhiRel.contains("克天干")) {
-            sb.append("伴侣性刚，宜多通意相体，相敬乃久。");
+            sb.append("对方主见较强，先把想法说清楚再争论，彼此留余地。");
         }
-        sb.append("<br/>良配：五行相济，性").append(isYangGan(dayGan) ? "阴柔温润" : "刚健爽朗").append("者，彼此成全。");
+        sb.append("<br/>更合拍的伴侣：性格").append(isYangGan(dayGan) ? "阴柔温润" : "刚健爽朗").append("，能互补也各自舒服。");
         sb.append("<br/><br/>").append(getPeachBlossomAnalysis(yearZhi, monthZhi, dayZhi, timeZhi));
         sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>")
           .append("把「我希望你怎么做」直接说出来一次，比让对方猜三次有用。");
@@ -1382,7 +1382,7 @@ public class DestinyCalculator {
         HIDDEN_STEMS.put("丑", new String[]{"己", "癸", "辛"});
         HIDDEN_STEMS.put("寅", new String[]{"甲", "丙", "戊"});
         HIDDEN_STEMS.put("卯", new String[]{"乙"});
-        HIDDEN_STEMS.put("辰", new String[]{"乙", "戊", "癸"});
+        HIDDEN_STEMS.put("辰", new String[]{"戊", "乙", "癸"});
         HIDDEN_STEMS.put("巳", new String[]{"丙", "戊", "庚"});
         HIDDEN_STEMS.put("午", new String[]{"丁", "己"});
         HIDDEN_STEMS.put("未", new String[]{"己", "丁", "乙"});
@@ -1398,7 +1398,7 @@ public class DestinyCalculator {
         HIDDEN_ROLE.put("丑_己", "本气"); HIDDEN_ROLE.put("丑_癸", "中气"); HIDDEN_ROLE.put("丑_辛", "余气");
         HIDDEN_ROLE.put("寅_甲", "本气"); HIDDEN_ROLE.put("寅_丙", "中气"); HIDDEN_ROLE.put("寅_戊", "余气");
         HIDDEN_ROLE.put("卯_乙", "本气");
-        HIDDEN_ROLE.put("辰_乙", "本气"); HIDDEN_ROLE.put("辰_戊", "中气"); HIDDEN_ROLE.put("辰_癸", "余气");
+        HIDDEN_ROLE.put("辰_戊", "本气"); HIDDEN_ROLE.put("辰_乙", "中气"); HIDDEN_ROLE.put("辰_癸", "余气");
         HIDDEN_ROLE.put("巳_丙", "本气"); HIDDEN_ROLE.put("巳_戊", "中气"); HIDDEN_ROLE.put("巳_庚", "余气");
         HIDDEN_ROLE.put("午_丁", "本气"); HIDDEN_ROLE.put("午_己", "中气");
         HIDDEN_ROLE.put("未_己", "本气"); HIDDEN_ROLE.put("未_丁", "中气"); HIDDEN_ROLE.put("未_乙", "余气");
@@ -1469,7 +1469,8 @@ public class DestinyCalculator {
             case "偏印": patternName = "偏印格"; break;
             case "食神": patternName = "食神格"; break;
             case "伤官": patternName = "伤官格"; break;
-            case "比肩": case "劫财": patternName = "建禄格"; break;
+            case "比肩": patternName = "建禄格"; break;
+            case "劫财": patternName = "羊刃格"; break;
             default: patternName = "普通格";
         }
 
@@ -1520,10 +1521,15 @@ public class DestinyCalculator {
                     sb.append("命带<font color='#3FA34D'><b>伤官佩印</b></font>，才慧并存，极为优。");
                 if (isWeak) sb.append("伤官泄身重，宜养精，莫贪快。");
                 break;
-            case "比肩": case "劫财":
+            case "比肩":
                 sb.append("建禄格主自强重干。靠身打拼，宜创业专精。");
                 if (isStrong) sb.append("比劫林立，竞意强，适拼搏，防刚愎。");
                 if (isWeak) sb.append("得月令助，弱中转旺，合作乃策。");
+                break;
+            case "劫财":
+                sb.append("羊刃格主刚锐进取。宜技术、军警与竞争行业，须防冲动争竞。");
+                if (isStrong) sb.append("羊刃逢身旺，锋芒过盛，宜以规则与协作制衡。");
+                if (isWeak) sb.append("羊刃帮身，仍宜稳扎稳打，避免硬碰。");
                 break;
             default:
                 sb.append("格局清正，气平和，宜顺势，展所长。");
@@ -1735,17 +1741,14 @@ public class DestinyCalculator {
         StringBuilder sb = new StringBuilder();
         String dayPillar = dayGan + dayZhi;
 
-        // 找出日柱所在的旬
+        // 找出日柱所在的旬：按六十甲子序号 /10 定旬，覆盖全部 60 个日柱。
+        // 旧实现用「甲」+每一支拼旬首，只有甲子/甲戌/…等 6 个日柱能命中。
         int xunIdx = -1;
-        for (int i = 0; i < XUN_LIST.length; i++) {
-            for (String z : XUN_ZHI[i]) {
-                String xunPillar = XUN_LIST[i].charAt(0) + z;
-                if (xunPillar.equals(dayPillar)) {
-                    xunIdx = i;
-                    break;
-                }
+        for (int i = 0; i < LIUJIAZI_ARR.length; i++) {
+            if (LIUJIAZI_ARR[i].equals(dayPillar)) {
+                xunIdx = i / 10;
+                break;
             }
-            if (xunIdx >= 0) break;
         }
 
         if (xunIdx >= 0) {
@@ -1774,9 +1777,9 @@ public class DestinyCalculator {
             }
 
             sb.append("<br/><font color='#7C8C9C'>空亡之解：</font>空亡非凶，表示该方淡薄或独特。");
-            sb.append("落空亡之柱若逢填实（大运流年遇之）则可应事，平时以平常心待之即可。");
+            sb.append("落空亡之处以平常心待之，把注意力放在可兑现的当下行动。");
         } else {
-            sb.append("空亡推算需合日柱旬首，建议参专业命理师。");
+            sb.append("日柱干支无效，建议咨询专业命理师。");
         }
 
         return sb.toString();
@@ -1819,7 +1822,8 @@ public class DestinyCalculator {
         else if (ygIdx == 2 || ygIdx == 7) startGan = 6;  // 丙辛→庚
         else if (ygIdx == 3 || ygIdx == 8) startGan = 8;  // 丁壬→壬
         else startGan = 0;                                  // 戊癸→甲
-        int mgGanIdx = (startGan + mgIdx) % 10;
+        // 五虎遁从寅月起算，mgIdx 是子起序号，须减去寅的偏移 2。
+        int mgGanIdx = Math.floorMod(startGan + mgIdx - 2, 10);
         String mgGan = ganArr[mgGanIdx];
         String mingGong = mgGan + mgZhi;
         StringBuilder sb = new StringBuilder();
@@ -2007,7 +2011,7 @@ public class DestinyCalculator {
                 isStrong = false; // dummy
                 break;
             case "火":
-                sb.append("宜：传媒、演艺、餐饮、能源、互网、美业、公关<br/>");
+                sb.append("宜：传媒、演艺、餐饮、能源、互联网、美业、公关<br/>");
                 break;
             case "土":
                 sb.append("宜：建筑、地产、金融、仓储、农业、顾问、行政<br/>");
@@ -2071,13 +2075,25 @@ public class DestinyCalculator {
     public static String getPeachBlossomAnalysis(String yearZhi, String monthZhi, String dayZhi, String timeZhi) {
         StringBuilder sb = new StringBuilder();
         sb.append("<font color='#7C8C9C'>桃花运：</font>");
-        // 子午卯酉为四正桃花
+        // 咸池桃花以年支或日支的三合局起：申子辰→酉、寅午戌→卯、巳酉丑→午、亥卯未→子。
         String[] zhis = {yearZhi, monthZhi, dayZhi, timeZhi};
         String[] labels = {"年", "月", "日", "时"};
         java.util.List<String> peachList = new java.util.ArrayList<>();
+        String[] peachByRoot = {"酉", "卯", "午", "子"};
+        String[][] sanHe = {{"申", "子", "辰"}, {"寅", "午", "戌"}, {"巳", "酉", "丑"}, {"亥", "卯", "未"}};
+        String peachZhi = "";
+        for (int g = 0; g < sanHe.length; g++) {
+            for (String root : new String[]{yearZhi, dayZhi}) {
+                if (hasZhis(new String[]{root}, sanHe[g])) {
+                    peachZhi = peachByRoot[g];
+                    break;
+                }
+            }
+            if (!peachZhi.isEmpty()) break;
+        }
         for (int i = 0; i < 4; i++) {
             String z = zhis[i];
-            if (z.equals("子") || z.equals("午") || z.equals("卯") || z.equals("酉")) {
+            if (!peachZhi.isEmpty() && z.equals(peachZhi)) {
                 String peachType = "";
                 switch (z) {
                     case "子": peachType = "水桃花·灵动机敏"; break;
@@ -2134,7 +2150,7 @@ public class DestinyCalculator {
         sb.append("<font color='#7C8C9C'>天乙贵人：</font>");
         if (found.isEmpty()) {
             sb.append("日主").append(dayGan).append("之天乙贵人为<font color='#D9A441'>").append(guiRenZhis[0]).append("、").append(guiRenZhis[1]).append("</font>，");
-            sb.append("命局未遇，贵人多于流年大运显。宜多交属").append(getZodiacNameFromZhi(guiRenZhis[0])).append("、").append(getZodiacNameFromZhi(guiRenZhis[1])).append("者，可得匡助。");
+            sb.append("命局未显时，贵人多在外缘中显现。宜多交属").append(getZodiacNameFromZhi(guiRenZhis[0])).append("、").append(getZodiacNameFromZhi(guiRenZhis[1])).append("者，可得匡助。");
         } else {
             sb.append("命带<font color='#3FA34D'><b>天乙贵人</b></font>（").append(String.join("、", found)).append("），临难有扶持，逢凶化吉。");
         }
@@ -2158,7 +2174,7 @@ public class DestinyCalculator {
             for (int j = 0; j < 4; j++) {
                 String gan = ganArr[j];
                 for (String hs : hidden) {
-                    if (hs.equals(gan) && i != j) {
+                    if (hs.equals(gan)) {
                         if (!anyTransparent) sb.append("<br/>");
                         anyTransparent = true;
                         String role = getHiddenStemRole(zhi, hs);
@@ -2185,11 +2201,11 @@ public class DestinyCalculator {
             String xie = getXieHaoWuXing(wuXing);
             String ke = getKeWuXing(wuXing);
             sb.append("身强宜<font color='#3FA34D'><b>泄</b></font>（").append(wuXing).append("生").append(xie).append("）或<font color='#3FA34D'><b>克</b></font>（").append(ke).append("克").append(wuXing).append("），");
-            sb.append("用神取").append(xie).append("、").append(ke).append("。大运逢之则顺遂无碍。");
+            sb.append("用神取").append(xie).append("、").append(ke).append("，顺势取用则行事更顺。");
         } else if (isWeak) {
             String sheng = getShengWuXing(wuXing);
             sb.append("身弱宜<font color='#3FA34D'><b>生</b></font>（").append(sheng).append("生").append(wuXing).append("）或<font color='#3FA34D'><b>扶</b></font>（").append(wuXing).append("帮").append(wuXing).append("），");
-            sb.append("用神取").append(sheng).append("、").append(wuXing).append("。大运逢之则得贵人相济。");
+            sb.append("用神取").append(sheng).append("、").append(wuXing).append("，顺势取用则易得协助。");
         } else {
             sb.append("命局中和，<font color='#D9A441'>顺势而为</font>即是用神，毋必补某一行。");
         }
@@ -2360,80 +2376,59 @@ public class DestinyCalculator {
     public static String getLevelAssessmentRich(String dayGan, String dayGanWuXing, String monthZhi, int shengCount, int keCount, int biCount,
                                                  String yearGan, String monthGan, String timeGan,
                                                  String yearZhi, String dayZhi, String timeZhi) {
+        // 不再输出「综合得分/100」：基准 50 分 + 自造加分使「下等」永不可达，
+        // 以分数包装主观判断也不可核验。改为给出可复核的定性依据。
         StringBuilder sb = new StringBuilder();
         int totalSupport = shengCount + biCount;
-
-        // 打分
-        int score = 50;
-        if (totalSupport > keCount + 2) score += 15;
-        else if (totalSupport > keCount) score += 5;
-        else if (keCount > totalSupport + 2) score -= 10;
-        else score += 0;
-
-        // 月令得令
         String monthWuXing = getWuXing(monthZhi);
         String mainQiWuXing = getWuXing(getMonthMainQi(monthZhi));
-        if (monthWuXing.equals(dayGanWuXing) || mainQiWuXing.equals(dayGanWuXing)) score += 10;
-
-        // 十神配置
+        boolean deLing = monthWuXing.equals(dayGanWuXing) || mainQiWuXing.equals(dayGanWuXing);
         String mShen = getTenGodFull(dayGan, monthGan);
-        if (mShen.equals("正官") || mShen.equals("正印") || mShen.equals("正财")) score += 5;
-        if (mShen.equals("食神")) score += 3;
-
-        // 三合局加分
         String[] zhis = {yearZhi, monthZhi, dayZhi, timeZhi};
-        if (hasZhis(zhis, new String[]{"寅","午","戌"}) || hasZhis(zhis, new String[]{"巳","酉","丑"})
-         || hasZhis(zhis, new String[]{"申","子","辰"}) || hasZhis(zhis, new String[]{"亥","卯","未"})) score += 8;
+        boolean hasSanHe = hasZhis(zhis, new String[]{"寅","午","戌"}) || hasZhis(zhis, new String[]{"巳","酉","丑"})
+                        || hasZhis(zhis, new String[]{"申","子","辰"}) || hasZhis(zhis, new String[]{"亥","卯","未"});
 
-        // 天干十神完整性
         String[] gans = {yearGan, monthGan, dayGan, timeGan};
         boolean hasWealth = false, hasOfficer = false, hasSeal = false, hasFood = false;
         for (String g : gans) {
-            String s = getTenGodFull(dayGan, g);
-            if (s.equals("正财") || s.equals("偏财")) hasWealth = true;
-            if (s.equals("正官") || s.equals("七杀")) hasOfficer = true;
-            if (s.equals("正印") || s.equals("偏印")) hasSeal = true;
-            if (s.equals("食神") || s.equals("伤官")) hasFood = true;
+            String tenGod = getTenGodFull(dayGan, g);
+            if (tenGod.equals("正财") || tenGod.equals("偏财")) hasWealth = true;
+            if (tenGod.equals("正官") || tenGod.equals("七杀")) hasOfficer = true;
+            if (tenGod.equals("正印") || tenGod.equals("偏印")) hasSeal = true;
+            if (tenGod.equals("食神") || tenGod.equals("伤官")) hasFood = true;
         }
         int completeness = (hasWealth ? 1 : 0) + (hasOfficer ? 1 : 0) + (hasSeal ? 1 : 0) + (hasFood ? 1 : 0);
-        score += completeness * 3;
 
-        // 评级
-        String level, levelColor, levelDesc;
-        if (score >= 75) {
-            level = "上等";
-            levelColor = "#D9A441";
-            levelDesc = "命局醇美，格局清峻。宝其天禀，乘时赴之。";
-        } else if (score >= 60) {
-            level = "中上";
-            levelColor = "#3FA34D";
-            levelDesc = "命局良善，所长昭然。扬长避短，循序可进。";
-        } else if (score >= 45) {
-            level = "中等";
-            levelColor = "#3E87C2";
-            levelDesc = "命局中平，长短相兼。勤学补拙，所趋得方。";
-        } else if (score >= 30) {
-            level = "中下";
-            levelColor = "#F3BA66";
-            levelDesc = "命局微有未足。宜假外助（贵人、问学），避重就轻。";
+        String tendency;
+        String color;
+        if (totalSupport > keCount + 2 && deLing) {
+            tendency = "身强有根"; color = "#3FA34D";
+        } else if (keCount > totalSupport + 2 && !deLing) {
+            tendency = "身弱少助"; color = "#E0593B";
+        } else if (totalSupport > keCount) {
+            tendency = "偏强可用"; color = "#D9A441";
+        } else if (keCount > totalSupport) {
+            tendency = "偏弱宜扶"; color = "#F3BA66";
         } else {
-            level = "下等";
-            levelColor = "#E0593B";
-            levelDesc = "命局偏弱，非命之蹇。逆境玉汝，后学可越。";
+            tendency = "中和持平"; color = "#3E87C2";
         }
 
-        sb.append("<font color='").append(levelColor).append("'><b>").append(level).append(" · 综合得分 ").append(score).append("/100</b></font><br/><br/>");
-
-        // 评分明细
-        sb.append("<font color='#7C8C9C'>评分明细：</font><br/>");
-        sb.append("五行力量 ").append(totalSupport > keCount ? "均衡" : "偏颇").append(" · ");
-        sb.append("月令 ").append(monthWuXing.equals(dayGanWuXing) ? "得令+" : "一般").append(" · ");
-        sb.append("十神 ").append(completeness >= 3 ? "齐全" : completeness >= 2 ? "较全" : "偏少").append(" · ");
-        sb.append("合冲 ").append(hasZhis(zhis, new String[]{"寅","午","戌"}) || hasZhis(zhis, new String[]{"巳","酉","丑"}) ? "有三合" : "无三合");
-        sb.append("<br/><br/>");
-
-        sb.append("<font color='#D9A441'><b>总评：</b></font>").append(levelDesc);
-
+        sb.append("<font color='").append(color).append("'><b>命局倾向：").append(tendency).append("</b></font><br/><br/>");
+        sb.append("<font color='#7C8C9C'>判定依据：</font><br/>");
+        sb.append("扶抑：生扶 ").append(totalSupport).append(" 项、克泄 ").append(keCount).append(" 项<br/>");
+        sb.append("月令：").append(deLing ? "得令" : "未得令").append("（").append(monthZhi).append("主气").append(mainQiWuXing).append("）<br/>");
+        sb.append("月干十神：").append(mShen).append("<br/>");
+        sb.append("天干十神：财").append(hasWealth ? "有" : "无").append(" · 官").append(hasOfficer ? "有" : "无")
+          .append(" · 印").append(hasSeal ? "有" : "无").append(" · 食伤").append(hasFood ? "有" : "无")
+          .append("（").append(completeness).append("/4）<br/>");
+        sb.append("地支合局：").append(hasSanHe ? "有三合" : "无三合").append("<br/><br/>");
+        sb.append("<font color='#D9A441'><b>总评：</b></font>");
+        if (tendency.equals("身强有根") || tendency.equals("偏强可用"))
+            sb.append("自身力量较足，宜主动开局，注意听取不同意见。");
+        else if (tendency.equals("身弱少助") || tendency.equals("偏弱宜扶"))
+            sb.append("自身力量偏薄，宜借助伙伴、制度与长期积累，避免单打独斗。");
+        else
+            sb.append("力量较为均衡，宜稳中求进，按目标分配精力。");
         return sb.toString();
     }
 
@@ -2452,120 +2447,22 @@ public class DestinyCalculator {
         "甲寅","乙卯","丙辰","丁巳","戊午","己未","庚申","辛酉","壬戌","癸亥"
     };
 
-    // 计算年柱（八字以立春为界，与当年立春日期比较精确判定）
+    // 干支推算统一委托 GanZhiUtil：年柱立春界、月柱节气界+五虎遁、日柱儒略日、
+    // 时柱五鼠遁，避免此前与首页/五运六气页三套实现互相打架。
     public static String getYearPillar(int year, int month, int day) {
-        java.util.Calendar cal = java.util.Calendar.getInstance();
-        cal.set(year, month - 1, day, 12, 0, 0);
-        cal.set(java.util.Calendar.MILLISECOND, 0);
-        int[] lichun = JieqiData.getJieqiDate(year, 0);
-        java.util.Calendar lichunCal = java.util.Calendar.getInstance();
-        lichunCal.set(lichun[0], lichun[1] - 1, lichun[2], 12, 0, 0);
-        lichunCal.set(java.util.Calendar.MILLISECOND, 0);
-        if (cal.before(lichunCal)) year = year - 1;
-
-        int baseYear = 1900;
-        int baseIndex = 36; // 庚子
-        int yearDiff = year - baseYear;
-        int idx = (baseIndex + yearDiff) % 60;
-        if (idx < 0) idx += 60;
-        return LIUJIAZI_ARR[idx];
+        return GanZhiUtil.getYearPillar(year, month, day);
     }
 
-    // 计算月柱（节月：以二十四节气为分界，复用 JieqiData 精确判定）
     public static String getMonthPillar(int year, int month, int day) {
-        String yearGan = getYearPillar(year, month, day).substring(0, 1);
-        String monthZhi = getMonthZhiByJieqi(year, month, day);
-
-        // 五虎遁
-        Map<String, String> wuHuDun = new HashMap<>();
-        wuHuDun.put("甲", "丙"); wuHuDun.put("己", "丙");
-        wuHuDun.put("乙", "戊"); wuHuDun.put("庚", "戊");
-        wuHuDun.put("丙", "庚"); wuHuDun.put("辛", "庚");
-        wuHuDun.put("丁", "壬"); wuHuDun.put("壬", "壬");
-        wuHuDun.put("戊", "甲"); wuHuDun.put("癸", "甲");
-
-        String yinGan = wuHuDun.get(yearGan);
-        if (yinGan == null) yinGan = "丙";
-
-        int yinIdx = indexOf(TIANGAN_ARR, yinGan);
-        int zhiIdx = indexOf(DIZHI_ARR, monthZhi);
-        int ganIdx = (yinIdx + zhiIdx) % 10;
-        return TIANGAN_ARR[ganIdx] + monthZhi;
+        return GanZhiUtil.getMonthPillar(year, month, day);
     }
 
-    // 节月判定：用 JieqiData 精确节气，与 MainActivity 的 getMonthZhi 保持一致
-    private static String getMonthZhiByJieqi(int year, int month, int day) {
-        java.util.Calendar cal = java.util.Calendar.getInstance();
-        cal.set(year, month - 1, day, 12, 0, 0);
-        cal.set(java.util.Calendar.MILLISECOND, 0);
-        String jieqi = JieqiData.getCurrentJieqi(cal);
-        switch (jieqi) {
-            case "立春": case "雨水": return "寅";
-            case "惊蛰": case "春分": return "卯";
-            case "清明": case "谷雨": return "辰";
-            case "立夏": case "小满": return "巳";
-            case "芒种": case "夏至": return "午";
-            case "小暑": case "大暑": return "未";
-            case "立秋": case "处暑": return "申";
-            case "白露": case "秋分": return "酉";
-            case "寒露": case "霜降": return "戌";
-            case "立冬": case "小雪": return "亥";
-            case "大雪": case "冬至": return "子";
-            case "小寒": case "大寒": return "丑";
-            default: return "寅";
-        }
-    }
-
-    // 计算日柱（1900年1月1日为甲戌日，索引10）
-    // 采用整数儒略日算法求两日期之间的纯日历天数差，避免毫秒差在夏令时切换日
-    // （1986-1991 中国曾实行夏时制）产生 ±1 天的误差，确保日柱准确。
     public static String getDayPillar(int year, int month, int day) {
-        try {
-            int daysDiff = julianDay(year, month, day) - julianDay(1900, 1, 1);
-            int idx = (10 + daysDiff) % 60;
-            if (idx < 0) idx += 60;
-            return LIUJIAZI_ARR[idx];
-        } catch (Exception e) {
-            return "甲午";
-        }
-    }
-
-    // 儒略日数（整数部分，正午为基准，此处取当日整数即可用于求差）
-    private static int julianDay(int y, int m, int d) {
-        if (m <= 2) { y -= 1; m += 12; }
-        int a = y / 100;
-        int b = 2 - a + a / 4;
-        return (int) (365.25 * (y + 4716)) + (int) (30.6001 * (m + 1)) + d + b - 1524;
+        return GanZhiUtil.getDayPillar(year, month, day);
     }
 
     public static String getTimePillar(int hour, int minute, String dayGan) {
-        String timeZhi;
-        if (hour >= 23 || hour < 1) timeZhi = "子";
-        else if (hour >= 1 && hour < 3) timeZhi = "丑";
-        else if (hour >= 3 && hour < 5) timeZhi = "寅";
-        else if (hour >= 5 && hour < 7) timeZhi = "卯";
-        else if (hour >= 7 && hour < 9) timeZhi = "辰";
-        else if (hour >= 9 && hour < 11) timeZhi = "巳";
-        else if (hour >= 11 && hour < 13) timeZhi = "午";
-        else if (hour >= 13 && hour < 15) timeZhi = "未";
-        else if (hour >= 15 && hour < 17) timeZhi = "申";
-        else if (hour >= 17 && hour < 19) timeZhi = "酉";
-        else if (hour >= 19 && hour < 21) timeZhi = "戌";
-        else timeZhi = "亥";
-
-        Map<String, String> wuShuDun = new HashMap<>();
-        wuShuDun.put("甲", "甲"); wuShuDun.put("己", "甲");
-        wuShuDun.put("乙", "丙"); wuShuDun.put("庚", "丙");
-        wuShuDun.put("丙", "戊"); wuShuDun.put("辛", "戊");
-        wuShuDun.put("丁", "庚"); wuShuDun.put("壬", "庚");
-        wuShuDun.put("戊", "壬"); wuShuDun.put("癸", "壬");
-
-        String ziGan = wuShuDun.get(dayGan);
-        if (ziGan == null) ziGan = "甲";
-        int ziIdx = indexOf(TIANGAN_ARR, ziGan);
-        int zhiIdx = indexOf(DIZHI_ARR, timeZhi);
-        int ganIdx = (ziIdx + zhiIdx) % 10;
-        return TIANGAN_ARR[ganIdx] + timeZhi;
+        return GanZhiUtil.getTimePillar(hour, minute, dayGan);
     }
 
     private static int indexOf(String[] arr, String key) {

@@ -344,9 +344,11 @@ function getJieqiDate(year, jieqiIndex) {
     }
 
     const ydNum = calcYear % 100;
-    const solarTerms = calcYear >= 2000 ? year21 : year20;
+    const solarTerms = calcYear >= 2001 ? year21 : year20;
 
-    let day = Math.floor(ydNum * 0.2422 + solarTerms[jieqiIndex]) - Math.floor((ydNum - 1) / 4);
+    const leapBase = (jieqiIndex <= 1 || jieqiIndex >= 22)
+        ? Math.trunc((ydNum - 1) / 4) : Math.trunc(ydNum / 4);
+    let day = Math.floor(ydNum * 0.2422 + solarTerms[jieqiIndex]) - leapBase;
 
     const month = months[jieqiIndex];
 
@@ -709,11 +711,12 @@ function getKongWang(dayPillar) {
 
 // 获取马星
 function getMaXing(dayPillar) {
+    // 三合局马星：申子辰→寅、寅午戌→申、巳酉丑→亥、亥卯未→巳，与 Android 端一致。
     const maXingMap = {
-        '申': '寅', '子': '午', '辰': '申',
-        '寅': '午', '午': '申', '戌': '子',
-        '巳': '亥', '酉': '巳', '丑': '酉',
-        '亥': '巳', '卯': '酉', '未': '亥'
+        '申': '寅', '子': '寅', '辰': '寅',
+        '寅': '申', '午': '申', '戌': '申',
+        '巳': '亥', '酉': '亥', '丑': '亥',
+        '亥': '巳', '卯': '巳', '未': '巳'
     };
     const dayZhi = dayPillar[1];
     return maXingMap[dayZhi] || '--';
@@ -731,226 +734,9 @@ function getXunShou(timeGan, timeZhi) {
 }
 
 // 计算奇门遁甲排盘
-function calculateQiMenPanel(yearPillar, monthPillar, dayPillar, timePillar, jieqi) {
-    const isYangDun = YANG_DUN_JIEQI.includes(jieqi);
-    const ju = JIEQI_JU_MAP[jieqi] || 1;
+// 旧排盘实现（calculateQiMenPanel 及其 arrange* / getLuckSymbol）已删除：
+// 排盘统一由 qimen.js 的 QimenEngine 提供，避免两套常量语义相反导致同刻不同盘。
 
-    const timeGan = timePillar[0];
-    const timeZhi = timePillar[1];
-
-    const xunshou = getXunShou(timeGan, timeZhi);
-    const xunshouInfo = XUNSHOU_MAP[xunshou];
-
-    const zhiFuStar = xunshouInfo.star;
-    const zhiShiDoor = xunshouInfo.door;
-
-    const diPanTianGan = ['戊', '己', '庚', '辛', '壬', '癸', '丁', '丙', '乙'];
-
-    const shiGanPosition = diPanTianGan.indexOf(timeGan);
-    const zhiFuPalace = shiGanPosition !== -1 ? shiGanPosition : 0;
-
-    const xunshouPalaceMap = { '甲子': 0, '甲戌': 1, '甲申': 2, '甲午': 3, '甲辰': 4, '甲寅': 5 };
-    const xunshouPalace = xunshouPalaceMap[xunshou] || 0;
-
-    const zhiIndex = DIZHI.indexOf(timeZhi);
-    let zhiShiPalace = isYangDun ? (xunshouPalace + zhiIndex) % 9 : (xunshouPalace - zhiIndex + 9) % 9;
-
-    const nineStars = arrangeNineStars(zhiFuStar, zhiFuPalace, isYangDun);
-    const eightDoors = arrangeEightDoors(zhiShiDoor, zhiShiPalace, isYangDun);
-    const tianPanTianGan = arrangeTianPanTianGan(diPanTianGan, timeGan, zhiFuPalace, isYangDun);
-    const eightGods = arrangeEightGods(zhiFuPalace, isYangDun);
-
-    const dayGan = dayPillar[0];
-    const wangCui = calculateWangCui(dayGan);
-
-    const palaceData = [];
-    for (let i = 0; i < 9; i++) {
-        const star = nineStars[i];
-        const door = eightDoors[i];
-        const god = eightGods[i];
-        const tianGan = tianPanTianGan[i];
-        const diGan = diPanTianGan[i];
-        const luck = getLuckSymbol(star, door);
-
-        palaceData.push({
-            palaceName: PALACE_NAMES[i],
-            direction: DIRECTIONS[i],
-            directionSymbol: DIRECTION_SYMBOLS[i],
-            god,
-            star,
-            door,
-            tianGan,
-            diGan,
-            luck,
-            wangCui: wangCui[i],
-            palaceIndex: i
-        });
-    }
-
-    return palaceData;
-}
-
-// 排九星
-function arrangeNineStars(zhiFuStar, zhiFuPalace, isYangDun) {
-    const result = new Array(9);
-    const starIndex = NINE_STARS.indexOf(zhiFuStar);
-
-    if (isYangDun) {
-        for (let i = 0; i < 9; i++) {
-            const pos = (zhiFuPalace + i) % 9;
-            result[pos] = NINE_STARS[(starIndex + i) % 9];
-        }
-    } else {
-        for (let i = 0; i < 9; i++) {
-            const pos = (zhiFuPalace - i + 9) % 9;
-            result[pos] = NINE_STARS[(starIndex + i) % 9];
-        }
-    }
-
-    return result;
-}
-
-// 排八门
-function arrangeEightDoors(zhiShiDoor, zhiShiPalace, isYangDun) {
-    const result = new Array(9);
-    const doorIndex = EIGHT_DOORS.indexOf(zhiShiDoor);
-    let currentDoorIndex = doorIndex;
-
-    for (let i = 0; i < 9; i++) {
-        const pos = isYangDun ? (zhiShiPalace + i) % 9 : (zhiShiPalace - i + 9) % 9;
-
-        if (pos === 4) {
-            result[pos] = '';
-        } else {
-            result[pos] = EIGHT_DOORS[currentDoorIndex % 8];
-            currentDoorIndex++;
-        }
-    }
-
-    return result;
-}
-
-// 排天盘天干
-function arrangeTianPanTianGan(diPan, timeGan, zhiFuPalace, isYangDun) {
-    const result = new Array(9);
-    const tianGanOrder = ['戊', '己', '庚', '辛', '壬', '癸', '丁', '丙', '乙'];
-    const shiGanIndex = tianGanOrder.indexOf(timeGan);
-
-    if (isYangDun) {
-        for (let i = 0; i < 9; i++) {
-            const pos = (zhiFuPalace + i) % 9;
-            result[pos] = tianGanOrder[(shiGanIndex + i) % 9];
-        }
-    } else {
-        for (let i = 0; i < 9; i++) {
-            const pos = (zhiFuPalace - i + 9) % 9;
-            result[pos] = tianGanOrder[(shiGanIndex + i) % 9];
-        }
-    }
-
-    return result;
-}
-
-// 排八神
-function arrangeEightGods(zhiFuPalace, isYangDun) {
-    const result = new Array(9);
-    let currentGodIndex = 0;
-    let pos = zhiFuPalace;
-
-    if (isYangDun) {
-        while (currentGodIndex < 8) {
-            if (pos !== 4) {
-                result[pos] = EIGHT_GODS[currentGodIndex];
-                currentGodIndex++;
-            }
-            pos = (pos + 1) % 9;
-        }
-    } else {
-        while (currentGodIndex < 8) {
-            if (pos !== 4) {
-                result[pos] = EIGHT_GODS[currentGodIndex];
-                currentGodIndex++;
-            }
-            pos = (pos - 1 + 9) % 9;
-        }
-    }
-
-    result[4] = '';
-    return result;
-}
-
-// 计算旺衰
-function calculateWangCui(dayGan) {
-    const palaceWuxing = ['水', '土', '木', '木', '土', '金', '金', '土', '火'];
-    const ganWuxing = {
-        '甲': '木', '乙': '木',
-        '丙': '火', '丁': '火',
-        '戊': '土', '己': '土',
-        '庚': '金', '辛': '金',
-        '壬': '水', '癸': '水'
-    };
-
-    const riGanWuxing = ganWuxing[dayGan] || '土';
-    const wangCui = [];
-
-    for (let i = 0; i < 9; i++) {
-        const gongWuxing = palaceWuxing[i];
-
-        if (riGanWuxing === gongWuxing) {
-            wangCui.push('旺');
-        } else if (isSheng(gongWuxing, riGanWuxing)) {
-            wangCui.push('相');
-        } else if (isSheng(riGanWuxing, gongWuxing)) {
-            wangCui.push('休');
-        } else if (isKe(gongWuxing, riGanWuxing)) {
-            wangCui.push('囚');
-        } else if (isKe(riGanWuxing, gongWuxing)) {
-            wangCui.push('死');
-        } else {
-            wangCui.push('平');
-        }
-    }
-
-    return wangCui;
-}
-
-// 五行相生
-function isSheng(a, b) {
-    const shengMap = {
-        '木': '火',
-        '火': '土',
-        '土': '金',
-        '金': '水',
-        '水': '木'
-    };
-    return shengMap[a] === b;
-}
-
-// 五行相克
-function isKe(a, b) {
-    const keMap = {
-        '木': '土',
-        '土': '火',
-        '火': '金',
-        '金': '木',
-        '水': '火'
-    };
-    return keMap[a] === b;
-}
-
-// 获取吉凶符号
-function getLuckSymbol(star, door) {
-    const luckyStars = ['天辅', '天心', '天禽', '天任'];
-    const luckyDoors = ['开', '休', '生'];
-    const isLuckyStar = luckyStars.includes(star);
-    const isLuckyDoor = luckyDoors.includes(door);
-
-    if (isLuckyStar && isLuckyDoor) return '吉';
-    if (isLuckyStar || isLuckyDoor) return '平';
-    return '凶';
-}
-
-// 渲染九宫格
 function renderNinePalace(palaceData) {
     const container = document.getElementById('ninePalace');
     container.innerHTML = '';
@@ -966,6 +752,7 @@ function renderNinePalace(palaceData) {
         if (index === 4) classes.push('center');
         if (data.luck === '大吉' || data.luck === '吉' || data.luck === '平吉') classes.push('lucky');
         if (data.luck === '大凶' || data.luck === '凶') classes.push('unlucky');
+        if (data.luck === '平凶') classes.push('mild-unlucky');
 
         div.className = classes.join(' ');
         div.setAttribute('data-gua', data.gua || '');

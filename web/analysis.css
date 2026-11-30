@@ -1,0 +1,571 @@
+/* ==========================================================================
+   解析区 v2 —— 结论先行 / 依据分层 / 分域建议 / 细节折叠
+   规则：一屏一结论；同一要素只出现一次；术语与引文下沉到折叠区。
+   ========================================================================== */
+
+.analysis-section .section-sub {
+    margin: -8px 0 22px;
+    text-align: center;
+    font-size: 0.78rem;
+    letter-spacing: 2.5px;
+    color: var(--text-muted);
+}
+
+.analysis-grid {
+    gap: 22px;
+}
+
+.analysis-loading {
+    padding: 28px;
+    text-align: center;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+}
+
+/* ---------- 结论卡 ---------- */
+.verdict {
+    position: relative;
+    padding: 24px 26px 20px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--gold);
+    background: linear-gradient(135deg, rgba(25, 28, 38, 0.96) 0%, rgba(18, 21, 29, 0.98) 100%);
+    overflow: hidden;
+}
+
+.verdict::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 88% 12%, rgba(191, 160, 85, 0.10), transparent 55%);
+    pointer-events: none;
+}
+
+.verdict-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.verdict-label {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+}
+
+.verdict-grade {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.verdict-reason {
+    margin-top: 12px;
+    font-size: 0.94rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.verdict-act {
+    margin-top: 10px;
+    padding-left: 12px;
+    border-left: 2px solid rgba(191, 160, 85, 0.55);
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-primary);
+}
+
+.verdict-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 0.5px dashed var(--border-color);
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.verdict-stats b {
+    margin-left: 4px;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.verdict.v0 { border-left-color: var(--green); }
+.verdict.v0 .verdict-grade { color: var(--green); }
+.verdict.v1 { border-left-color: #9dbb7d; }
+.verdict.v1 .verdict-grade { color: #9dbb7d; }
+.verdict.v2 { border-left-color: var(--gold); }
+.verdict.v2 .verdict-grade { color: var(--gold-light); }
+.verdict.v3 { border-left-color: var(--red); }
+.verdict.v3 .verdict-grade { color: var(--red); }
+
+/* ---------- 定盘条 ---------- */
+.panbar {
+    margin: -8px 0 0;
+    padding: 0 2px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.5px;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+/* ---------- 三条依据 ---------- */
+.basis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.basis-card {
+    padding: 16px 18px;
+    border-radius: 10px;
+    border: 0.5px solid var(--border-color);
+    border-top: 2px solid rgba(191, 160, 85, 0.35);
+    background: var(--bg-card);
+}
+
+.basis-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.basis-key {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+.basis-head b {
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+}
+
+.basis-head em {
+    font-size: 0.76rem;
+    font-style: normal;
+    color: var(--text-muted);
+}
+
+.basis-grade {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    border: 0.5px solid currentColor;
+}
+
+.basis-one {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.basis-act {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+.is-good { color: var(--green); }
+.is-mild { color: #9dbb7d; }
+.is-neutral { color: var(--gold); }
+.is-bad { color: var(--red); }
+
+/* ---------- 吉凶方 ---------- */
+.use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.use-card {
+    padding: 16px 18px;
+    border-radius: 10px;
+    border: 0.5px solid var(--border-color);
+    background: rgba(122, 154, 96, 0.05);
+}
+
+.use-card h5 {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    color: var(--green);
+}
+
+.use-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.use-card li {
+    padding-left: 14px;
+    position: relative;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+.use-card li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+.use-card.use-bad {
+    background: rgba(196, 123, 94, 0.05);
+}
+
+.use-card.use-bad h5 { color: var(--red); }
+.use-empty { font-size: 0.9rem; color: var(--text-muted); }
+
+/* ---------- 区块小标题 ---------- */
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 6px 0 -6px;
+    padding-bottom: 10px;
+    border-bottom: 0.5px solid var(--border-color);
+}
+
+.section-head h4 {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.section-head span {
+    font-size: 0.76rem;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+/* ---------- 分域建议 ---------- */
+.domain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+}
+
+.domain-card {
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 0.5px solid var(--border-color);
+    background: var(--bg-card);
+}
+
+.domain-card.lv-good { border-left: 2px solid var(--green); }
+.domain-card.lv-mid { border-left: 2px solid var(--gold); }
+.domain-card.lv-low { border-left: 2px solid var(--red); }
+
+.domain-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.domain-name {
+    font-size: 0.98rem;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+}
+
+.domain-lv {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.lv-good .domain-lv { color: var(--green); }
+.lv-mid .domain-lv { color: var(--gold-light); }
+.lv-low .domain-lv { color: var(--red); }
+
+.domain-why {
+    font-size: 0.78rem;
+    letter-spacing: 0.3px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.domain-act {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--text-primary);
+}
+
+/* ---------- 可办 / 缓办 ---------- */
+.yiji-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+}
+
+.yiji-card {
+    padding: 16px 18px;
+    border-radius: 10px;
+    border: 0.5px solid var(--border-color);
+    background: var(--bg-card);
+}
+
+.yiji-card h5 {
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+.yiji-yi { border-left: 2px solid var(--green); }
+.yiji-yi h5 { color: var(--green); }
+.yiji-ji { border-left: 2px solid var(--red); }
+.yiji-ji h5 { color: var(--red); }
+
+.yiji-basis {
+    font-size: 0.74rem;
+    letter-spacing: 0.3px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.yiji-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.yiji-card li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+.yiji-card li::before {
+    content: '·';
+    position: absolute;
+    left: 3px;
+    color: var(--text-muted);
+}
+
+/* ---------- 折叠区 ---------- */
+.fold {
+    border: 0.5px solid var(--border-color);
+    border-radius: 10px;
+    background: rgba(20, 23, 31, 0.6);
+    overflow: hidden;
+}
+
+.fold > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    transition: background 0.2s ease;
+}
+
+.fold > summary::-webkit-details-marker { display: none; }
+
+.fold > summary:hover { background: rgba(191, 160, 85, 0.05); }
+
+.fold > summary::after {
+    content: '+';
+    margin-left: auto;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.fold[open] > summary::after { content: '−'; }
+
+.fold > summary span {
+    font-size: 0.74rem;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+/* ---------- 逐宫详情 ---------- */
+.palace-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    padding: 4px 18px 18px;
+}
+
+.palace-detail {
+    padding: 13px 15px;
+    border-radius: 8px;
+    border: 0.5px solid var(--border-color);
+    background: var(--bg-primary);
+}
+
+.palace-detail.luck-good { border-top: 2px solid var(--green); }
+.palace-detail.luck-bad { border-top: 2px solid var(--red); }
+.palace-detail.luck-flat { border-top: 2px solid var(--gold); }
+
+.pd-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.pd-name {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: var(--gold-light);
+}
+
+.pd-luck { font-size: 0.78rem; color: var(--text-secondary); }
+.luck-good .pd-luck { color: var(--green); }
+.luck-bad .pd-luck { color: var(--red); }
+
+.pd-tags {
+    font-size: 0.74rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.pd-why {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.pd-act {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* ---------- 术语表 ---------- */
+.term-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px 16px;
+    padding: 4px 18px 18px;
+}
+
+.term-row {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 0.5px dashed rgba(38, 42, 54, 0.9);
+}
+
+.term-row span {
+    flex: 0 0 92px;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    color: var(--gold);
+}
+
+.term-row p {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* ---------- 基础概念卡片（统一口径后的排版） ---------- */
+.exp-grid {
+    gap: 12px;
+}
+
+.exp-item {
+    padding: 15px 17px;
+    border-radius: 10px;
+    border: 0.5px solid var(--border-color);
+    border-left: 2px solid rgba(191, 160, 85, 0.3);
+    background: var(--bg-card);
+    transition: border-color 0.2s ease;
+}
+
+.exp-item:hover {
+    border-color: rgba(191, 160, 85, 0.45);
+}
+
+.exp-item-title {
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    color: var(--gold-light);
+}
+
+.exp-item-category {
+    display: inline-block;
+    margin: 6px 0 8px;
+    padding: 1px 8px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    border: 0.5px solid currentColor;
+    color: var(--text-muted);
+}
+
+.exp-item-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.exp-item-act {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 0.5px dashed var(--border-color);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 768px) {
+    .verdict { padding: 20px 18px; }
+    .verdict-grade { font-size: 1.4rem; }
+    .verdict-act { font-size: 0.95rem; }
+    .basis-grid,
+    .use-grid,
+    .domain-grid,
+    .yiji-grid,
+    .palace-detail-grid {
+        grid-template-columns: 1fr;
+    }
+    .term-list { grid-template-columns: 1fr; }
+    .term-row span { flex-basis: 76px; }
+    .fold > summary { padding: 12px 14px; font-size: 0.9rem; }
+    .palace-detail-grid,
+    .term-list { padding-left: 14px; padding-right: 14px; }
+}

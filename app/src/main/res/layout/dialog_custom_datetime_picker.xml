@@ -34,7 +34,7 @@
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:letterSpacing="0.08"
-                android:layout_marginBottom="12dp"/>
+                android:layout_marginBottom="12dp" android:lineSpacingExtra="4dp" />
 
             <View
                 android:layout_width="match_parent"
@@ -63,23 +63,23 @@
                         android:maxWidth="84dp" android:textColor="@color/time_gold" android:textSize="20sp" android:textStyle="bold"
                         android:clickable="true" android:singleLine="true" android:ellipsize="none"
                         android:gravity="center" android:paddingHorizontal="5dp" android:paddingVertical="3dp"
-                        android:background="@drawable/card_background"/>
+                        android:background="@drawable/card_background" android:lineSpacingExtra="4dp" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-"
                         android:textColor="@color/gold_faint" android:textSize="18sp" android:textStyle="bold"
-                        android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:singleLine="true"/>
+                        android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:singleLine="true" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/sumMonth" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:maxWidth="56dp" android:textColor="@color/time_gold" android:textSize="20sp" android:textStyle="bold"
                         android:clickable="true" android:singleLine="true" android:ellipsize="none"
                         android:gravity="center" android:paddingHorizontal="5dp" android:paddingVertical="3dp"
-                        android:background="@drawable/card_background"/>
+                        android:background="@drawable/card_background" android:lineSpacingExtra="4dp" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-"
                         android:textColor="@color/gold_faint" android:textSize="18sp" android:textStyle="bold"
-                        android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:singleLine="true"/>
+                        android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:singleLine="true" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/sumDay" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:maxWidth="56dp" android:textColor="@color/time_gold" android:textSize="20sp" android:textStyle="bold"
                         android:clickable="true" android:singleLine="true" android:ellipsize="none"
                         android:gravity="center" android:paddingHorizontal="5dp" android:paddingVertical="3dp"
-                        android:background="@drawable/card_background"/>
+                        android:background="@drawable/card_background" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -93,15 +93,15 @@
                         android:maxWidth="56dp" android:textColor="@color/time_gold" android:textSize="20sp" android:textStyle="bold"
                         android:clickable="true" android:singleLine="true" android:ellipsize="none"
                         android:gravity="center" android:paddingHorizontal="5dp" android:paddingVertical="3dp"
-                        android:background="@drawable/card_background"/>
+                        android:background="@drawable/card_background" android:lineSpacingExtra="4dp" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":"
                         android:textColor="@color/gold_faint" android:textSize="18sp" android:textStyle="bold"
-                        android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:singleLine="true"/>
+                        android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:singleLine="true" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/sumMinute" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:maxWidth="56dp" android:textColor="@color/time_gold" android:textSize="20sp" android:textStyle="bold"
                         android:clickable="true" android:singleLine="true" android:ellipsize="none"
                         android:gravity="center" android:paddingHorizontal="5dp" android:paddingVertical="3dp"
-                        android:background="@drawable/card_background"/>
+                        android:background="@drawable/card_background" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -122,15 +122,15 @@
                     android:orientation="vertical" android:visibility="gone" android:paddingHorizontal="8dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:orientation="horizontal"
                         android:gravity="center" android:paddingHorizontal="12dp">
-                        <TextView android:id="@+id/yearPrev" android:layout_width="40dp" android:layout_height="40dp" android:text="‹"
+                        <TextView android:id="@+id/yearPrev" android:layout_width="40dp" android:minHeight="40dp" android:layout_height="wrap_content" android:text="‹"
                             android:textColor="@color/gold_faint" android:textSize="24sp" android:textStyle="bold" android:gravity="center"
-                            android:clickable="true" android:background="?android:attr/selectableItemBackground"/>
+                            android:clickable="true" android:background="?android:attr/selectableItemBackground" android:lineSpacingExtra="4dp" />
                         <TextView android:id="@+id/yearPage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                             android:textColor="@color/gold_faint" android:textSize="16sp" android:gravity="center"
-                            android:singleLine="true" android:ellipsize="none"/>
-                        <TextView android:id="@+id/yearNext" android:layout_width="40dp" android:layout_height="40dp" android:text="›"
+                            android:singleLine="true" android:ellipsize="none" android:lineSpacingExtra="4dp" />
+                        <TextView android:id="@+id/yearNext" android:layout_width="40dp" android:minHeight="40dp" android:layout_height="wrap_content" android:text="›"
                             android:textColor="@color/gold_faint" android:textSize="24sp" android:textStyle="bold" android:gravity="center"
-                            android:clickable="true" android:background="?android:attr/selectableItemBackground"/>
+                            android:clickable="true" android:background="?android:attr/selectableItemBackground" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                     <GridView android:id="@+id/yearGrid" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:numColumns="5" android:verticalSpacing="6dp" android:horizontalSpacing="4dp" android:paddingHorizontal="4dp"
@@ -160,15 +160,15 @@
                     android:orientation="vertical" android:visibility="gone" android:paddingHorizontal="8dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal"
                         android:gravity="center" android:paddingHorizontal="12dp">
-                        <TextView android:id="@+id/dayPrev" android:layout_width="40dp" android:layout_height="40dp" android:text="‹"
+                        <TextView android:id="@+id/dayPrev" android:layout_width="40dp" android:minHeight="40dp" android:layout_height="wrap_content" android:text="‹"
                             android:textColor="@color/gold_faint" android:textSize="24sp" android:textStyle="bold" android:gravity="center"
-                            android:clickable="true" android:background="?android:attr/selectableItemBackground"/>
+                            android:clickable="true" android:background="?android:attr/selectableItemBackground" android:lineSpacingExtra="4dp" />
                         <TextView android:id="@+id/dayTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                             android:textColor="@color/gold_faint" android:textSize="18sp" android:textStyle="bold" android:gravity="center"
-                            android:singleLine="true" android:ellipsize="none"/>
-                        <TextView android:id="@+id/dayNext" android:layout_width="40dp" android:layout_height="40dp" android:text="›"
+                            android:singleLine="true" android:ellipsize="none" android:lineSpacingExtra="4dp" />
+                        <TextView android:id="@+id/dayNext" android:layout_width="40dp" android:minHeight="40dp" android:layout_height="wrap_content" android:text="›"
                             android:textColor="@color/gold_faint" android:textSize="24sp" android:textStyle="bold" android:gravity="center"
-                            android:clickable="true" android:background="?android:attr/selectableItemBackground"/>
+                            android:clickable="true" android:background="?android:attr/selectableItemBackground" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                     <GridView android:id="@+id/dayGrid" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:numColumns="7" android:verticalSpacing="6dp" android:horizontalSpacing="4dp"
@@ -212,7 +212,7 @@
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
                     android:paddingHorizontal="16dp" android:layout_marginBottom="4dp">
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="当日宜忌"
-                        android:textColor="@color/gold_faint" android:textSize="15sp" android:textStyle="bold" android:layout_marginBottom="6dp"/>
+                        android:textColor="@color/gold_faint" android:textSize="15sp" android:textStyle="bold" android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/tvYiJi" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:textColor="@color/text_primary" android:textSize="13sp" android:lineSpacingExtra="4dp" android:text="加载中..."/>
                     <TextView android:id="@+id/tvDateGap" android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -226,13 +226,13 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
                 android:gravity="center">
-                <TextView android:id="@+id/cancelButton" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+                <TextView android:id="@+id/cancelButton" android:layout_width="0dp" android:minHeight="44dp" android:layout_height="wrap_content" android:layout_weight="1"
                     android:text="取消" android:textColor="@color/text_primary" android:textSize="16sp" android:gravity="center"
-                    android:clickable="true" android:background="?android:attr/selectableItemBackground"/>
+                    android:clickable="true" android:background="?android:attr/selectableItemBackground" android:lineSpacingExtra="4dp" />
                 <View android:layout_width="1dp" android:layout_height="24dp" android:background="@color/border_light" android:layout_marginHorizontal="16dp"/>
-                <TextView android:id="@+id/confirmButton" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+                <TextView android:id="@+id/confirmButton" android:layout_width="0dp" android:minHeight="44dp" android:layout_height="wrap_content" android:layout_weight="1"
                     android:text="确定" android:textColor="@color/gold_faint" android:textSize="16sp" android:textStyle="bold"
-                    android:gravity="center" android:clickable="true" android:background="?android:attr/selectableItemBackground"/>
+                    android:gravity="center" android:clickable="true" android:background="?android:attr/selectableItemBackground" android:lineSpacingExtra="4dp" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

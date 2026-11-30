@@ -31,16 +31,17 @@ public class AuspiciousDayActivity extends Activity {
     private static final int RANGE_DAYS = 180;
     private static final String KEY_SELECTED_CATEGORY = "selected_category";
 
-    // 事项类别：name + 宜此事的建除神(good) + 忌此事的建除神(bad)
+    // 事项类别：分类判定直接由黄历 YI_MAP/JI_MAP 的关键词派生，
+    // 不再维护第二套 good/bad 建除数组，避免「分类说吉、宜忌说忌」互相打脸。
     private static class Category {
         String name;
-        String[] good;
-        String[] bad;
+        String[] yiKeys;
+        String[] jiKeys;
 
-        Category(String name, String[] good, String[] bad) {
+        Category(String name, String[] yiKeys, String[] jiKeys) {
             this.name = name;
-            this.good = good;
-            this.bad = bad;
+            this.yiKeys = yiKeys;
+            this.jiKeys = jiKeys;
         }
     }
 
@@ -114,18 +115,18 @@ public class AuspiciousDayActivity extends Activity {
     }
 
     private void initCategories() {
-        categories.add(new Category("嫁娶", new String[]{"成", "开", "定", "危", "平"}, new String[]{"破", "收", "闭", "建"}));
-        categories.add(new Category("开市开业", new String[]{"开", "成", "满", "定"}, new String[]{"破", "闭", "建", "收"}));
-        categories.add(new Category("移徙搬家", new String[]{"成", "开", "定", "平"}, new String[]{"破", "危", "收", "闭"}));
-        categories.add(new Category("出行", new String[]{"建", "除", "满", "平", "定", "成", "开"}, new String[]{"破", "收", "闭", "危"}));
-        categories.add(new Category("动土修造", new String[]{"定", "执", "成", "开", "建"}, new String[]{"破", "闭"}));
-        categories.add(new Category("祭祀祈福", new String[]{"除", "定", "执", "成", "开", "平"}, new String[]{"破"}));
-        categories.add(new Category("安葬", new String[]{"收", "成", "开", "定", "闭"}, new String[]{"破", "建"}));
-        categories.add(new Category("入宅", new String[]{"成", "开", "定", "平"}, new String[]{"破", "危", "收", "闭"}));
-        categories.add(new Category("订盟纳采", new String[]{"定", "成", "开", "执"}, new String[]{"破", "闭"}));
-        categories.add(new Category("求医治病", new String[]{"除", "破", "收"}, new String[]{}));
-        categories.add(new Category("纳财", new String[]{"收", "满", "开", "成"}, new String[]{"破", "闭"}));
-        categories.add(new Category("赴任求官", new String[]{"开", "成", "定"}, new String[]{"除", "破"}));
+        categories.add(new Category("嫁娶", new String[]{"嫁娶"}, new String[]{"嫁娶"}));
+        categories.add(new Category("开市开业", new String[]{"开市"}, new String[]{"开市"}));
+        categories.add(new Category("搬家（移徙）", new String[]{"移徙"}, new String[]{"移徙"}));
+        categories.add(new Category("出行", new String[]{"出行"}, new String[]{"出行"}));
+        categories.add(new Category("动土修造", new String[]{"动土", "修造"}, new String[]{"动土", "修造"}));
+        categories.add(new Category("祭祀祈福", new String[]{"祭祀", "祈福"}, new String[]{"祭祀", "祈福"}));
+        categories.add(new Category("安葬", new String[]{"安葬"}, new String[]{"安葬"}));
+        categories.add(new Category("入宅", new String[]{"入宅"}, new String[]{"入宅"}));
+        categories.add(new Category("订盟纳采", new String[]{"订盟"}, new String[]{"订盟"}));
+        categories.add(new Category("求医治病", new String[]{"求医", "治病", "疗病", "医疗"}, new String[]{"求医", "治病", "医疗"}));
+        categories.add(new Category("纳财", new String[]{"纳财"}, new String[]{"纳财"}));
+        categories.add(new Category("赴任求官", new String[]{"求官", "上任"}, new String[]{"求官", "上任"}));
     }
 
     private void updateRangeText() {
@@ -263,7 +264,7 @@ public class AuspiciousDayActivity extends Activity {
         }
 
         // 排版优化：标题先给结果与口径（凭什么筛出来的），再列日
-        resultTitle.setText(cat.name + " · 可用 " + days.size() + " 天（按建除十二神筛，凶日已剔除）");
+        resultTitle.setText(cat.name + " · 可用 " + days.size() + " 天（已按建除十二神过滤，不利的日子不列）");
         resultList.setAdapter(new DayAdapter(days));
         resultList.setOnItemClickListener((parent, view, position, id) -> {
             AlmanacDay ad = (AlmanacDay) parent.getItemAtPosition(position);
@@ -272,13 +273,21 @@ public class AuspiciousDayActivity extends Activity {
     }
 
     private String judgeLevel(String jianChu, Category cat) {
-        for (String g : cat.good) {
-            if (g.equals(jianChu)) return "吉";
-        }
-        for (String b : cat.bad) {
-            if (b.equals(jianChu)) return "凶";
-        }
+        boolean inYi = containsAny(HuangLi.getYi(jianChu), cat.yiKeys);
+        boolean inJi = containsAny(HuangLi.getJi(jianChu), cat.jiKeys);
+        if (inYi && !inJi) return "吉";
+        if (inJi && !inYi) return "凶";
         return "平";
+    }
+
+    private boolean containsAny(String[] source, String[] keys) {
+        if (source == null || keys == null) return false;
+        for (String item : source) {
+            for (String key : keys) {
+                if (item != null && item.contains(key)) return true;
+            }
+        }
+        return false;
     }
 
     private class DayAdapter extends BaseAdapter {

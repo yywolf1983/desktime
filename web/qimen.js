@@ -94,9 +94,11 @@
 
         const ydNum = calcYear % 100;
         const D = 0.2422;
-        const solarTerms = (calcYear >= 2000) ? year21 : year20;
+        const solarTerms = (calcYear >= 2001) ? year21 : year20;
 
-        let day = Math.floor(ydNum * D + solarTerms[jieqiIndex]) - Math.floor((ydNum - 1) / 4);
+        const leapBase = (jieqiIndex <= 1 || jieqiIndex >= 22)
+            ? Math.trunc((ydNum - 1) / 4) : Math.trunc(ydNum / 4);
+        let day = Math.floor(ydNum * D + solarTerms[jieqiIndex]) - leapBase;
         const month = months[jieqiIndex];
 
         if (month === 2) {
@@ -363,6 +365,13 @@
      * 值符星 = 旬首所在宫的「地盘九星」；值使门 = 旬首所在宫的「地盘八门」（中宫寄坤）。
      * 返回 {xunShou, xunShouGan, xunShouPalace, zhiFuStar, zhiShiDoor}
      */
+    function getXunShouGanForPillar(pillar) {
+        const idx = LIUJIAZI.indexOf(pillar);
+        const xunshouList = ['甲子', '甲戌', '甲申', '甲午', '甲辰', '甲寅'];
+        const xunShou = idx >= 0 ? xunshouList[Math.floor(idx / 10)] : '甲子';
+        return XUNSHOU_GAN[xunShou] || '戊';
+    }
+
     function getXunShouInfoStandard(timeGan, timeZhi, diPan) {
         const shiGanzhi = timeGan + timeZhi;
         let shiIdx = LIUJIAZI.indexOf(shiGanzhi);
@@ -371,9 +380,10 @@
         const xunShou = xunshouList[Math.floor(shiIdx / 10)] || '甲子';
         const xunShouGan = XUNSHOU_GAN[xunShou] || '戊';
         const xunShouPalace = getXunShouPalace(xunShou, diPan);
-        const zhiFuStar = DI_PAN_STARS[xunShouPalace];
-        let zhiShiDoor = DI_PAN_DOORS[xunShouPalace];
-        if (!zhiShiDoor) zhiShiDoor = DI_PAN_DOORS[1]; // 中宫寄坤二宫（死门）
+        // 中宫寄坤随天芮：旬首落中宫时值符星取天芮、值使门取死门。
+        const zhiFuStar = DI_PAN_STARS[xunShouPalace === 4 ? 1 : xunShouPalace];
+        let zhiShiDoor = DI_PAN_DOORS[xunShouPalace === 4 ? 1 : xunShouPalace];
+        if (!zhiShiDoor) zhiShiDoor = DI_PAN_DOORS[1];
         return { xunShou, xunShouGan, xunShouPalace, zhiFuStar, zhiShiDoor };
     }
 
@@ -439,9 +449,8 @@
         // 转盘口径：八卦环序顺/逆布，跳过中宫
         const result = new Array(9);
         const ring = [0, 7, 2, 3, 8, 1, 6, 5]; // 坎 艮 震 巽 离 坤 兑 乾
-        const yangShenOrder = ['值符', '螣蛇', '太阴', '六合', '白虎', '玄武', '九地', '九天'];
-        const yinShenOrder = ['值符', '九天', '九地', '玄武', '白虎', '六合', '太阴', '螣蛇'];
-        const bashenOrder = isYangDun ? yangShenOrder : yinShenOrder;
+        // 阴遁只反转环序方向，次序表始终固定，避免与 Android 端双重反转错位。
+        const bashenOrder = ['值符', '螣蛇', '太阴', '六合', '白虎', '玄武', '九地', '九天'];
 
         const seat = zhiFuPalace === 4 ? 1 : zhiFuPalace; // 中宫寄坤
         let ringIdx = 0;
@@ -687,6 +696,18 @@
         return gj;
     }
 
+    function kongWangOfDay(dayPillar) {
+        const idx = LIUJIAZI.indexOf(dayPillar);
+        if (idx < 0) return '';
+        return ['戌亥', '申酉', '午未', '辰巳', '寅卯', '子丑'][Math.floor(idx / 10)] || '';
+    }
+    function isPalaceInKongWang(palace, kongWang) {
+        if (!kongWang) return false;
+        const palaceZhis = ['子', '未申', '卯', '辰巳', '', '戌亥', '酉', '丑寅', '午'];
+        for (const ch of palaceZhis[palace]) if (kongWang.includes(ch)) return true;
+        return false;
+    }
+
     /* ===================== 旺衰 / 吉凶 ===================== */
     function getYueLingWuXing(jieqi) {
         if (!jieqi) return '木';
@@ -829,8 +850,11 @@
         // 全盘校准评分（基于整体排盘，与 App QiMenCalculator 一致）：
         // ① 定位日干宫、时干宫（主体/事体用神宫）
         const dayGan = sizhu.dayPillar.charAt(0);
-        const riGanPalace = tianPan.indexOf(dayGan);
-        const shiGanPalace = tianPan.indexOf(timeGan);
+        // 天盘无甲：甲遁旬首六仪，用旬首六仪所在宫代替。
+        const riGanOnPan = dayGan === '甲' ? getXunShouGanForPillar(sizhu.dayPillar) : dayGan;
+        const shiGanOnPan = timeGan === '甲' ? xunShouGan : timeGan;
+        const riGanPalace = tianPan.indexOf(riGanOnPan);
+        const shiGanPalace = tianPan.indexOf(shiGanOnPan);
         // ② 全盘基调：四核心宫基础分 → 宏观倾向（−1/0/+1）
         const boardBias = calcBoardBias(nineStars, eightDoors, eightGods, wangCui,
                                         zhiFuPalace, zhiShiPalace, riGanPalace, shiGanPalace);
@@ -839,8 +863,10 @@
                                  dayGan, timeGan, sizhu.timePillar, zhiShiPalace, xunShou);
         const luck = new Array(9);
         for (let i = 0; i < 9; i++) {
-            let score = luckScore(nineStars[i], eightDoors[i], eightGods[i], wangCui[i])
+            // 中宫天禽寄坤，不参与评级；日空之宫力量打折，与 Android 端一致。
+            let score = luckScore(i === 4 ? '' : nineStars[i], eightDoors[i], eightGods[i], wangCui[i])
                       + gj[i][0] + boardBias;
+            if (i !== 4 && isPalaceInKongWang(i, kongWangOfDay(sizhu.dayPillar))) score -= 1;
             if (gj[i][1] === 1 && score > 1) score = 1;   // 大凶格局封顶「平吉」
             luck[i] = scoreToLabel(score);
         }

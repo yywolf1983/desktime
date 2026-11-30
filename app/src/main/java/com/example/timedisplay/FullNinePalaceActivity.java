@@ -687,12 +687,12 @@ public class FullNinePalaceActivity extends Activity {
         sbBasic.append("<font color='#CCB866'><b>")
                .append(jieqi).append(" · ").append(isYangDun ? "阳遁" : "阴遁").append(ju).append("局")
                .append("</b></font>　旬首 ").append(xunShou)
-               .append("　空亡 <font color='#F3BA66'>").append(kongWang).append("</font>")
+               .append("　空亡(日空) <font color='#F3BA66'>").append(kongWang).append("</font>")
                .append("　马星 ").append(maXing).append("<br/>");
         sbBasic.append("<font color='#7C8C9C'>")
                .append(getWangCuiBrief(wangCui, DIRECTIONS))
                .append("</font><br/>");
-        sbBasic.append("<font color='#7C8C9C'>空亡：").append(getKongWangBrief(kongWang))
+        sbBasic.append("<font color='#7C8C9C'>日空：").append(getKongWangBrief(kongWang))
                .append("　马星：").append(getMaXingBrief(maXing)).append("</font>");
         expBasic.setText(android.text.Html.fromHtml(sbBasic.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
@@ -718,7 +718,7 @@ public class FullNinePalaceActivity extends Activity {
         sbZhifuZhishi.append("<font color='").append(zhiShiColor).append("'><b>值使 ").append(zhiShiDoor).append("门</b></font>")
           .append("（").append(getDoorGrade(zhiShiDoor)).append("）落").append(PALACE_NAMES[zhiShiPalace])
           .append("　<font color='#7C8C9C'>").append(getDoorOneLine(zhiShiDoor)).append("</font><br/>");
-        sbZhifuZhishi.append("<font color='#7C8C9C'>　动作：").append(getDoorAction(zhiShiDoor)).append("</font>");
+        sbZhifuZhishi.append("<font color='#7C8C9C'>　属性：").append(getDoorOneLine(zhiShiDoor)).append("（依据项，具体动作见下方建议）</font>");
         expZhifuZhishi.setText(android.text.Html.fromHtml(sbZhifuZhishi.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         StringBuilder sbGan = new StringBuilder();
@@ -805,10 +805,35 @@ public class FullNinePalaceActivity extends Activity {
         expDirection.setText(android.text.Html.fromHtml(sbDirection.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         StringBuilder sbYiJi = new StringBuilder();
-        sbYiJi.append("<b>可办</b>（依据：值使").append(zhiShiDoor).append("门·").append(getDoorGrade(zhiShiDoor)).append("）\n");
-        String[] yiItems = getYiActivitiesDetailed(zhiShiDoor, timeGan);
-        for (int i = 0; i < Math.min(yiItems.length, 3); i++) {
-            sbYiJi.append("　· ").append(yiItems[i]).append(i == 2 ? "" : "\n");
+        boolean zhiShiIsBad = "死".equals(zhiShiDoor) || "惊".equals(zhiShiDoor) || "伤".equals(zhiShiDoor);
+        if (zhiShiIsBad) {
+            // 凶门不作「可办」依据：先给缓办，再从三吉门里找可办方向。
+            sbYiJi.append("<b>缓办</b>（依据：值使").append(zhiShiDoor).append("门·").append(getDoorGrade(zhiShiDoor)).append("）\n");
+            String[] badItems = getJiActivitiesDetailed(zhiShiDoor, timeGan);
+            for (int i = 0; i < Math.min(badItems.length, 3); i++) {
+                sbYiJi.append("　· ").append(badItems[i]).append(i == 2 ? "" : "\n");
+            }
+            String goodDoor = "";
+            for (int i = 0; i < 9; i++) {
+                String gd = eightDoors[i];
+                if ("开".equals(gd) || "休".equals(gd) || "生".equals(gd)) { goodDoor = gd; break; }
+            }
+            sbYiJi.append("\n\n<b>可办</b>");
+            if (!goodDoor.isEmpty()) {
+                sbYiJi.append("（依据：").append(goodDoor).append("门落吉方）\n");
+                String[] yiItems = getYiActivitiesDetailed(goodDoor, timeGan);
+                for (int i = 0; i < Math.min(yiItems.length, 3); i++) {
+                    sbYiJi.append("　· ").append(yiItems[i]).append(i == 2 ? "" : "\n");
+                }
+            } else {
+                sbYiJi.append("（本局无三吉门）\n　· 按平宫办，重要事改期");
+            }
+        } else {
+            sbYiJi.append("<b>可办</b>（依据：值使").append(zhiShiDoor).append("门·").append(getDoorGrade(zhiShiDoor)).append("）\n");
+            String[] yiItems = getYiActivitiesDetailed(zhiShiDoor, timeGan);
+            for (int i = 0; i < Math.min(yiItems.length, 3); i++) {
+                sbYiJi.append("　· ").append(yiItems[i]).append(i == 2 ? "" : "\n");
+            }
         }
         // 缓办取「第一个凶门」所主之忌，与本盘对应，而不是只跟值使门走
         String firstBadDoor = "";
@@ -816,7 +841,7 @@ public class FullNinePalaceActivity extends Activity {
             String dd = eightDoors[i];
             if ("死".equals(dd) || "惊".equals(dd) || "伤".equals(dd)) { firstBadDoor = dd; break; }
         }
-        sbYiJi.append("\n\n<b>缓办</b>");
+        if (!zhiShiIsBad) sbYiJi.append("\n\n<b>缓办</b>");
         if (!firstBadDoor.isEmpty()) {
             sbYiJi.append("（依据：").append(firstBadDoor).append("门落凶方）\n");
             String[] jiItems = getJiActivitiesDetailed(firstBadDoor, timeGan);
@@ -832,7 +857,9 @@ public class FullNinePalaceActivity extends Activity {
         String shiGanLuck = shiGanPalace >= 0 ? luckData[shiGanPalace] : "未知";
         
         StringBuilder sbLife = new StringBuilder();
-        sbLife.append(buildDomainAdvice(zhiShiDoor, zhiFuStar, riGanPalace >= 0 ? wangCui[riGanPalace] : "平", zhiShiPalace, PALACE_NAMES));
+        // 六域各自取用神宫的旺衰，不再六个面共用日干宫一个值。
+        int[] domainPalaces = getDomainPalaces(eightDoors, nineStars, riGanPalace, zhiFuPalace, zhiShiPalace);
+        sbLife.append(buildDomainAdvice(zhiShiDoor, zhiFuStar, wangCui, domainPalaces, PALACE_NAMES));
         expLife.setText(android.text.Html.fromHtml(sbLife.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         StringBuilder sbTime = new StringBuilder();
@@ -937,7 +964,9 @@ public class FullNinePalaceActivity extends Activity {
                    + "；" + getStarAction(zhiFuStar) + "。急事可先走" + palaceNames[zhiFuPalace] + "。";
         }
 
-        String stats = "吉宫 " + lucky + "　凶宫 " + unlucky + "　平宫 " + flat;
+        // 首屏术语脚注：每个术语一句话白话，完整定义留在细节区。
+        String stats = "吉宫 " + lucky + "　凶宫 " + unlucky + "　平宫 " + flat
+                     + "\n值符=主导星　值使=主办门　空亡=力量打折　马星=走动变化";
         return new String[]{grades[idx], reason.toString(), action, stats, colors[idx]};
     }
 
@@ -1042,7 +1071,7 @@ public class FullNinePalaceActivity extends Activity {
         {"财务", "生开", "休", "天任天禽天心", "天蓬"},
         {"沟通", "开景", "休生", "天辅天心", "天柱天蓬"},
         {"出行", "开休", "生景", "天冲天任", "天蓬天芮"},
-        {"健康", "生休", "开", "天芮天心", "天蓬天柱"},
+        {"健康", "生休", "开", "天心", "天蓬天柱"},
         {"心神", "休杜", "景生", "天禽天心", "天蓬"}
     };
 
@@ -1064,8 +1093,30 @@ public class FullNinePalaceActivity extends Activity {
 
     private static final String[] DOOR_ORDER = {"休", "生", "伤", "杜", "景", "死", "惊", "开"};
 
-    /** 六个面：门 + 星 + 旺衰 三因子打分，输出判断与动作。 */
-    private String buildDomainAdvice(String door, String star, String wangCui, int zhiShiPalace, String[] palaceNames) {
+    /** 各生活面取用神宫：事业看值使宫，财务看生门，沟通看景门，出行看开门，健康看病星，心神看日干宫。 */
+    private int[] getDomainPalaces(String[] doors, String[] stars, int riGanPalace, int zhiFuPalace, int zhiShiPalace) {
+        int fallback = riGanPalace >= 0 ? riGanPalace : 0;
+        int[] palaces = new int[DOMAIN_DEFS.length];
+        palaces[0] = zhiShiPalace >= 0 ? zhiShiPalace : fallback;
+        palaces[1] = findPalace(doors, "生", fallback);
+        palaces[2] = findPalace(doors, "景", fallback);
+        palaces[3] = findPalace(doors, "开", fallback);
+        palaces[4] = findPalace(stars, "天芮", zhiFuPalace >= 0 ? zhiFuPalace : fallback);
+        palaces[5] = fallback;
+        return palaces;
+    }
+
+    private int findPalace(String[] values, String target, int fallback) {
+        if (values != null) {
+            for (int i = 0; i < values.length; i++) {
+                if (target.equals(values[i])) return i;
+            }
+        }
+        return fallback;
+    }
+
+    /** 六个面：门 + 星 + 各自用神宫旺衰 三因子打分，输出判断与动作。 */
+    private String buildDomainAdvice(String door, String star, String[] wangCui, int[] domainPalaces, String[] palaceNames) {
         int dIdx = -1;
         if (door != null) {
             for (int i = 0; i < DOOR_ORDER.length; i++) {
@@ -1081,15 +1132,18 @@ public class FullNinePalaceActivity extends Activity {
             else score -= 1;
             if (star != null && DOMAIN_DEFS[k][3].contains(star)) score += 2;
             else if (star != null && DOMAIN_DEFS[k][4].contains(star)) score -= 1;
-            if ("旺".equals(wangCui) || "相".equals(wangCui)) score += 1;
-            else if ("囚".equals(wangCui) || "死".equals(wangCui)) score -= 1;
+            int palace = domainPalaces[k];
+            String wc = (wangCui != null && palace >= 0 && palace < wangCui.length) ? wangCui[palace] : "平";
+            if ("旺".equals(wc) || "相".equals(wc)) score += 1;
+            else if ("囚".equals(wc) || "死".equals(wc)) score -= 1;
 
             String lv = score >= 4 ? "可办" : score >= 2 ? "可办，有保留" : "缓办";
             String color = score >= 4 ? "#3FA34D" : score >= 2 ? "#E6C46A" : "#E0593B";
             String act = dIdx >= 0 ? DOMAIN_ACTIONS[k][dIdx] : "按常理办";
 
             sb.append("<b>").append(name).append("</b>　<font color='").append(color).append("'>").append(lv).append("</font>")
-              .append("　<font color='#7C8C9C'>").append(door).append("门×").append(star).append("×").append(wangCui).append("</font><br/>")
+              .append("　<font color='#7C8C9C'>").append(door).append("门×").append(star).append("×").append(wc)
+              .append("（").append(palaceNames[palace]).append("）</font><br/>")
               .append("<font color='#7C8C9C'>　→ ").append(act).append("</font>")
               .append(k == DOMAIN_DEFS.length - 1 ? "" : "<br/><br/>");
         }
@@ -1949,14 +2003,8 @@ public class FullNinePalaceActivity extends Activity {
         }
         
         if (star != null && !star.isEmpty()) {
-            tip.append("·");
-            if (star.equals("天辅") || star.equals("天心")) {
-                tip.append("吉");
-            } else if (star.equals("天蓬") || star.equals("天任")) {
-                tip.append("中");
-            } else {
-                tip.append("平");
-            }
+            // 宫格提示与详情/评分使用同一套九星品级，避免天任、天蓬出现第三套口径。
+            tip.append("·").append(getStarGrade(star));
         }
         
         return tip.toString();
@@ -2022,34 +2070,33 @@ public class FullNinePalaceActivity extends Activity {
         if (door != null) {
             switch (door) {
                 case "开":
-                    yiList.add("谒贵求谋"); yiList.add("立宅赴官"); yiList.add("出行商贾");
-                    yiList.add("开业签约");
+                    yiList.add("约见关键人"); yiList.add("递交材料"); yiList.add("谈合作条件");
+                    yiList.add("签约开业");
                     break;
                 case "生":
-                    yiList.add("嫁娶造作"); yiList.add("求财营商"); yiList.add("置业储蓄");
-                    yiList.add("出入经营");
+                    yiList.add("推进合作"); yiList.add("谈钱下单"); yiList.add("储蓄置业");
+                    yiList.add("做长期安排");
                     break;
                 case "休":
-                    yiList.add("赴官迁徙"); yiList.add("祭祀入宅"); yiList.add("婚姻产育");
-                    yiList.add("谒贵休养");
+                    yiList.add("休整复盘"); yiList.add("整理居所"); yiList.add("温和沟通");
+                    yiList.add("见熟人");
                     break;
                 case "景":
-                    yiList.add("上书献策"); yiList.add("奏对选拔"); yiList.add("求名举科");
-                    yiList.add("文书印信");
+                    yiList.add("提交材料"); yiList.add("作汇报"); yiList.add("准备考试");
+                    yiList.add("对外发布");
                     break;
                 case "杜":
-                    yiList.add("躲灾避难"); yiList.add("隐伏逃藏"); yiList.add("追邪伐盗");
-                    yiList.add("密谋保密");
+                    yiList.add("暂缓对外"); yiList.add("整理资料"); yiList.add("内部研发");
+                    yiList.add("保密收口");
                     break;
                 case "伤":
-                    yiList.add("渔猎捕捉"); yiList.add("索债追亡"); yiList.add("博弈竞技");
+                    yiList.add("处理竞争事务"); yiList.add("追讨欠款"); yiList.add("竞技博弈");
                     break;
                 case "死":
-                    yiList.add("吊死送丧"); yiList.add("葬埋捕捉"); yiList.add("畋猎刑戮");
-                    yiList.add("清理守成");
+                    yiList.add("收尾清理"); yiList.add("复盘归档"); yiList.add("控制新增投入");
                     break;
                 case "惊":
-                    yiList.add("词讼捕捉"); yiList.add("设疑伏兵"); yiList.add("掩捕逃亡");
+                    yiList.add("核实信息"); yiList.add("处理纠纷"); yiList.add("减少表态");
                     break;
             }
         }
@@ -2163,7 +2210,7 @@ public class FullNinePalaceActivity extends Activity {
             case "相": return "日干落宫得生而相：有助易成，进则可望。";
             case "休": return "日干落宫休废：气退不可用，宜静养守常。";
             case "囚": return "日干落宫受制被囚：滞碍难行，宜守不宜攻。";
-            case "死": return "日干落宫临死地：百事无成，宜固守勿动。";
+            case "死": return "日干落宫临死地：此时不宜启动新事，宜守成待变。";
             default: return "旺衰未明";
         }
     }
@@ -2221,6 +2268,7 @@ public class FullNinePalaceActivity extends Activity {
         sb.append(getTitleColor).append("<b>【局法】</b> ").append(getClose)
           .append(jieqi).append("　").append(dunType).append(ju).append("局").append(shunNi).append("行")
           .append("<br/>");
+        sb.append("<font color='#E6C46A'>　口径：本盘用拆补法（日柱符头定上/中/下元），未用置闰、超神接气。</font><br/>");
         sb.append("<font color='#7C8C9C'>　《烟波钓叟歌》：「阴阳二遁分顺逆，一气三元人莫测；")
           .append("五日都来换一元，接气超神为准的。」</font><br/><br/>");
 

@@ -693,26 +693,13 @@ public class MainActivity extends Activity {
         int hour = calendar.get(Calendar.HOUR_OF_DAY);
         int minute = calendar.get(Calendar.MINUTE);
         
-        // 计算四柱
-        String yearPillar = calculateYearPillar(year, month, day);
-        String monthPillar = calculateMonthPillar(year, month, day, yearPillar.substring(0, 1));
-        
-        int calcYear = year;
-        int calcMonth = month;
-        int calcDay = day;
-        if (hour >= 23) {
-            calcDay++;
-            if (calcDay > getDaysInMonth(calcYear, calcMonth)) {
-                calcDay = 1;
-                calcMonth++;
-                if (calcMonth > 12) {
-                    calcMonth = 1;
-                    calcYear++;
-                }
-            }
-        }
-        String dayPillar = calculateDayPillar(calcYear, calcMonth, calcDay);
-        String timePillar = calculateTimePillar(hour, minute, dayPillar.substring(0, 1));
+        // 四柱统一由 GanZhiUtil 推算：晚子时（23:00 后）归次日，年/月/日/时口径一致，
+        // 避免「日柱进位、年月柱仍停在当日」的拼盘盘面。
+        String[] fourGanZhi = GanZhiUtil.getFourPillars(year, month, day, hour, minute);
+        String yearPillar = fourGanZhi[0];
+        String monthPillar = fourGanZhi[1];
+        String dayPillar = fourGanZhi[2];
+        String timePillar = fourGanZhi[3];
         
         // 格式化四柱显示
         String fourPillars = yearPillar + " " + monthPillar + " " + dayPillar + " " + timePillar;
@@ -785,168 +772,25 @@ public class MainActivity extends Activity {
         
     }
 
-    // 计算年柱（以立春为年分界，与当年立春日期比较精确判定）
+    // 干支计算统一委托 GanZhiUtil，保留方法名仅为兼容既有调用点。
     private String calculateYearPillar(int year, int month, int day) {
-        java.util.Calendar cal = java.util.Calendar.getInstance();
-        cal.set(year, month - 1, day, 12, 0, 0);
-        cal.set(java.util.Calendar.MILLISECOND, 0);
-        // 八字年柱以立春为界：当年立春之前（冬至/小寒/大寒段）属上一年
-        int[] lichun = JieqiData.getJieqiDate(year, 0);
-        java.util.Calendar lichunCal = java.util.Calendar.getInstance();
-        lichunCal.set(lichun[0], lichun[1] - 1, lichun[2], 12, 0, 0);
-        lichunCal.set(java.util.Calendar.MILLISECOND, 0);
-        if (cal.before(lichunCal)) {
-            year = year - 1;
-        }
-        
-        // 计算年干支（1900年为庚子年）
-        int baseYear = 1900; // 庚子年
-        int baseIndex = 36;  // 庚子年在60甲子中的索引
-        
-        int yearDiff = year - baseYear;
-        // 归一化到 0..59：Java 的 % 对负数返回负余数，早于 1864 年会越界崩溃。
-        int yearIndex = ((baseIndex + yearDiff) % 60 + 60) % 60;
-
-        int yearGanIndex = yearIndex % 10;
-        int yearZhiIndex = yearIndex % 12;
-        
-        String yearGan = TIANGAN[yearGanIndex];
-        String yearZhi = DIZHI[yearZhiIndex];
-        
-        return yearGan + yearZhi;
+        return GanZhiUtil.getYearPillar(year, month, day);
     }
-    
-    // 获取月支（节月：以二十四节气为分界）
+
     private String getMonthZhi(int year, int month, int day) {
-        java.util.Calendar cal = java.util.Calendar.getInstance();
-        cal.set(year, month - 1, day, 12, 0, 0);
-        cal.set(java.util.Calendar.MILLISECOND, 0);
-        String jieqi = JieqiData.getCurrentJieqi(cal);
-        switch (jieqi) {
-            case "立春":
-            case "雨水":  return "寅";
-            case "惊蛰":
-            case "春分":  return "卯";
-            case "清明":
-            case "谷雨":  return "辰";
-            case "立夏":
-            case "小满":  return "巳";
-            case "芒种":
-            case "夏至":  return "午";
-            case "小暑":
-            case "大暑":  return "未";
-            case "立秋":
-            case "处暑":  return "申";
-            case "白露":
-            case "秋分":  return "酉";
-            case "寒露":
-            case "霜降":  return "戌";
-            case "立冬":
-            case "小雪":  return "亥";
-            case "大雪":
-            case "冬至":  return "子";
-            case "小寒":
-            case "大寒":  return "丑";
-            default:       return "寅";
-        }
+        return GanZhiUtil.getMonthZhi(year, month, day);
     }
 
-    // 计算月柱
     private String calculateMonthPillar(int year, int month, int day, String yearGan) {
-        String monthZhi = getMonthZhi(year, month, day);
-        
-        // 使用五虎遁诀计算月干
-        String yinMonthGan = WUHUDUN.get(yearGan);
-        if (yinMonthGan == null) {
-            yinMonthGan = "丙";
-        }
-        int yinGanIndex = java.util.Arrays.asList(TIANGAN).indexOf(yinMonthGan);
-        
-        // 计算月支对应的偏移量
-        int monthZhiIndex = java.util.Arrays.asList(MONTH_ZHI_LIST).indexOf(monthZhi);
-        int monthGanIndex = (yinGanIndex + monthZhiIndex) % 10;
-        String monthGan = TIANGAN[monthGanIndex];
-        
-        return monthGan + monthZhi;
+        return GanZhiUtil.getMonthPillar(year, month, day);
     }
 
-    // 计算日柱
     private String calculateDayPillar(int year, int month, int day) {
-        try {
-            // 采用整数儒略日算法求两日期之间的纯日历天数差，避免毫秒差在夏令时
-            // 切换日（1986-1991 中国曾实行夏时制）产生 ±1 天的误差，确保日柱准确。
-            int daysDiff = julianDay(year, month, day) - julianDay(1900, 1, 1);
-            int baseGanzhiIndex = 10; // 1900年1月1日为甲戌日
-            int ganzhiIndex = (baseGanzhiIndex + daysDiff) % 60;
-            if (ganzhiIndex < 0) ganzhiIndex += 60;
-            return LIUJIAZI[ganzhiIndex];
-        } catch (Exception e) {
-            e.printStackTrace();
-            return "甲午"; // 默认值
-        }
+        return GanZhiUtil.getDayPillar(year, month, day);
     }
 
-    // 儒略日数（整数部分，用于求两日期之间的整数天数差）
-    private static int julianDay(int y, int m, int d) {
-        if (m <= 2) { y -= 1; m += 12; }
-        int a = y / 100;
-        int b = 2 - a + a / 4;
-        return (int) (365.25 * (y + 4716)) + (int) (30.6001 * (m + 1)) + d + b - 1524;
-    }
-
-    // 计算时柱（带日柱天干）
     private String calculateTimePillar(int hour, int minute, String dayGan) {
-        String hourZhi = "子";
-        int hourZhiIndex = 0;
-        
-        if (hour >= 23 || hour < 1) {
-            hourZhi = "子";
-            hourZhiIndex = 0;
-        } else if (hour >= 1 && hour < 3) {
-            hourZhi = "丑";
-            hourZhiIndex = 1;
-        } else if (hour >= 3 && hour < 5) {
-            hourZhi = "寅";
-            hourZhiIndex = 2;
-        } else if (hour >= 5 && hour < 7) {
-            hourZhi = "卯";
-            hourZhiIndex = 3;
-        } else if (hour >= 7 && hour < 9) {
-            hourZhi = "辰";
-            hourZhiIndex = 4;
-        } else if (hour >= 9 && hour < 11) {
-            hourZhi = "巳";
-            hourZhiIndex = 5;
-        } else if (hour >= 11 && hour < 13) {
-            hourZhi = "午";
-            hourZhiIndex = 6;
-        } else if (hour >= 13 && hour < 15) {
-            hourZhi = "未";
-            hourZhiIndex = 7;
-        } else if (hour >= 15 && hour < 17) {
-            hourZhi = "申";
-            hourZhiIndex = 8;
-        } else if (hour >= 17 && hour < 19) {
-            hourZhi = "酉";
-            hourZhiIndex = 9;
-        } else if (hour >= 19 && hour < 21) {
-            hourZhi = "戌";
-            hourZhiIndex = 10;
-        } else {
-            hourZhi = "亥";
-            hourZhiIndex = 11;
-        }
-        
-        String startGan = WUSHUDUN_MAP.get(dayGan);
-        if (startGan == null) {
-            startGan = "甲";
-        }
-        int startGanIndex = java.util.Arrays.asList(TIANGAN).indexOf(startGan);
-        
-        int hourGanIndex = (startGanIndex + hourZhiIndex) % 10;
-        String hourGan = TIANGAN[hourGanIndex];
-        
-        return hourGan + hourZhi;
+        return GanZhiUtil.getTimePillar(hour, minute, dayGan);
     }
 
     private String[] getZhiFuPhrases(String star) {
@@ -1559,8 +1403,8 @@ public class MainActivity extends Activity {
     private String getTimeFortune(String timeZhi) {
         if (timeZhi == null) return "时辰平吉";
         switch (timeZhi) {
-            case "子": return "子时(二三至一) 胆经司令 · 宜安卧养阳，戒夜不寐";
-            case "丑": return "丑时(一至三) 肝经司令 · 宜沉眠排毒，戒饮酒浆";
+            case "子": return "23–1 点宜睡觉，别熬夜";
+            case "丑": return "1–3 点宜熟睡，别饮酒";
             case "寅": return "寅时(三至五) 肺经司令 · 宜酣眠润肺，戒妄作劳";
             case "卯": return "卯时(五至七) 大肠司令 · 宜晨起更衣，温汤徐饮";
             case "辰": return "辰时(七至九) 胃经司令 · 宜进朝膳，纳谷最良";

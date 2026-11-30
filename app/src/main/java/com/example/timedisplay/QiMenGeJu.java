@@ -353,9 +353,10 @@ public final class QiMenGeJu {
             ji.add(new String[]{"玉女守门", PALACE_DIR[zhiShiPalace]});
         }
 
-        // 九星伏吟、反吟
+        // 九星伏吟、反吟：中宫天禽永远在本位，与打分路径保持一致，不参与伏吟判定。
         if (nineStars != null) {
             for (int i = 0; i < 9; i++) {
+                if (i == 4) continue;
                 if (nineStars[i] == null || nineStars[i].isEmpty()) continue;
                 if (nineStars[i].equals(BEN_WEI_STAR[i]) && !containsName(xiong, "九星伏吟"))
                     xiong.add(new String[]{"九星伏吟", PALACE_DIR[i]});

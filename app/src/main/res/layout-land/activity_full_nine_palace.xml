@@ -30,7 +30,7 @@
                 android:textColor="@color/gold"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:letterSpacing="0.08"/>
+                android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
         </LinearLayout>
 
         <!-- 横屏：左右平均分割，九宫在左居中，文字在右滚动 -->
@@ -100,7 +100,7 @@
                             android:textSize="26sp"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
-                            android:letterSpacing="0.04"/>
+                            android:letterSpacing="0.04" android:lineSpacingExtra="4dp" />
                         <TextView
                             android:id="@+id/expReason"
                             android:layout_width="match_parent"
@@ -155,7 +155,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="三条依据"
+                            android:text="两条依据"
                             android:textColor="@color/gold"
                             android:textSize="13sp"
                             android:textStyle="bold"
@@ -322,7 +322,7 @@
                             android:textSize="16sp"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
-                            android:letterSpacing="0.1" />
+                            android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
 
                     <LinearLayout

@@ -32,14 +32,14 @@
             <TextView
                 android:id="@+id/tabStopwatch"
                 android:layout_width="0dp"
-                android:layout_height="36dp"
+                android:minHeight="36dp" android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="秒表"
                 android:textSize="15sp"
                 android:textColor="@color/gold"
                 android:gravity="center"
                 android:background="@drawable/btn_round_transparent"
-                android:clickable="true" />
+                android:clickable="true" android:lineSpacingExtra="4dp" />
 
             <View
                 android:layout_width="10dp"
@@ -48,14 +48,14 @@
             <TextView
                 android:id="@+id/tabCountdown"
                 android:layout_width="0dp"
-                android:layout_height="36dp"
+                android:minHeight="36dp" android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="倒计时"
                 android:textSize="15sp"
                 android:textColor="@color/text_primary"
                 android:gravity="center"
                 android:background="@drawable/btn_round_transparent"
-                android:clickable="true" />
+                android:clickable="true" android:lineSpacingExtra="4dp" />
 
         </LinearLayout>
 
@@ -103,7 +103,7 @@
                         android:textStyle="bold"
                         android:gravity="center"
                         android:layout_marginStart="2dp"
-                        android:layout_marginEnd="2dp" />
+                        android:layout_marginEnd="2dp" android:lineSpacingExtra="4dp" />
 
                     <com.example.timedisplay.SevenSegmentDisplay
                         android:id="@+id/stopwatchMinute1"
@@ -124,7 +124,7 @@
                         android:textStyle="bold"
                         android:gravity="center"
                         android:layout_marginStart="2dp"
-                        android:layout_marginEnd="2dp" />
+                        android:layout_marginEnd="2dp" android:lineSpacingExtra="4dp" />
 
                     <com.example.timedisplay.SevenSegmentDisplay
                         android:id="@+id/stopwatchSecond1"
@@ -145,7 +145,7 @@
                         android:textColor="@color/text_primary"
                         android:textStyle="bold"
                         android:gravity="center"
-                        android:layout_marginStart="4dp" />
+                        android:layout_marginStart="4dp" android:lineSpacingExtra="4dp" />
 
                 </LinearLayout>
 
@@ -165,7 +165,7 @@
                     <TextView
                         android:id="@+id/resetButton"
                         android:layout_width="0dp"
-                        android:layout_height="28dp"
+                        android:minHeight="28dp" android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="重置"
                         android:textSize="12sp"
@@ -183,7 +183,7 @@
                     <TextView
                         android:id="@+id/lapButton"
                         android:layout_width="0dp"
-                        android:layout_height="28dp"
+                        android:minHeight="28dp" android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="分段"
                         android:textSize="12sp"
@@ -201,7 +201,7 @@
                     <TextView
                         android:id="@+id/startStopButton"
                         android:layout_width="0dp"
-                        android:layout_height="28dp"
+                        android:minHeight="28dp" android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="开始"
                         android:textSize="12sp"

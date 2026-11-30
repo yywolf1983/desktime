@@ -35,12 +35,12 @@
                 android:textColor="@color/gold"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:letterSpacing="0.06" />
+                android:letterSpacing="0.06" android:lineSpacingExtra="4dp" />
 
             <TextView
                 android:id="@+id/backButton"
                 android:layout_width="40dp"
-                android:layout_height="32dp"
+                android:minHeight="32dp" android:layout_height="wrap_content"
                 android:text="‹"
                 android:textSize="14sp"
                 android:textColor="@color/gold_faint"
@@ -48,7 +48,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:background="@drawable/btn_round_transparent"
-                android:contentDescription="返回首页" />
+                android:contentDescription="返回首页" android:lineSpacingExtra="4dp" />
         </LinearLayout>
 
         <!-- 查询范围提示 -->

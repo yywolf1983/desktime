@@ -27,7 +27,7 @@
             android:textSize="24sp"
             android:textStyle="bold"
             android:letterSpacing="0.1"
-            android:layout_marginTop="16dp" />
+            android:layout_marginTop="16dp" android:lineSpacingExtra="4dp" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -37,7 +37,7 @@
             android:textSize="14sp"
             android:fontFamily="sans-serif-light"
             android:letterSpacing="0.08"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="8dp" android:lineSpacingExtra="4dp" />
 
     </LinearLayout>
 

@@ -45,7 +45,7 @@
                         android:textColor="@color/gold"
                         android:textSize="22sp"
                         android:textStyle="bold"
-                        android:letterSpacing="0.08"/>
+                        android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
                 <!-- 九宫（竖屏：上方，居中显示） -->
@@ -80,7 +80,7 @@
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.12"
-                        android:layout_marginBottom="6dp"/>
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -94,7 +94,7 @@
                         android:textSize="26sp"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.04"/>
+                        android:letterSpacing="0.04" android:lineSpacingExtra="4dp" />
                     <TextView
                         android:id="@+id/expReason"
                         android:layout_width="match_parent"
@@ -138,7 +138,7 @@
                         android:lineSpacingExtra="2dp"/>
                 </LinearLayout>
 
-                <!-- ② 三条依据：为什么这么判 -->
+                <!-- ② 两条依据：为什么这么判 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -149,12 +149,12 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="三条依据"
+                        android:text="两条依据"
                         android:textSize="14sp"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.12"
-                        android:layout_marginBottom="6dp"/>
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -209,7 +209,7 @@
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.12"
-                        android:layout_marginBottom="6dp"/>
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -280,7 +280,7 @@
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.12"
-                        android:layout_marginBottom="6dp"/>
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -335,7 +335,7 @@
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.12"
-                        android:layout_marginBottom="4dp"/>
+                        android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

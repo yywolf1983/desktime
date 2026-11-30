@@ -70,16 +70,16 @@ public class WuyunLiuqiActivity extends Activity {
     };
     
     private static final String[] SHICHEN_YIJI = {
-        "宜：安睡养阳\n忌：熬夜、酒、剧动",
+        "宜：安睡养阳\n忌：熬夜、饮酒、剧烈运动",
         "宜：深睡养肝\n忌：酒、夜、动怒",
-        "宜：熟睡静卧\n忌：剧动、喧哗",
+        "宜：熟睡静卧\n忌：剧烈运动、喧哗",
         "宜：排便饮水、伸展\n忌：忍便、空腹",
         "宜：早餐营养\n忌：空腹、漏餐",
         "宜：专注工作\n忌：懒散、久坐",
         "宜：午休养心\n忌：过劳、动情",
-        "宜：放松缓动\n忌：剧动、暴食",
+        "宜：放松缓动\n忌：剧烈运动、暴食",
         "宜：运动饮水\n忌：憋尿、久坐",
-        "宜：静养泡脚\n忌：过劳、剧动",
+        "宜：静养泡脚\n忌：过劳、剧烈运动",
         "宜：愉悦休闲\n忌：忧思过度",
         "宜：泡脚安眠\n忌：多虑、熬夜"
     };
@@ -111,9 +111,13 @@ public class WuyunLiuqiActivity extends Activity {
         "西方", "西方", "中央", "北方"
     };
 
+    // 客气按三阴三阳序：厥阴(一阴)→少阴(二阴)→太阴(三阴)→少阳(一阳)→阳明(二阳)→太阳(三阳)。
+    // 旧数组把少阳与太阴颠倒，导致客气四/五气互换、在泉四年错。
     private static final String[] LIUYI_NAMES = {
-        "厥阴风木", "少阴君火", "少阳相火", "太阴湿土", "阳明燥金", "太阳寒水"
+        "厥阴风木", "少阴君火", "太阴湿土", "少阳相火", "阳明燥金", "太阳寒水"
     };
+    // 司天-在泉配对：厥阴↔少阳、少阴↔阳明、太阴↔太阳（索引 +3）。
+    private static final int[] ZAI_QUAN_INDEX = {3, 4, 5, 0, 1, 2};
 
     private static final String COLOR_GOLD = "#E6C46A";
     private static final String COLOR_LIGHT_BLUE = "#98D8F0";
@@ -307,27 +311,10 @@ public class WuyunLiuqiActivity extends Activity {
         }
     }
     
+    // 四柱回退实现统一委托 GanZhiUtil：原三处实现分别把 1900-01-01 当年柱用、
+    // 月支按子=0、五鼠遁把数组下标当干序，导致日/月/时柱成片错。
     private String calculateMonthGanZhi(int year, int month, int day) {
-        // calculateYearGanZhi 内部已做立春判断，这里直接用
-        String yearPillar = calculateYearGanZhi(year, month, day);
-        String yearGan = yearPillar.substring(0, 1);
-        
-        java.util.HashMap<String, String> wuhudun = new java.util.HashMap<>();
-        wuhudun.put("甲", "丙"); wuhudun.put("己", "丙");
-        wuhudun.put("乙", "戊"); wuhudun.put("庚", "戊");
-        wuhudun.put("丙", "庚"); wuhudun.put("辛", "庚");
-        wuhudun.put("丁", "壬"); wuhudun.put("壬", "壬");
-        wuhudun.put("戊", "甲"); wuhudun.put("癸", "甲");
-        
-        String yinMonthGan = wuhudun.get(yearGan);
-        if (yinMonthGan == null) yinMonthGan = "丙";
-        int yinGanIndex = java.util.Arrays.asList(TIANGAN).indexOf(yinMonthGan);
-        
-        String monthZhi = getMonthZhiByJieqi(year, month, day);
-        int monthZhiIndex = java.util.Arrays.asList(DIZHI).indexOf(monthZhi);
-        int monthGanIndex = (yinGanIndex + monthZhiIndex) % 10;
-        
-        return TIANGAN[monthGanIndex] + monthZhi;
+        return GanZhiUtil.getMonthPillar(year, month, day);
     }
     
     private String getMonthZhiByJieqi(int year, int month, int day) {
@@ -353,44 +340,11 @@ public class WuyunLiuqiActivity extends Activity {
     }
     
     private String calculateDayGanZhi(int year, int month, int day) {
-        try {
-            Calendar calendar = Calendar.getInstance();
-            calendar.set(year, month - 1, day);
-            
-            Calendar baseCalendar = Calendar.getInstance();
-            baseCalendar.set(1900, 0, 1);
-            
-            long diff = calendar.getTimeInMillis() - baseCalendar.getTimeInMillis();
-            diff = diff / (1000 * 60 * 60 * 24);
-            
-            // 归一化到非负：Java 的 % 对负数返回负余数，早于 1900 年会越界。
-            int ganIndex = ((6 + (int) diff) % 10 + 10) % 10;
-            int zhiIndex = (((int) diff) % 12 + 12) % 12;
-            return TIANGAN[ganIndex] + DIZHI[zhiIndex];
-        } catch (Exception e) {
-            return "甲子";
-        }
+        return GanZhiUtil.getDayPillar(year, month, day);
     }
     
     private String calculateTimeGanZhi(String dayGanZhi, int hour, int minute) {
-        String dayGan = dayGanZhi.substring(0, 1);
-        
-        int shichenIndex = getCurrentShichenIndex(hour, minute);
-        
-        String[] wuShuDun = {"甲", "丙", "戊", "庚", "壬"};
-        int baseIndex;
-        switch (dayGan) {
-            case "甲": case "己": baseIndex = 0; break;
-            case "乙": case "庚": baseIndex = 1; break;
-            case "丙": case "辛": baseIndex = 2; break;
-            case "丁": case "壬": baseIndex = 3; break;
-            case "戊": case "癸": baseIndex = 4; break;
-            default: baseIndex = 0;
-        }
-        
-        int ganIndex = (baseIndex + shichenIndex * 2) % 10;
-        int zhiIndex = shichenIndex % 12;
-        return TIANGAN[ganIndex] + DIZHI[zhiIndex];
+        return GanZhiUtil.getTimePillar(hour, minute, dayGanZhi.substring(0, 1));
     }
     
     private void updateShichenInfo(int index) {
@@ -634,7 +588,7 @@ public class WuyunLiuqiActivity extends Activity {
         StringBuilder detail = new StringBuilder();
         detail.append(STATIC_TEACHING);
 
-        String zaiQuanName = LIUYI_NAMES[(siTianIndex + 3) % 6];
+        String zaiQuanName = LIUYI_NAMES[ZAI_QUAN_INDEX[siTianIndex]];
         detail.append("<font color='" + COLOR_GOLD + "'><b>").append(yearGanZhi).append("年：今年是怎么个气候</b></font><br/>");
         detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>中运 ").append(zhongYun).append("</font>　定全年基调<br/>");
         detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>司天 ").append(LIUYI_NAMES[siTianIndex]).append("</font>　管上半年<br/>");
@@ -652,26 +606,7 @@ public class WuyunLiuqiActivity extends Activity {
     
     
     private String calculateYearGanZhi(int year, int month, int day) {
-        java.util.Calendar cal = java.util.Calendar.getInstance();
-        cal.set(year, month - 1, day, 12, 0, 0);
-        cal.set(java.util.Calendar.MILLISECOND, 0);
-        int[] lichun = JieqiData.getJieqiDate(year, 0);
-        java.util.Calendar lichunCal = java.util.Calendar.getInstance();
-        lichunCal.set(lichun[0], lichun[1] - 1, lichun[2], 12, 0, 0);
-        lichunCal.set(java.util.Calendar.MILLISECOND, 0);
-        if (cal.before(lichunCal)) year = year - 1;
-
-        int baseYear = 1900;
-        int baseIndex = 36;
-        
-        int yearDiff = year - baseYear;
-        // 归一化到 0..59：Java 的 % 对负数返回负余数，早于 1864 年会越界崩溃。
-        int yearIndex = ((baseIndex + yearDiff) % 60 + 60) % 60;
-
-        int ganIndex = yearIndex % 10;
-        int zhiIndex = yearIndex % 12;
-        
-        return TIANGAN[ganIndex] + DIZHI[zhiIndex];
+        return GanZhiUtil.getYearPillar(year, month, day);
     }
     
     // 中运：天干化五运，阳干（甲丙戊庚壬）主太过，阴干（乙丁己辛癸）主不及
@@ -721,8 +656,8 @@ public class WuyunLiuqiActivity extends Activity {
     private int getSiTianIndex(String yearZhi) {
         switch (yearZhi) {
             case "子": case "午": return 1;
-            case "丑": case "未": return 3;
-            case "寅": case "申": return 2;
+            case "丑": case "未": return 2;
+            case "寅": case "申": return 3;
             case "卯": case "酉": return 4;
             case "辰": case "戌": return 5;
             case "巳": case "亥": return 0;
@@ -731,23 +666,9 @@ public class WuyunLiuqiActivity extends Activity {
     }
     
     private String[] getSijiYun(String yearGan) {
-        String[] yuns = {"木", "火", "土", "金", "水"};
-        int centerIndex;
-        
-        switch (yearGan) {
-            case "甲": case "己": centerIndex = 2; break;
-            case "乙": case "庚": centerIndex = 3; break;
-            case "丙": case "辛": centerIndex = 4; break;
-            case "丁": case "壬": centerIndex = 0; break;
-            case "戊": case "癸": centerIndex = 1; break;
-            default: centerIndex = 2;
-        }
-        
-        String[] result = new String[5];
-        for (int i = 0; i < 5; i++) {
-            result[i] = yuns[(centerIndex - 1 + i + 5) % 5];
-        }
-        return result;
+        // 此处展示的是主运：初运木、二运火、三运土、四运金、终运水，年年固定。
+        // 旧实现整体后移一位，丙年输出「初运金…终运土」，实际是客运口径却标成主运。
+        return new String[]{"木", "火", "土", "金", "水"};
     }
     
     private String[] getLiuqiForDate(int year, int month, int day) {
@@ -757,7 +678,7 @@ public class WuyunLiuqiActivity extends Activity {
         int siTianIndex = getSiTianIndex(yearZhi);
 
         String[] result = new String[6];
-        int zaiQuanIndex = (siTianIndex + 3) % 6;
+        int zaiQuanIndex = ZAI_QUAN_INDEX[siTianIndex];
 
         result[2] = LIUYI_NAMES[siTianIndex];
         result[5] = LIUYI_NAMES[zaiQuanIndex];
@@ -775,19 +696,14 @@ public class WuyunLiuqiActivity extends Activity {
         String jieqi = JieqiData.getJieqi(year, month, day);
         int jieqiIndex = JieqiData.getJieqiIndex(jieqi);
         
-        if (jieqiIndex == 23 || jieqiIndex == 0 || jieqiIndex == 1 || jieqiIndex == 2 || (jieqiIndex == 3 && !jieqi.equals("春分"))) {
-            return 0;
-        } else if (jieqiIndex == 3 || jieqiIndex == 4 || (jieqiIndex == 5 && !jieqi.equals("小满"))) {
-            return 1;
-        } else if (jieqiIndex == 5 || jieqiIndex == 6 || jieqiIndex == 7 || (jieqiIndex == 8 && !jieqi.equals("大暑"))) {
-            return 2;
-        } else if (jieqiIndex == 8 || jieqiIndex == 9 || jieqiIndex == 10 || jieqiIndex == 11 || (jieqiIndex == 12 && !jieqi.equals("秋分"))) {
-            return 3;
-        } else if (jieqiIndex == 12 || jieqiIndex == 13 || jieqiIndex == 14 || jieqiIndex == 15 || (jieqiIndex == 16 && !jieqi.equals("小雪"))) {
-            return 4;
-        } else {
-            return 5;
-        }
+        // 六气每步四个节气：大寒→春分、春分→小满、小满→大暑、大暑→秋分、秋分→小雪、小雪→大寒。
+        // 旧 if 链漏掉霜降（索引 17），每年约 15 天被误判为终气。
+        if (jieqiIndex == 23 || jieqiIndex <= 2) return 0;
+        if (jieqiIndex <= 6) return 1;
+        if (jieqiIndex <= 10) return 2;
+        if (jieqiIndex <= 14) return 3;
+        if (jieqiIndex <= 18) return 4;
+        return 5;
     }
     
     private int getCurrentShichenIndex(int hour, int minute) {
@@ -831,7 +747,7 @@ public class WuyunLiuqiActivity extends Activity {
         String zhongYun = getZhongYunShort(yearGan);
         int siTianIndex = getSiTianIndex(yearZhi);
         String siTian = LIUYI_NAMES[siTianIndex];
-        int zaiQuanIndex = (siTianIndex + 3) % 6;
+        int zaiQuanIndex = ZAI_QUAN_INDEX[siTianIndex];
         String zaiQuan = LIUYI_NAMES[zaiQuanIndex];
 
         yunshi.append("<font color='" + COLOR_GOLD + "'><b>").append(yearGanZhi).append("年运势研判</b></font><br/><br/>");
@@ -847,11 +763,11 @@ public class WuyunLiuqiActivity extends Activity {
         yunshi.append("在泉 ").append(zaiQuan).append("：").append(getLiuyiDetailedAnalysis(zaiQuan)).append("<br/><br/>");
 
         String[][] yunshiAnalysis = {
-            {"木", "木运当令，主肝胆。太过易头眩抽筋，不及易胸闷拘紧；钱上顺势可以，别硬冲。春天多吃青绿蔬菜。", COLOR_JI},
-            {"火", "火运当令，主心与小肠。太过易燥热心烦，不及易怕冷没精神；钱上流通快，理财要清醒。夏天清淡、少熬夜。", COLOR_XIONG},
-            {"土", "土运当令，主脾胃。太过易胀满，不及易乏力消瘦；钱上平稳，宜守成深耕。长夏别贪凉。", COLOR_EARTH},
-            {"金", "金运当令，主肺与大肠。太过易干咳便秘，不及易喘泻；钱上宜收不宜散。秋天多润燥。", COLOR_METAL},
-            {"水", "水运当令，主肾与膀胱。太过易寒痛，不及易尿频；钱上宜蓄不宜动。冬天保暖、早睡。", COLOR_WATER}
+            {"木", "木运当令，主肝胆。太过易头眩抽筋，不及易胸闷拘紧。春天多吃青绿蔬菜。", COLOR_JI},
+            {"火", "火运当令，主心与小肠。太过易燥热心烦，不及易怕冷没精神。夏天清淡、少熬夜。", COLOR_XIONG},
+            {"土", "土运当令，主脾胃。太过易胀满，不及易乏力消瘦。长夏别贪凉。", COLOR_EARTH},
+            {"金", "金运当令，主肺与大肠。太过易干咳便秘，不及易喘泻。秋天多润燥。", COLOR_METAL},
+            {"水", "水运当令，主肾与膀胱。太过易寒痛，不及易尿频。冬天保暖、早睡。", COLOR_WATER}
         };
 
         String wuxing = getWuXing(yearGan);
@@ -990,7 +906,7 @@ public class WuyunLiuqiActivity extends Activity {
         String zhongYun = getZhongYunShort(yearGan);
         int siTianIndex = getSiTianIndex(yearZhi);
         String siTian = LIUYI_NAMES[siTianIndex];
-        String zaiQuan = LIUYI_NAMES[(siTianIndex + 3) % 6];
+        String zaiQuan = LIUYI_NAMES[ZAI_QUAN_INDEX[siTianIndex]];
 
         return yearGanZhi + "年" + zhongYun + "，司天" + siTian + "，在泉" + zaiQuan + "。";
     }

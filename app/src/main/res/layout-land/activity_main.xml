@@ -92,7 +92,7 @@
                                 android:shadowColor="@color/colon_color"
                                 android:shadowDx="0"
                                 android:shadowDy="0"
-                                android:shadowRadius="3" />
+                                android:shadowRadius="3" android:lineSpacingExtra="4dp" />
 
                             <com.example.timedisplay.SevenSegmentDisplay
                                 android:id="@+id/minute1TextView"
@@ -134,12 +134,12 @@
                                     android:focusable="true"
                                     android:background="?android:attr/selectableItemBackground"
                                     android:paddingHorizontal="4dp"
-                                    tools:text="2024年12月31日" />
+                                    tools:text="2024年12月31日" android:lineSpacingExtra="4dp" />
 
                                 <TextView
                                     android:id="@+id/auspiciousButton"
                                     android:layout_width="34dp"
-                                    android:layout_height="34dp"
+                                    android:minHeight="34dp" android:layout_height="wrap_content"
                                     android:text="择"
                                     android:textSize="15sp"
                                     android:textColor="@color/gold_faint"
@@ -148,12 +148,12 @@
                                     android:clickable="true"
                                     android:focusable="true"
                                     android:background="@drawable/btn_round_transparent"
-                                    android:contentDescription="吉日查询" />
+                                    android:contentDescription="吉日查询" android:lineSpacingExtra="4dp" />
 
                                 <TextView
                                     android:id="@+id/resetTimeButton"
                                     android:layout_width="34dp"
-                                    android:layout_height="34dp"
+                                    android:minHeight="34dp" android:layout_height="wrap_content"
                                     android:text="⟳"
                                     android:textSize="18sp"
                                     android:textColor="@color/colon_color"
@@ -162,7 +162,7 @@
                                     android:clickable="true"
                                     android:focusable="true"
                                     android:background="@drawable/btn_round_transparent"
-                                    android:contentDescription="恢复当前时间" />
+                                    android:contentDescription="恢复当前时间" android:lineSpacingExtra="4dp" />
 
                             </LinearLayout>
 
@@ -182,7 +182,7 @@
                                     android:fontFamily="sans-serif-light"
                                     android:gravity="center"
                                     android:paddingHorizontal="4dp"
-                                    tools:text="星期二" />
+                                    tools:text="星期二" android:lineSpacingExtra="4dp" />
 
                                 <TextView
                                     android:id="@+id/jieqiTextView"
@@ -196,7 +196,7 @@
                                     android:focusable="true"
                                     android:background="?android:attr/selectableItemBackground"
                                     android:paddingHorizontal="4dp"
-                                    tools:text="立春" />
+                                    tools:text="立春" android:lineSpacingExtra="4dp" />
 
                             </LinearLayout>
 
@@ -224,12 +224,12 @@
                                     android:fontFamily="sans-serif-light"
                                     android:gravity="center"
                                     android:letterSpacing="0.08"
-                                    tools:text="甲辰年 丙子月 乙未日 甲申时" />
+                                    tools:text="甲辰年 丙子月 乙未日 甲申时" android:lineSpacingExtra="4dp" />
 
                                 <TextView
                                     android:id="@+id/copyButton"
                                     android:layout_width="28dp"
-                                    android:layout_height="28dp"
+                                    android:minHeight="28dp" android:layout_height="wrap_content"
                                     android:text="⧉"
                                     android:textSize="16sp"
                                     android:textColor="@color/gold_faint"
@@ -238,7 +238,7 @@
                                     android:clickable="true"
                                     android:focusable="true"
                                     android:background="@drawable/btn_round_transparent"
-                                    android:contentDescription="复制排盘信息" />
+                                    android:contentDescription="复制排盘信息" android:lineSpacingExtra="4dp" />
 
                             </LinearLayout>
 
@@ -263,7 +263,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:maxLines="4"
-                                android:textSize="11sp"
+                                android:textSize="12sp"
                                 android:textColor="@color/explanation_gray"
                                 android:fontFamily="sans-serif-light"
                                 android:gravity="center"

@@ -321,10 +321,14 @@ public class JieqiData {
         int ydNum = calcYear % 100;
         double D = 0.2422;
 
-        // 2000年及之后用21世纪常数(year21),2000年之前用20世纪常数(year20),与 web/app.js 一致
-        double[] solarTerms = (calcYear >= 2000) ? year21 : year20;
-        
-        int day = (int) (ydNum * D + solarTerms[jieqiIndex]) - (int) ((ydNum - 1) / 4);
+        // 2000 年属 20 世纪，21 世纪常数自 2001 年起使用。
+        double[] solarTerms = (calcYear >= 2001) ? year21 : year20;
+
+        // 寿星通式：仅小寒/大寒/立春/雨水用 (Y-1)/4，其余用 Y/4。
+        // Y=0（2000 年）时沿用向零取整，(0-1)/4 = 0，立春才是 2 月 4 日。
+        int leapBase = (jieqiIndex <= 1 || jieqiIndex >= 22)
+                ? (ydNum - 1) / 4 : ydNum / 4;
+        int day = (int) (ydNum * D + solarTerms[jieqiIndex]) - leapBase;
         
         int month = months[jieqiIndex];
         

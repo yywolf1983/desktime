@@ -134,12 +134,15 @@ public final class QiMenCalculator {
         r.wangCui = calculateWangCui(jieqi);
 
         // 全盘校准评分（基于整体排盘）：
-        // ① 先定位日干宫、时干宫（整体排盘的主体/事体用神宫）
+        // ① 先定位日干宫、时干宫（整体排盘的主体/事体用神宫）。
+        // 天盘无「甲」：甲遁于旬首六仪，用旬首六仪所在宫代替，避免显示「--」、六域退化成常量。
+        String riGanOnPan = "甲".equals(dayGan) ? getXunShouGanForPillar(dayPillar) : dayGan;
+        String shiGanOnPan = "甲".equals(timeGan) ? r.xunShouGan : timeGan;
         r.riGanPalace = -1;
         r.shiGanPalace = -1;
         for (int i = 0; i < 9; i++) {
-            if (r.tianPanTianGan[i].equals(dayGan)) r.riGanPalace = i;
-            if (r.tianPanTianGan[i].equals(timeGan)) r.shiGanPalace = i;
+            if (r.tianPanTianGan[i].equals(riGanOnPan)) r.riGanPalace = i;
+            if (r.tianPanTianGan[i].equals(shiGanOnPan)) r.shiGanPalace = i;
         }
 
         // ② 全盘基调：取值符宫/值使宫/日干宫/时干宫四个核心宫的基础分，
@@ -152,8 +155,12 @@ public final class QiMenCalculator {
         int[][] gj = QiMenGeJu.geJuPerPalace(r.tianPanTianGan, r.diPanTianGan, r.eightDoors,
                 r.eightGods, r.nineStars, dayGan, timeGan, timePillar, r.zhiShiPalace, r.xunShou);
         for (int i = 0; i < 9; i++) {
-            int score = luckScore(r.nineStars[i], r.eightDoors[i], r.eightGods[i], r.wangCui[i])
+            // 中宫只作「天禽寄坤」标注，不参与评级与吉宫计数（天禽上吉不应使中宫恒大吉）。
+            String centerStar = (i == 4) ? "" : r.nineStars[i];
+            int score = luckScore(centerStar, r.eightDoors[i], r.eightGods[i], r.wangCui[i])
                       + gj[i][0] + boardBias;
+            // 日空之宫力量打折：此前空亡只写在文案里、不影响评级。
+            if (i != 4 && isPalaceInKongWang(i, kongWangOfDay(dayPillar))) score -= 1;
             if (gj[i][1] == 1 && score > 1) score = 1;   // 大凶格局封顶「平吉」
             r.luck[i] = scoreToLabel(score);
         }
@@ -267,6 +274,19 @@ public final class QiMenCalculator {
         return 0;
     }
 
+    /** 甲日/甲时天盘无甲，取其旬首所遁六仪。 */
+    private static String getXunShouGanForPillar(String pillar) {
+        if (pillar == null || pillar.length() < 2) return "戊";
+        for (int i = 0; i < LIUJIAZI.length; i++) {
+            if (LIUJIAZI[i].equals(pillar)) {
+                String xunShou = new String[]{"甲子", "甲戌", "甲申", "甲午", "甲辰", "甲寅"}[i / 10];
+                String gan = XUNSHOU_GAN.get(xunShou);
+                return gan != null ? gan : "戊";
+            }
+        }
+        return "戊";
+    }
+
     /**
      * 值使门落宫：从旬首本宫（地盘旬首六仪宫）起，按「时支与旬首地支的差值」顺（阳）/逆（阴）移动。
      * 注意：步数必须用「时支序数 − 旬首地支序数」(0..11)，而不能用「时支绝对序数 − 1」，
@@ -314,10 +334,11 @@ public final class QiMenCalculator {
         if (xunShouGan == null) xunShouGan = "戊";
         int xunShouPalace = getXunShouPalace(xunShou, diPan);
 
-        String zhiFuStar = DI_PAN_STARS[xunShouPalace];
-        String zhiShiDoor = DI_PAN_DOORS[xunShouPalace];
+        // 中宫无星无门，天禽寄坤随天芮：旬首落中宫时值符星取天芮、值使门取死门。
+        String zhiFuStar = DI_PAN_STARS[xunShouPalace == 4 ? 1 : xunShouPalace];
+        String zhiShiDoor = DI_PAN_DOORS[xunShouPalace == 4 ? 1 : xunShouPalace];
         if (zhiShiDoor == null || zhiShiDoor.isEmpty()) {
-            zhiShiDoor = DI_PAN_DOORS[1]; // 中宫寄坤二宫
+            zhiShiDoor = DI_PAN_DOORS[1];
         }
 
         return new Object[]{xunShou, xunShouGan, xunShouPalace, zhiFuStar, zhiShiDoor};
@@ -415,10 +436,9 @@ public final class QiMenCalculator {
     public static String[] arrangeEightGodsStandard(int zhiFuPalace, boolean isYangDun) {
         String[] eightGods = new String[9];
         int[] ring = {0, 7, 2, 3, 8, 1, 6, 5};
-        String[] yangShenOrder = {"值符", "螣蛇", "太阴", "六合", "白虎", "玄武", "九地", "九天"};
-        String[] yinShenOrder = {"值符", "九天", "九地", "玄武", "白虎", "六合", "太阴", "螣蛇"};
-
-        String[] bashenOrder = isYangDun ? yangShenOrder : yinShenOrder;
+        // 八神次序固定不变：阴遁只把环序方向取反。
+        // 旧实现同时反转了次序表和方向，叠加后变成顺行且多走一宫，阴遁八宫中 6 宫错位。
+        String[] bashenOrder = {"值符", "螣蛇", "太阴", "六合", "白虎", "玄武", "九地", "九天"};
 
         int pos = ringPositionOf(zhiFuPalace, ring);
         for (int i = 0; i < 8; i++) {
@@ -427,6 +447,25 @@ public final class QiMenCalculator {
         }
         eightGods[4] = "";
         return eightGods;
+    }
+
+    private static String kongWangOfDay(String dayPillar) {
+        if (dayPillar == null || dayPillar.length() < 2) return "";
+        for (int i = 0; i < LIUJIAZI.length; i += 10) {
+            if (LIUJIAZI[i].equals(dayPillar)) {
+                return new String[]{"戌亥", "申酉", "午未", "辰巳", "寅卯", "子丑"}[i / 10];
+            }
+        }
+        return "";
+    }
+
+    private static boolean isPalaceInKongWang(int palace, String kongWang) {
+        if (kongWang == null || kongWang.isEmpty()) return false;
+        String[] palaceZhis = {"子", "未申", "卯", "辰巳", "", "戌亥", "酉", "丑寅", "午"};
+        for (int i = 0; i < palaceZhis[palace].length(); i++) {
+            if (kongWang.indexOf(palaceZhis[palace].charAt(i)) >= 0) return true;
+        }
+        return false;
     }
 
     // ===================== 旺衰 / 吉凶 =====================
