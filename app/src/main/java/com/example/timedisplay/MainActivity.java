@@ -818,7 +818,7 @@ public class MainActivity extends Activity {
             case "伤": return new String[]{"伤门", "忌行防损"};
             case "杜": return new String[]{"杜门", "宜守静潜藏"};
             case "景": return new String[]{"景门", "宜谋成显扬"};
-            case "死": return new String[]{"死门", "百事俱忌"};
+            case "死": return new String[]{"死门", "宜守成勿动"};
             case "惊": return new String[]{"惊门", "忌讼防非"};
             default: return new String[]{"门气不稳", "宜慎行"};
         }

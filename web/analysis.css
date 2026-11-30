@@ -569,3 +569,9 @@
     .palace-detail-grid,
     .term-list { padding-left: 14px; padding-right: 14px; }
 }
+/* ===== 排版阶梯：注释类小字提升到可读下限，建立三档正文 + 两档注释 ===== */
+.analysis-section .section-sub { font-size: 0.88rem; }
+:is(.verdict-label, .basis-key, .section-head span, .exp-item-category,
+    .panbar, .domain-lv, .fold > summary span) { font-size: var(--fs-caption); }
+:is(.verdict-stats, .basis-head em, .basis-grade, .domain-why,
+    .yiji-basis, .pd-tags) { font-size: 0.88rem; }

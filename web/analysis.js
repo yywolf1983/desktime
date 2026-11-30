@@ -353,7 +353,7 @@ function renderAnalysisGrid(palaceData) {
     grid.innerHTML = `
         <div class="verdict v${verdict.idx}">
             <div class="verdict-head">
-                <span class="verdict-label">今日结论</span>
+                <span class="verdict-label">本局结论</span>
                 <span class="verdict-grade">${verdict.label}</span>
             </div>
             <p class="verdict-reason">${reasonParts.join('；')}。</p>

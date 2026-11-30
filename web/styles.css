@@ -30,6 +30,13 @@
     --gold-glow: rgba(191, 160, 85, 0.22);
     --tech-grid: rgba(191, 160, 85, 0.045);
     --font-mono: 'SF Mono', 'JetBrains Mono', 'Courier New', monospace;
+
+    /* 字号阶梯：三档正文 + 两档注释，替代原先 0.6~0.95rem 的近二十级碎片化字号 */
+    --fs-caption: 0.82rem;  /* 角标 / 英文标签（约 13px） */
+    --fs-note: 0.9rem;      /* 注释 / 次要说明（约 14px） */
+    --fs-body: 1rem;        /* 正文基准（16px） */
+    --fs-lead: 1.15rem;     /* 强调正文 */
+    --fs-title: 1.5rem;     /* 区块标题 */
 }
 
 html {
@@ -1980,7 +1987,8 @@ body::after {
 
 .nine-palace-container {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
 }
 
 /* 基础概念样式 */
@@ -2255,9 +2263,24 @@ body::after {
         font-size: 1.6rem;
     }
     
+    /* 手机窄屏改为两列对齐网格：标签在左、取值在右，避免每项拆成两行把卡片拉成长条 */
     .info-row {
-        flex-direction: column;
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: 4.6em 1fr;
+        align-items: baseline;
+        gap: 2px 8px;
+        padding: 2px 0;
+    }
+    .info-row span {
+        min-width: 0;
+        font-size: 0.88rem;
+    }
+    .info-row strong {
+        font-size: 0.98rem;
+    }
+    .info-row .sub-label {
+        margin-left: 0;
+        font-size: 0.8rem;
     }
 
     .sizhu-grid { gap: 6px; }
@@ -2326,3 +2349,37 @@ body::after {
 .sizhu-pillar-label,
 .footer-note,
 .section-sub { font-size: clamp(0.8rem, 2.4vw, 0.95rem); }
+
+/* ===== 字号阶梯统一：信息性小字统一提升到可读下限，装饰性符号不受影响 ===== */
+:is(.click-hint, .palace-number, .palace-direction, .palace-wangcui,
+    .summary-cell em, .core-head em, .ptag i, .sizhu-section-label,
+    .palace-god, .palace-door, .palace-star) { font-size: var(--fs-caption); }
+
+/* ===== 九宫盘区块标题：与「排盘解读」同级的视觉锚点 ===== */
+.palace-section-title {
+    color: var(--gold-light);
+    font-size: 1.35rem;
+    margin: 8px 0 6px;
+    padding-bottom: 12px;
+    letter-spacing: 4px;
+    text-align: center;
+    position: relative;
+    text-shadow: 0 0 14px rgba(191, 160, 85, 0.22);
+}
+.palace-section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--cyan-soft), var(--gold), transparent);
+}
+.palace-section-sub {
+    text-align: center;
+    font-size: var(--fs-caption);
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}

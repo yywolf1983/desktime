@@ -199,13 +199,15 @@
 
             <TextView
                 android:id="@+id/fourPillarsTextView"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
-                android:textSize="22sp"
+                android:textSize="20sp"
                 android:textColor="@color/gold_faint"
                 android:fontFamily="sans-serif-light"
                 android:gravity="center"
-                android:letterSpacing="0.1"
+                android:letterSpacing="0.05"
+                android:maxLines="2"
                 android:clickable="true"
                 android:focusable="true"
                 android:background="@android:color/transparent"
