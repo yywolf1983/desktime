@@ -435,7 +435,7 @@ public class DestinyActivity extends android.app.Activity {
     // 排版说明：正文段落 14sp / 行距 4dp；结论行用金色小标题压住，避免整段古文难入口。
 
     private String withBrief(String brief, String body) {
-        return "<font color='#CCB866'><b>一句话</b></font>　" + brief + "<br/><br/>" + body;
+        return "<font color='#D6BE86'><b>一句话</b></font>　" + brief + "<br/><br/>" + body;
     }
 
     private String strengthWord() {

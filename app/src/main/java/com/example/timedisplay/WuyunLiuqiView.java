@@ -66,11 +66,11 @@ public class WuyunLiuqiView extends View {
         
         textPaint.setTextAlign(Paint.Align.CENTER);
         
-        highlightPaint.setColor(Color.parseColor("#FFD700"));
+        highlightPaint.setColor(Color.parseColor("#E6C46A"));
         highlightPaint.setStyle(Paint.Style.STROKE);
         highlightPaint.setStrokeWidth(3);
         
-        glowPaint.setColor(Color.parseColor("#FFD700"));
+        glowPaint.setColor(Color.parseColor("#E6C46A"));
         glowPaint.setStyle(Paint.Style.FILL);
         glowPaint.setAlpha(30);
     }
@@ -100,7 +100,7 @@ public class WuyunLiuqiView extends View {
         
         float shichenTextSize = Math.max(gridWidth * 0.06f, 18f);
         textPaint.setTextSize(shichenTextSize);
-        textPaint.setColor(Color.parseColor("#FFD700"));
+        textPaint.setColor(Color.parseColor("#E6C46A"));
         textPaint.setFakeBoldText(true);
         float shichenY = shichenTextSize * 0.9f;
         canvas.drawText(currentShichen, width / 2f, shichenY, textPaint);
@@ -141,7 +141,7 @@ public class WuyunLiuqiView extends View {
             
             if (isCurrent) {
                 highlightPaint.setStrokeWidth(3);
-                highlightPaint.setColor(Color.parseColor("#FFD700"));
+                highlightPaint.setColor(Color.parseColor("#E6C46A"));
                 canvas.drawRoundRect(left + cellPadding, top + cellPadding, right - cellPadding, bottom - cellPadding, cornerRadius, cornerRadius, highlightPaint);
             }
             
@@ -151,19 +151,19 @@ public class WuyunLiuqiView extends View {
             
             float nameSize = Math.max(minCell * 0.32f, 14f);
             textPaint.setTextSize(nameSize);
-            textPaint.setColor(isCurrent ? Color.parseColor("#FFD700") : Color.parseColor("#FFD700"));
+            textPaint.setColor(isCurrent ? Color.parseColor("#E6C46A") : Color.parseColor("#E6C46A"));
             textPaint.setFakeBoldText(true);
             canvas.drawText(shichenNames[i], centerX, centerY - availableHeight * 0.15f, textPaint);
             
             float timeSize = Math.max(minCell * 0.14f, 8f);
             textPaint.setTextSize(timeSize);
-            textPaint.setColor(isCurrent ? Color.parseColor("#87CEEB") : Color.parseColor("#87CEEB"));
+            textPaint.setColor(isCurrent ? Color.parseColor("#BFE0EA") : Color.parseColor("#BFE0EA"));
             textPaint.setFakeBoldText(false);
             canvas.drawText(shichenTimes[i], centerX, centerY + availableHeight * 0.03f, textPaint);
             
             float labelSize = Math.max(minCell * 0.12f, 7f);
             textPaint.setTextSize(labelSize);
-            textPaint.setColor(isCurrent ? Color.parseColor("#ADD8E6") : Color.parseColor("#ADD8E6"));
+            textPaint.setColor(isCurrent ? Color.parseColor("#BFE0EA") : Color.parseColor("#BFE0EA"));
             canvas.drawText(wuxingLabels[i], centerX, centerY + availableHeight * 0.20f, textPaint);
             
             textPaint.setTextSize(labelSize);

@@ -32,7 +32,7 @@
                 android:textColor="@color/gold_light"
                 android:textSize="@dimen/fs_display"
                 android:textStyle="bold"
-                android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
+                android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
         </LinearLayout>
 
         <LinearLayout
@@ -120,7 +120,7 @@
                     android:text="干支五行 · 这一格的属性"
                     android:textSize="@dimen/fs_caption"
                     android:textColor="@color/gold"
-                    android:letterSpacing="0.08"/>
+                    android:letterSpacing="0.1"/>
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -162,7 +162,7 @@
                     android:text="卦与朝向 · 门朝哪、宅属什么"
                     android:textSize="@dimen/fs_caption"
                     android:textColor="@color/gold"
-                    android:letterSpacing="0.08"/>
+                    android:letterSpacing="0.1"/>
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -205,7 +205,7 @@
                     android:text="吉凶 · 这一格能不能用"
                     android:textSize="@dimen/fs_caption"
                     android:textColor="@color/gold"
-                    android:letterSpacing="0.08"/>
+                    android:letterSpacing="0.1"/>
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -246,7 +246,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -595,7 +595,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -627,7 +627,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <LinearLayout
@@ -696,7 +696,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
 
@@ -736,7 +736,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
 
@@ -776,7 +776,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
 

@@ -37,7 +37,7 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_display"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
+                    android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
             </LinearLayout>
 
             <!-- 1. 四柱排盘 -->
@@ -203,7 +203,7 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
-                    android:letterSpacing="0.06"
+                    android:letterSpacing="0.05"
                     android:layout_marginBottom="8dp" android:lineSpacingExtra="4dp" />
                 <View
                     android:layout_width="match_parent"
@@ -227,7 +227,7 @@
                         android:gravity="center"
                         android:padding="8dp"
                         android:background="@drawable/card_border"
-                        android:layout_marginEnd="5dp">
+                        android:layout_marginEnd="4dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -255,7 +255,7 @@
                             android:textSize="@dimen/fs_caption"
                             android:textColor="@color/text_annotation"
                             android:paddingHorizontal="6dp"
-                            android:paddingVertical="3dp"
+                            android:paddingVertical="4dp"
                             android:layout_marginTop="2dp"
                             android:background="@drawable/card_border"/>
                         <TextView
@@ -276,7 +276,7 @@
                         android:gravity="center"
                         android:padding="8dp"
                         android:background="@drawable/card_border"
-                        android:layout_marginHorizontal="5dp">
+                        android:layout_marginHorizontal="4dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -302,7 +302,7 @@
                             android:textSize="@dimen/fs_caption"
                             android:textColor="@color/text_annotation"
                             android:paddingHorizontal="6dp"
-                            android:paddingVertical="3dp"
+                            android:paddingVertical="4dp"
                             android:layout_marginTop="2dp"
                             android:background="@drawable/card_border"/>
                         <TextView
@@ -323,7 +323,7 @@
                         android:gravity="center"
                         android:padding="8dp"
                         android:background="@drawable/card_border"
-                        android:layout_marginStart="5dp">
+                        android:layout_marginStart="4dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -349,7 +349,7 @@
                             android:textSize="@dimen/fs_caption"
                             android:textColor="@color/text_annotation"
                             android:paddingHorizontal="6dp"
-                            android:paddingVertical="3dp"
+                            android:paddingVertical="4dp"
                             android:layout_marginTop="2dp"
                             android:background="@drawable/card_border"/>
                         <TextView
@@ -427,7 +427,7 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
-                    android:letterSpacing="0.04"
+                    android:letterSpacing="0.05"
                     android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
 
                 <!-- 四柱纳音 Grid -->
@@ -440,48 +440,48 @@
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1" android:orientation="vertical"
                         android:gravity="center" android:padding="6dp"
-                        android:background="@drawable/card_border" android:layout_marginEnd="3dp">
+                        android:background="@drawable/card_border" android:layout_marginEnd="4dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                             android:text="年柱" android:textSize="@dimen/fs_caption" android:textColor="@color/text_secondary"/>
                         <TextView android:id="@+id/nayinYearLabel"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:textSize="@dimen/fs_section" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
+                            android:textSize="@dimen/fs_section" android:letterSpacing="0.1" android:textStyle="bold" android:textColor="@color/gold"
                             android:layout_marginTop="2dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                     <LinearLayout
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1" android:orientation="vertical"
                         android:gravity="center" android:padding="6dp"
-                        android:background="@drawable/card_border" android:layout_marginHorizontal="3dp">
+                        android:background="@drawable/card_border" android:layout_marginHorizontal="4dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                             android:text="月柱" android:textSize="@dimen/fs_caption" android:textColor="@color/text_secondary"/>
                         <TextView android:id="@+id/nayinMonthLabel"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:textSize="@dimen/fs_section" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
+                            android:textSize="@dimen/fs_section" android:letterSpacing="0.1" android:textStyle="bold" android:textColor="@color/gold"
                             android:layout_marginTop="2dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                     <LinearLayout
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1" android:orientation="vertical"
                         android:gravity="center" android:padding="6dp"
-                        android:background="@drawable/card_border" android:layout_marginHorizontal="3dp">
+                        android:background="@drawable/card_border" android:layout_marginHorizontal="4dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                             android:text="日柱" android:textSize="@dimen/fs_caption" android:textColor="@color/text_secondary"/>
                         <TextView android:id="@+id/nayinDayLabel"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:textSize="@dimen/fs_section" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
+                            android:textSize="@dimen/fs_section" android:letterSpacing="0.1" android:textStyle="bold" android:textColor="@color/gold"
                             android:layout_marginTop="2dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                     <LinearLayout
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1" android:orientation="vertical"
                         android:gravity="center" android:padding="6dp"
-                        android:background="@drawable/card_border" android:layout_marginStart="3dp">
+                        android:background="@drawable/card_border" android:layout_marginStart="4dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                             android:text="时柱" android:textSize="@dimen/fs_caption" android:textColor="@color/text_secondary"/>
                         <TextView android:id="@+id/nayinTimeLabel"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:textSize="@dimen/fs_section" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
+                            android:textSize="@dimen/fs_section" android:letterSpacing="0.1" android:textStyle="bold" android:textColor="@color/gold"
                             android:layout_marginTop="2dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -510,7 +510,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/fs_section"
-                        android:letterSpacing="0.06"
+                        android:letterSpacing="0.05"
                         android:textStyle="bold"
                         android:textColor="@color/gold"
                         android:layout_marginBottom="4dp" />
@@ -520,7 +520,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_accent"
-                        android:lineSpacingExtra="3dp" />
+                        android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
                 <!-- 十二长生 -->
@@ -531,7 +531,7 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
-                    android:letterSpacing="0.04"
+                    android:letterSpacing="0.05"
                     android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -544,21 +544,21 @@
                         android:layout_weight="1" android:gravity="center"
                         android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp" android:textStyle="bold"
                         android:padding="6dp" android:background="@drawable/card_border"
-                        android:layout_marginEnd="3dp"/>
+                        android:layout_marginEnd="4dp"/>
                     <TextView
                         android:id="@+id/changshengMonthLabel"
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1" android:gravity="center"
                         android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp" android:textStyle="bold"
                         android:padding="6dp" android:background="@drawable/card_border"
-                        android:layout_marginHorizontal="3dp"/>
+                        android:layout_marginHorizontal="4dp"/>
                     <TextView
                         android:id="@+id/changshengTimeLabel"
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1" android:gravity="center"
                         android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp" android:textStyle="bold"
                         android:padding="6dp" android:background="@drawable/card_border"
-                        android:layout_marginStart="3dp"/>
+                        android:layout_marginStart="4dp"/>
                 </LinearLayout>
                 <TextView
                     android:id="@+id/changshengText"
@@ -590,13 +590,13 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
-                    android:letterSpacing="0.12" android:lineSpacingExtra="4dp" />
+                    android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
-                    android:layout_marginBottom="3dp"
+                    android:layout_marginBottom="4dp"
                     android:background="@drawable/gold_separator" />
             </LinearLayout>
 
@@ -665,13 +665,13 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
-                    android:letterSpacing="0.12" android:lineSpacingExtra="4dp" />
+                    android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
-                    android:layout_marginBottom="3dp"
+                    android:layout_marginBottom="4dp"
                     android:background="@drawable/gold_separator" />
             </LinearLayout>
 
@@ -792,13 +792,13 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
-                    android:letterSpacing="0.12" android:lineSpacingExtra="4dp" />
+                    android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
-                    android:layout_marginBottom="3dp"
+                    android:layout_marginBottom="4dp"
                     android:background="@drawable/gold_separator" />
             </LinearLayout>
 
@@ -916,13 +916,13 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
-                    android:letterSpacing="0.12" android:lineSpacingExtra="4dp" />
+                    android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
-                    android:layout_marginBottom="3dp"
+                    android:layout_marginBottom="4dp"
                     android:background="@drawable/gold_separator" />
             </LinearLayout>
 

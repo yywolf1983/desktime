@@ -166,7 +166,7 @@ public class LuoPanActivity extends android.app.Activity {
             + "• <font color='#3FA34D'><b>生气方</b></font>（大吉）：主丁财两旺，宜主卧、大门；<br/>"
             + "• <font color='#3FA34D'><b>天医方</b></font>（吉）：主祛病延年，宜卧室、静养；<br/>"
             + "• <font color='#3FA34D'><b>延年方</b></font>（吉）：主婚姻和睦，宜卧室、客厅、婚房；<br/>"
-            + "• <font color='#9DBB7D'><b>伏位方</b></font>（小吉）：主平稳守成，宜静室、书房、储物；<br/>"
+            + "• <font color='#9CCB9C'><b>伏位方</b></font>（小吉）：主平稳守成，宜静室、书房、储物；<br/>"
             + "• <font color='#E0593B'><b>祸害方</b></font>（凶）：主口舌小病，宜储物间、过道；<br/>"
             + "• <font color='#E0593B'><b>六煞方</b></font>（凶）：主感情是非，宜厕所、过道；<br/>"
             + "• <font color='#E0593B'><b>五鬼方</b></font>（大凶）：主官非火险，宜厨房（灶坐凶方、火门朝吉）；<br/>"
@@ -366,7 +366,7 @@ public class LuoPanActivity extends android.app.Activity {
 
             String level = YOUNIAN_LEVEL[star];
             String luckColor = level.equals("大吉") || level.equals("吉") ? "#3FA34D"
-                             : level.equals("小吉") ? "#9DBB7D"
+                             : level.equals("小吉") ? "#9CCB9C"
                              : level.equals("大凶") ? "#E0593B" : "#F3BA66";
             String dirName = SECTOR_NAMES[sector] + "方";
 
@@ -652,7 +652,7 @@ public class LuoPanActivity extends android.app.Activity {
                 if (dirIndex >= 4) dirIndex++;
 
                 String luckColor = bazhaiLuck[starIndex].equals("大吉") || bazhaiLuck[starIndex].equals("吉") ? "#3FA34D"
-                                 : bazhaiLuck[starIndex].equals("小吉") ? "#9DBB7D" : "#E0593B";
+                                 : bazhaiLuck[starIndex].equals("小吉") ? "#9CCB9C" : "#E0593B";
                 sb.append(bazhaiNames[starIndex]);
                 sb.append("<font color='").append(luckColor).append("'>【").append(bazhaiLuck[starIndex]).append("】</font>");
                 sb.append(directions[dirIndex]).append("·").append(baguaList[dirIndex]).append("卦·").append(wuxingList[dirIndex]);

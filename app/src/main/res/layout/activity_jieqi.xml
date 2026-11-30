@@ -52,7 +52,7 @@
                     android:textColor="@color/gold"
                     android:gravity="center"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
+                    android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
 
                 <View
             android:layout_width="40dp"
@@ -194,13 +194,13 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
-                    android:letterSpacing="0.12" android:lineSpacingExtra="4dp" />
+                    android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
-                    android:layout_marginBottom="3dp"
+                    android:layout_marginBottom="4dp"
                     android:background="@drawable/gold_separator" />
             </LinearLayout>
 
@@ -234,7 +234,7 @@
                             android:id="@+id/hou1Days"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="@dimen/fs_lead" android:letterSpacing="0.12"
+                            android:textSize="@dimen/fs_lead" android:letterSpacing="0.1"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
                             android:paddingStart="8dp" android:lineSpacingExtra="4dp" />
@@ -277,7 +277,7 @@
                             android:id="@+id/hou2Days"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="@dimen/fs_lead" android:letterSpacing="0.12"
+                            android:textSize="@dimen/fs_lead" android:letterSpacing="0.1"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
                             android:paddingStart="8dp" android:lineSpacingExtra="4dp" />
@@ -319,7 +319,7 @@
                             android:id="@+id/hou3Days"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="@dimen/fs_lead" android:letterSpacing="0.12"
+                            android:textSize="@dimen/fs_lead" android:letterSpacing="0.1"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
                             android:paddingStart="8dp" android:lineSpacingExtra="4dp" />
@@ -365,13 +365,13 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
-                    android:letterSpacing="0.12" android:lineSpacingExtra="4dp" />
+                    android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
-                    android:layout_marginBottom="3dp"
+                    android:layout_marginBottom="4dp"
                     android:background="@drawable/gold_separator" />
             </LinearLayout>
 

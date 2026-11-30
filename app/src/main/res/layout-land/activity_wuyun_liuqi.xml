@@ -35,14 +35,14 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_headline"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
+                    android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="9dp"
+                android:padding="8dp"
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/card_background">
 
@@ -60,7 +60,7 @@
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:fontFamily="sans-serif-light"
-                        android:letterSpacing="0.08"
+                        android:letterSpacing="0.1"
                         tools:text="甲辰年" android:lineSpacingExtra="4dp" />
                     <TextView
                         android:id="@+id/wuyunJieqi"
@@ -132,7 +132,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -149,7 +149,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -173,14 +173,14 @@
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
-                        android:lineSpacingExtra="3dp" />
+                        android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -209,7 +209,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -238,7 +238,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -311,7 +311,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -328,7 +328,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -358,7 +358,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -388,7 +388,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView

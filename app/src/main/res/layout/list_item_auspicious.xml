@@ -21,7 +21,7 @@
             android:textSize="@dimen/fs_lead"
             android:textColor="@color/gold"
             android:textStyle="bold"
-            android:letterSpacing="0.04" android:lineSpacingExtra="4dp" />
+            android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
 
         <TextView
             android:id="@+id/itemLevel"
@@ -40,7 +40,7 @@
         android:layout_height="wrap_content"
         android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
         android:textColor="@color/text_accent"
-        android:layout_marginBottom="3dp" />
+        android:layout_marginBottom="4dp" />
 
     <TextView
         android:id="@+id/itemYi"

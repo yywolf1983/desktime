@@ -275,7 +275,7 @@ public class DestinyCalculator {
         // ═══════════════════════════════════
         // 第二部分：通俗解读（普通人阅读）
         // ═══════════════════════════════════
-        sb.append("<font color='#98D8F0'><b>━━━ 通俗解读 ━━━</b></font><br/><br/>");
+        sb.append("<font color='#BFE0EA'><b>━━━ 通俗解读 ━━━</b></font><br/><br/>");
         sb.append(getFourPillarComprehensiveAnalysis(yearGan, yearZhi, monthGan, monthZhi, dayGan, dayZhi, timeGan, timeZhi));
         
         return sb.toString();
@@ -919,49 +919,49 @@ public class DestinyCalculator {
         // ════════════════════════════
         // 1. 整体性格
         // ════════════════════════════
-        sb.append("<font color='#98D8F0'><b>性格特点</b></font><br/>");
+        sb.append("<font color='#BFE0EA'><b>性格特点</b></font><br/>");
         sb.append(getPersonalityRich(dayGan, dayZhi, dayGanWuXing, isStrong, isWeak, isBalance));
         sb.append("<br/>");
         
         // ════════════════════════════
         // 2. 事业运势
         // ════════════════════════════
-        sb.append("<font color='#98D8F0'><b>事业运势</b></font><br/>");
+        sb.append("<font color='#BFE0EA'><b>事业运势</b></font><br/>");
         sb.append(getCareerAnalysisRich(dayGan, dayGanWuXing, monthGan, monthZhi, mGanShen, isStrong, isWeak));
         sb.append("<br/>");
         
         // ════════════════════════════
         // 3. 财富运势
         // ════════════════════════════
-        sb.append("<font color='#98D8F0'><b>财富运势</b></font><br/>");
+        sb.append("<font color='#BFE0EA'><b>财富运势</b></font><br/>");
         sb.append(getWealthAnalysisRich(dayGan, dayGanWuXing, pillars, isStrong, isWeak));
         sb.append("<br/>");
         
         // ════════════════════════════
         // 4. 感情婚姻
         // ════════════════════════════
-        sb.append("<font color='#98D8F0'><b>感情婚姻</b></font><br/>");
+        sb.append("<font color='#BFE0EA'><b>感情婚姻</b></font><br/>");
         sb.append(getRelationshipAnalysisRich(dayGan, dayZhi, dayGanWuXing, dayZhiWuXing, dayZodiac, yearZhi, monthZhi, timeZhi));
         sb.append("<br/>");
         
         // ════════════════════════════
         // 5. 健康建议
         // ════════════════════════════
-        sb.append("<font color='#98D8F0'><b>健康建议</b></font><br/>");
+        sb.append("<font color='#BFE0EA'><b>健康建议</b></font><br/>");
         sb.append(getHealthAnalysisRich(dayGanWuXing, shengCount, keCount, biCount));
         sb.append("<br/>");
         
         // ════════════════════════════
         // 6. 人际关系
         // ════════════════════════════
-        sb.append("<font color='#98D8F0'><b>人际关系</b></font><br/>");
+        sb.append("<font color='#BFE0EA'><b>人际关系</b></font><br/>");
         sb.append(getSocialAnalysisRich(dayGan, dayGanWuXing, yGanShen, mGanShen, tGanShen, yearGan, zodiac, isStrong, isWeak, yearZhi, monthZhi, dayZhi, timeZhi));
         sb.append("<br/>");
         
         // ════════════════════════════
         // 7. 人生发展建议
         // ════════════════════════════
-        sb.append("<font color='#98D8F0'><b>人生发展建议</b></font><br/>");
+        sb.append("<font color='#BFE0EA'><b>人生发展建议</b></font><br/>");
         sb.append(getLifeAdviceRich(dayGan, dayGanWuXing, zodiac, shengHao, xieHao, isStrong, isWeak, isBalance));
         sb.append("<br/><br/>");
         

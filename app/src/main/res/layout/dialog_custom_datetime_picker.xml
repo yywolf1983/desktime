@@ -33,7 +33,7 @@
                 android:textColor="@color/gold_faint"
                 android:textSize="@dimen/fs_headline"
                 android:textStyle="bold"
-                android:letterSpacing="0.08"
+                android:letterSpacing="0.1"
                 android:layout_marginBottom="12dp" android:lineSpacingExtra="4dp" />
 
             <View
@@ -62,23 +62,23 @@
                     <TextView android:id="@+id/sumYear" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2"
                         android:maxWidth="84dp" android:textColor="@color/time_gold" android:textSize="@dimen/fs_headline" android:textStyle="bold"
                         android:clickable="true" android:singleLine="true" android:ellipsize="none"
-                        android:gravity="center" android:paddingHorizontal="5dp" android:paddingVertical="3dp"
+                        android:gravity="center" android:paddingHorizontal="4dp" android:paddingVertical="4dp"
                         android:background="@drawable/card_background" android:lineSpacingExtra="4dp" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-"
                         android:textColor="@color/gold_faint" android:textSize="@dimen/fs_title" android:textStyle="bold"
-                        android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:singleLine="true" android:lineSpacingExtra="4dp" />
+                        android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:singleLine="true" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/sumMonth" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:maxWidth="56dp" android:textColor="@color/time_gold" android:textSize="@dimen/fs_headline" android:textStyle="bold"
                         android:clickable="true" android:singleLine="true" android:ellipsize="none"
-                        android:gravity="center" android:paddingHorizontal="5dp" android:paddingVertical="3dp"
+                        android:gravity="center" android:paddingHorizontal="4dp" android:paddingVertical="4dp"
                         android:background="@drawable/card_background" android:lineSpacingExtra="4dp" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-"
                         android:textColor="@color/gold_faint" android:textSize="@dimen/fs_title" android:textStyle="bold"
-                        android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:singleLine="true" android:lineSpacingExtra="4dp" />
+                        android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:singleLine="true" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/sumDay" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:maxWidth="56dp" android:textColor="@color/time_gold" android:textSize="@dimen/fs_headline" android:textStyle="bold"
                         android:clickable="true" android:singleLine="true" android:ellipsize="none"
-                        android:gravity="center" android:paddingHorizontal="5dp" android:paddingVertical="3dp"
+                        android:gravity="center" android:paddingHorizontal="4dp" android:paddingVertical="4dp"
                         android:background="@drawable/card_background" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
@@ -92,15 +92,15 @@
                     <TextView android:id="@+id/sumHour" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:maxWidth="56dp" android:textColor="@color/time_gold" android:textSize="@dimen/fs_headline" android:textStyle="bold"
                         android:clickable="true" android:singleLine="true" android:ellipsize="none"
-                        android:gravity="center" android:paddingHorizontal="5dp" android:paddingVertical="3dp"
+                        android:gravity="center" android:paddingHorizontal="4dp" android:paddingVertical="4dp"
                         android:background="@drawable/card_background" android:lineSpacingExtra="4dp" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":"
                         android:textColor="@color/gold_faint" android:textSize="@dimen/fs_title" android:textStyle="bold"
-                        android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:singleLine="true" android:lineSpacingExtra="4dp" />
+                        android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:singleLine="true" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/sumMinute" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:maxWidth="56dp" android:textColor="@color/time_gold" android:textSize="@dimen/fs_headline" android:textStyle="bold"
                         android:clickable="true" android:singleLine="true" android:ellipsize="none"
-                        android:gravity="center" android:paddingHorizontal="5dp" android:paddingVertical="3dp"
+                        android:gravity="center" android:paddingHorizontal="4dp" android:paddingVertical="4dp"
                         android:background="@drawable/card_background" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
             </LinearLayout>

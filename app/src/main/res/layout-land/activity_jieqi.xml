@@ -52,7 +52,7 @@
                     android:textColor="@color/gold"
                     android:gravity="center"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
+                    android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
 
                 <View
                     android:layout_width="36dp"
@@ -127,7 +127,7 @@
                             android:layout_height="wrap_content"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="3dp"/>
+                            android:lineSpacingExtra="4dp"/>
                     </LinearLayout>
 
                     <LinearLayout
@@ -236,7 +236,7 @@
                             android:layout_height="wrap_content"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_secondary"
-                            android:paddingTop="3dp"
+                            android:paddingTop="4dp"
                             android:paddingStart="4dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
 
@@ -279,7 +279,7 @@
                             android:layout_height="wrap_content"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_secondary"
-                            android:paddingTop="3dp"
+                            android:paddingTop="4dp"
                             android:paddingStart="4dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
 
@@ -321,7 +321,7 @@
                             android:layout_height="wrap_content"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_secondary"
-                            android:paddingTop="3dp"
+                            android:paddingTop="4dp"
                             android:paddingStart="4dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
 

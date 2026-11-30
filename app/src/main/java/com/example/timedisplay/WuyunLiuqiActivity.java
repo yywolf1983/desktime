@@ -120,7 +120,7 @@ public class WuyunLiuqiActivity extends Activity {
     private static final int[] ZAI_QUAN_INDEX = {3, 4, 5, 0, 1, 2};
 
     private static final String COLOR_GOLD = "#E6C46A";
-    private static final String COLOR_LIGHT_BLUE = "#98D8F0";
+    private static final String COLOR_LIGHT_BLUE = "#BFE0EA";
     private static final String COLOR_GRAY = "#7C8C9C";
     private static final String COLOR_JI = "#3FA34D";
     private static final String COLOR_XIONG = "#E0593B";
@@ -129,7 +129,7 @@ public class WuyunLiuqiActivity extends Activity {
     private static final String COLOR_METAL = "#9AA7B8";
     private static final String COLOR_WATER = "#3E87C2";
     private static final String COLOR_PERIOD = "#7C8C9C";
-    private static final String COLOR_MUTED = "#8A93A3";
+    private static final String COLOR_MUTED = "#7C8C9C";
 
     private static class WuxingInfo {
         final String element;
@@ -359,7 +359,7 @@ public class WuyunLiuqiActivity extends Activity {
         // WUXING_SHEJI 存的是五行配五常（智/信/仁/礼/义），SHICHEN_WUYIN 存的是五音（宫/商/角/徵/羽），
         // 旧标签误写为「纳音 / 物候」，与内容不符，按实际口径改为「五常 / 五音」。
         info.append("<font color='#F3BA66'>五常 ").append(WUXING_SHEJI[index])
-            .append("　<font color='#FFB84D'>五音 ").append(SHICHEN_WUYIN[index]).append("</font></font>");
+            .append("　<font color='#F3BA66'>五音 ").append(SHICHEN_WUYIN[index]).append("</font></font>");
         if (currentShichenInfo != null) {
             currentShichenInfo.setText(android.text.Html.fromHtml(info.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         }

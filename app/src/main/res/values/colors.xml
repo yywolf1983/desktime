@@ -1,74 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <!-- ═══════════════════════════════════════════════════════════
+         全项目唯一配色表 · 新中式鎏金主题
+         规则：所有颜色一律引用此处，禁止在布局/drawable 里直接写 #色值
+               （仅渐变中间色、带透明度叠色等无法引用时可例外）。
+         色值统一 8 位 ARGB 写法；同值不重复定义，改用别名引用。
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- ── 基础色 ── -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="darker_white">#FFB0B0B0</color>
+    <color name="text_white_soft">#88FFFFFF</color>   <!-- 半透明白：阴影/弱化文字 -->
 
-    <!-- 新中式配色系统（优化版） -->
+    <!-- ── 背景 ── -->
     <color name="bg_dark">#FF08080F</color>
-    <color name="bg_card">#FF181826</color>
+    <color name="background_color">@color/bg_dark</color>  <!-- 主题引用别名，与 bg_dark 同源 -->
     <color name="bg_card_light">#FF23233A</color>
+    <color name="bg_card_solid">#7C181826</color>       <!-- 卡片半透明填充 -->
+    <color name="bg_tag">#FF2A2A40</color>              <!-- 小标签框填充 -->
+    <color name="bg_dialog_btn">#FF141826</color>       <!-- 对话框按钮填充 -->
 
-    <!-- 金色系：由刺眼纯黄收敛为温润鎏金 -->
+    <!-- ── 金色系：主强调色，由刺眼纯黄收敛为温润鎏金 ── -->
     <color name="gold">#FFE6C46A</color>
     <color name="gold_light">#FFF2D98C</color>
     <color name="gold_faint">#FFD6BE86</color>
-    <color name="gold_dark">#FFC99A3E</color>
     <color name="gold_transparent">#40E6C46A</color>
-    <!-- 时间数字淡金色 -->
-    <color name="time_gold">#E8D9A8</color>
+    <color name="gold_fade">#00E6C46A</color>           <!-- 金色分隔线两端透明 -->
+    <color name="gold_fill_soft">#1AE6C46A</color>      <!-- 正向按钮淡金填充 -->
+    <color name="time_gold">#FFE8D9A8</color>          <!-- 时间数字淡金 -->
 
-    <!-- 文字：提升对比与协调 -->
+    <!-- ── 文字 ── -->
     <color name="text_primary">#FFAEDDEF</color>
     <color name="text_secondary">#FF7C8C9C</color>
     <color name="text_accent">#FFBFE0EA</color>
     <color name="text_annotation">#FF9AA7B8</color>
 
+    <!-- ── 描边 / 分隔 ── -->
     <color name="border_light">#FF4A4A6A</color>
-    <color name="border_gold">#20E6C46A</color>
+    <color name="border_gold">#FF5A4A2A</color>        <!-- 卡片暗金描边（原字面 #5A4A2A） -->
 
+    <!-- ── 状态色 ── -->
     <color name="success">#FF90EE90</color>
     <color name="warning">#FFFFA500</color>
     <color name="danger">#FFFF6347</color>
 
+    <!-- ── 五行 / 方位 ── -->
     <color name="wuxing_wood">#FF3FA34D</color>
     <color name="wuxing_fire">#FFE0593B</color>
     <color name="wuxing_earth">#FFD9A441</color>
     <color name="wuxing_metal">#FF9AA7B8</color>
     <color name="wuxing_water">#FF3E87C2</color>
 
-    <color name="light_blue">#FFBFE0EA</color>
-    <color name="sky_blue">#FF8FCDEB</color>
-    <color name="deep_sky_blue">#FF3FA8E0</color>
-    <color name="cyan">#FF5FD6D0</color>
-    <color name="light_cyan">#FFE0FFFF</color>
-    <color name="electric_blue">#FF3E7BE0</color>
-    <color name="navy_blue">#FF1A2A5C</color>
-
-    <color name="background_color">#FF08080F</color>
-
-    <color name="tech_blue">#FF4A90D9</color>
-    <color name="tech_dark_blue">#FF2C5AA0</color>
-    <color name="tech_cyan">#FF2CC7C2</color>
-    <color name="tech_purple">#FF9B59B6</color>
-    <color name="tech_silver">#FFA0AEC0</color>
-    <color name="tech_dark">#FF181826</color>
-    <color name="tech_gray">#FF4A5568</color>
-    <color name="tech_light_blue">#FF6B9BDB</color>
-
-    <!-- 首页强调色：更柔和协调 -->
+    <!-- ── 首页强调色 ── -->
     <color name="date_blue">#FF8AA6E4</color>
     <color name="jieqi_orange">#FFF3BA66</color>
     <color name="fortune_green">#FF9CCB9C</color>
     <color name="explanation_gray">#FFA8B1BD</color>
-    <color name="explanation_purple">#FFBBA6DE</color>
     <color name="colon_color">#FF9FD4E8</color>
-
-    <!-- 锁屏旋转按钮（暗金，与主题协调） -->
-    <color name="lock_icon">#55D6BE86</color>
 </resources>

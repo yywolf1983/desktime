@@ -77,7 +77,7 @@
                 android:textSize="@dimen/home_time_colon_size"
                 android:includeFontPadding="false"
                 android:textColor="@color/text_primary"
-                android:fontFamily="sans-serif-black"
+                android:fontFamily="sans-serif-light"
                 android:layout_marginStart="2dp"
                 android:layout_marginEnd="2dp" />
 
@@ -118,7 +118,7 @@
                     android:textColor="@color/date_blue"
                     android:fontFamily="sans-serif-light"
                     android:gravity="center"
-                    android:letterSpacing="0.08"
+                    android:letterSpacing="0.1"
                     android:clickable="true"
                     android:focusable="true"
                     android:background="?android:attr/selectableItemBackground"
@@ -247,7 +247,7 @@
                 android:fontFamily="sans-serif-light"
                 android:gravity="center"
                 android:lineSpacingExtra="4dp"
-                android:letterSpacing="0.03"
+                android:letterSpacing="0.05"
                 tools:text="辰(7-9) 胃经当令&#10;宜进朝膳，纳谷最良" />
 
             <TextView
@@ -261,7 +261,7 @@
                 android:gravity="center"
                 android:layout_marginTop="6dp"
                 android:lineSpacingExtra="4dp"
-                android:letterSpacing="0.03"
+                android:letterSpacing="0.05"
                 tools:text="吉｜青龙回首(西北)、飞鸟跌穴(东)&#10;凶｜朱雀投江(南)" />
         </LinearLayout>
 
@@ -293,7 +293,7 @@
                     android:layout_marginTop="4dp"
                     android:gravity="end"
                     android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                    android:textColor="#88FFFFFF"
+                    android:textColor="@color/text_white_soft"
                     android:fontFamily="sans-serif-light"
                     android:text="奇门九宫"
                     android:clickable="true"

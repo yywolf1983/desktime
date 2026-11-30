@@ -54,18 +54,25 @@ const XUNSHOU_MAP = {
 };
 
 // 全局状态
-let currentDate = new Date();
 let isCustomTime = false;
 let customDate = null;
 let currentJieqiData = null;
 let currentQimen = null;
+
+// 当前生效的排盘时间：自定义时间优先，否则实时跟随系统时间。
+// 首页时钟、日期、复制文本等一律以此为真源，避免各处各自 new Date() 造成不一致。
+function getActiveDate() {
+    return (isCustomTime && customDate) ? customDate : new Date();
+}
 
 // 初始化
 document.addEventListener('DOMContentLoaded', function() {
     initTimeDisplay();
     initMainTabs();
     initQimenExplanation();
+    updateTimeNotice();
     updateTimeDisplay();
+    // 定时器常驻：实时时逐秒走字，自定义时重复写入同一时刻，恢复实时无需重启
     window.timeInterval = setInterval(updateTimeDisplay, 1000);
     viewPaiPan(new Date());
 });
@@ -103,27 +110,22 @@ function initTimeDisplay() {
     // 生成日期选项
     generateDayOptions();
 
-    // 点击时间显示区域打开弹窗
-    clickableTime.addEventListener('click', () => {
-        timeModal.classList.add('active');
-        if (!isCustomTime || !customDate) {
-            updatePickerWithDate(new Date());
-            generateDayOptions();
-        }
+    // 点击大时钟或提示文字均可打开时间选择弹窗
+    [clickableTime, document.getElementById('clickHint')].forEach(el => {
+        if (el) el.addEventListener('click', openTimeModal);
     });
 
-    // 关闭弹窗
-    closeModal.addEventListener('click', () => {
+    // 关闭弹窗：× / 遮罩 / Esc 共用
+    function closeTimeModal() {
         timeModal.classList.remove('active');
         closeAllPickers();
-    });
-
-    // 点击遮罩关闭弹窗
+    }
+    closeModal.addEventListener('click', closeTimeModal);
     timeModal.addEventListener('click', (e) => {
-        if (e.target === timeModal) {
-            timeModal.classList.remove('active');
-            closeAllPickers();
-        }
+        if (e.target === timeModal) closeTimeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && timeModal.classList.contains('active')) closeTimeModal();
     });
 
     // 点击选择器显示/隐藏选项
@@ -161,28 +163,70 @@ function initTimeDisplay() {
         });
     });
 
-    // 快速选择
-    document.getElementById('quickNow').addEventListener('click', () => {
-        setToNow();
-    });
+    // 「填入此刻」只把当前时间写进选择器，仍需点「确定」才生效
+    document.getElementById('quickNow').addEventListener('click', setToNow);
 
-    // 确定按钮 - 点击后更新排盘
+    // 首页提示条内的一键恢复实时（弹窗内不再放置恢复入口）
+    document.getElementById('quickRestore').addEventListener('click', restoreRealtime);
+
+    // 确定按钮 - 按自定义时间排盘，首页时钟随之变为所选时刻并显示提示
     confirmBtn.addEventListener('click', () => {
         const targetDate = new Date(selectedYear, selectedMonth - 1, selectedDay, selectedHour, selectedMinute);
         isCustomTime = true;
         customDate = targetDate;
-        timeModal.classList.remove('active');
-        closeAllPickers();
-        stopAutoUpdate();
+        closeTimeModal();
         viewPaiPan(targetDate);
+        updateTimeDisplay();
+        updateTimeNotice();
     });
 }
 
-// 停止时间自动更新
-function stopAutoUpdate() {
-    if (window.timeInterval) {
-        clearInterval(window.timeInterval);
-        window.timeInterval = null;
+// 打开时间选择弹窗：每次都以当前生效的排盘时间为起点，避免残留上次选择
+function openTimeModal() {
+    const modal = document.getElementById('timeModal');
+    if (!modal) return;
+    modal.classList.add('active');
+    updatePickerWithDate(getActiveDate());
+    generateDayOptions();
+}
+
+// 一键恢复实时时间：清除自定义状态、按当前时间重排盘、恢复实时走字
+function restoreRealtime() {
+    isCustomTime = false;
+    customDate = null;
+
+    const modal = document.getElementById('timeModal');
+    if (modal) modal.classList.remove('active');
+    closeAllPickers();
+
+    const now = new Date();
+    updatePickerWithDate(now);
+    generateDayOptions();
+    viewPaiPan(now);
+    updateTimeDisplay();
+    updateTimeNotice();
+}
+
+// 格式化为「2026-11-30 20:30」，与排盘信息卡日期格式一致
+function formatDateTime(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + d + ' '
+        + String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
+}
+
+// 首页时间提示：实时时整条隐藏（页面保持原样）；自定义时显示所选时刻与恢复按钮
+function updateTimeNotice() {
+    const notice = document.getElementById('customTimeNotice');
+    const text = document.getElementById('customTimeNoticeText');
+    if (!notice || !text) return;
+    if (isCustomTime && customDate) {
+        text.textContent = '自定义排盘 · ' + formatDateTime(customDate);
+        notice.classList.add('is-visible');
+    } else {
+        notice.classList.remove('is-visible');
+        text.textContent = '';
     }
 }
 
@@ -314,18 +358,17 @@ function setToTomorrow() {
     generateDayOptions();
 }
 
-// 更新时间显示
+// 更新时间显示：首页数码管与日期始终跟随生效的排盘时间（自定义 / 实时）
 function updateTimeDisplay() {
-    const now = new Date();
-    const hours = now.getHours();
-    const minutes = now.getMinutes();
+    const displayDate = getActiveDate();
+    const hours = displayDate.getHours();
+    const minutes = displayDate.getMinutes();
 
     document.getElementById('hour1').textContent = Math.floor(hours / 10);
     document.getElementById('hour2').textContent = hours % 10;
     document.getElementById('minute1').textContent = Math.floor(minutes / 10);
     document.getElementById('minute2').textContent = minutes % 10;
 
-    const displayDate = isCustomTime ? customDate : now;
     const weekDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
     const dateStr = displayDate.getFullYear() + '年' + (displayDate.getMonth() + 1) + '月' + displayDate.getDate() + '日 ' + weekDays[displayDate.getDay()];
     document.getElementById('dateDisplay').textContent = dateStr;
@@ -794,7 +837,7 @@ function getPalaceNumber(index) {
 
 // 复制排盘信息
 function copyPaiPan(palaceData) {
-    const displayDate = isCustomTime ? customDate : new Date();
+    const displayDate = getActiveDate();
     const q = currentQimen;
     const jieqi = q.jieqi;
     const isYangDun = q.isYangDun;

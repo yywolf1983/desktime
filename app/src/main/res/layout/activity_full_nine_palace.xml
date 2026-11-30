@@ -33,7 +33,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background"
                     android:gravity="center">
@@ -45,14 +45,14 @@
                         android:textColor="@color/gold"
                         android:textSize="@dimen/fs_display"
                         android:textStyle="bold"
-                        android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
+                        android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
                 <!-- 九宫（竖屏：上方，居中显示） -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background"
                     android:gravity="center">
@@ -79,7 +79,7 @@
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.12"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
@@ -94,7 +94,7 @@
                         android:textSize="@dimen/fs_hero"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.04" android:lineSpacingExtra="4dp" />
+                        android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
                     <TextView
                         android:id="@+id/expReason"
                         android:layout_width="match_parent"
@@ -102,7 +102,7 @@
                         android:layout_marginTop="8dp"
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_secondary"
-                        android:lineSpacingExtra="3dp"/>
+                        android:lineSpacingExtra="4dp"/>
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -120,7 +120,7 @@
                                 android:layout_marginStart="10dp"
                                 android:textSize="@dimen/fs_section"
                                 android:textColor="@color/text_primary"
-                                android:lineSpacingExtra="3dp"/>
+                                android:lineSpacingExtra="4dp"/>
                     </LinearLayout>
                     <TextView
                         android:id="@+id/expStats"
@@ -153,7 +153,7 @@
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.12"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
@@ -166,7 +166,7 @@
                         android:text="值符 · 值使"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
-                        android:letterSpacing="0.08"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expZhifuZhishi"
@@ -174,7 +174,7 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginBottom="12dp"/>
                     <TextView
                         android:layout_width="match_parent"
@@ -182,7 +182,7 @@
                         android:text="日干 · 时干（我 / 事）"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
-                        android:letterSpacing="0.08"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expGan"
@@ -190,7 +190,7 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="3dp"/>
+                        android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
                 <!-- ③ 怎么办：方位、宜忌、时辰 -->
@@ -208,7 +208,7 @@
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.12"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
@@ -221,7 +221,7 @@
                         android:text="方位 · 往哪办"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
-                        android:letterSpacing="0.08"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expDirection"
@@ -229,7 +229,7 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginBottom="12dp"/>
                     <TextView
                         android:layout_width="match_parent"
@@ -237,7 +237,7 @@
                         android:text="宜忌 · 可办 / 缓办"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
-                        android:letterSpacing="0.08"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expYiJi"
@@ -245,7 +245,7 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginBottom="12dp"/>
                     <TextView
                         android:layout_width="match_parent"
@@ -253,7 +253,7 @@
                         android:text="时辰 · 身体节律"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
-                        android:letterSpacing="0.08"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expTime"
@@ -261,7 +261,7 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="3dp"/>
+                        android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
                 <!-- ④ 按事分域：六个生活面的判断与动作 -->
@@ -279,7 +279,7 @@
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.12"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
@@ -292,7 +292,7 @@
                         android:text="当前建议"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
-                        android:letterSpacing="0.08"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expOverall"
@@ -300,7 +300,7 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginBottom="12dp"/>
                     <TextView
                         android:layout_width="match_parent"
@@ -308,7 +308,7 @@
                         android:text="六个面"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
-                        android:letterSpacing="0.08"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expLife"
@@ -316,7 +316,7 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="3dp"/>
+                        android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
                 <!-- ⑤ 细节核对：逐项拆解与古籍原文，供核对，不必先读 -->
@@ -334,7 +334,7 @@
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.12"
+                        android:letterSpacing="0.1"
                         android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView
                         android:layout_width="match_parent"
@@ -352,7 +352,7 @@
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.06"
+                        android:letterSpacing="0.05"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:layout_width="match_parent"
@@ -367,7 +367,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginBottom="14dp"/>
 
                     <View
@@ -383,7 +383,7 @@
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.06"
+                        android:letterSpacing="0.05"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expNineStarsDesc"
@@ -391,7 +391,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginBottom="12dp"/>
 
                     <TextView
@@ -401,7 +401,7 @@
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.06"
+                        android:letterSpacing="0.05"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expEightDoorsDesc"
@@ -409,7 +409,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginBottom="12dp"/>
 
                     <TextView
@@ -419,7 +419,7 @@
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.06"
+                        android:letterSpacing="0.05"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expGodsDesc"
@@ -427,7 +427,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginBottom="14dp"/>
 
                     <View
@@ -443,7 +443,7 @@
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.06"
+                        android:letterSpacing="0.05"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:layout_width="match_parent"
@@ -458,7 +458,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginBottom="14dp"/>
 
                     <View
@@ -474,7 +474,7 @@
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.06"
+                        android:letterSpacing="0.05"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:layout_width="match_parent"
@@ -489,7 +489,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginBottom="14dp"/>
 
                     <View
@@ -505,7 +505,7 @@
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.06"
+                        android:letterSpacing="0.05"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:layout_width="match_parent"

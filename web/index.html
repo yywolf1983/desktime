@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="analysis.css">
 </head>
 <body>
-    <div id="errBanner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#c0392b;color:#fff;padding:10px 16px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.3);"></div>
+    <div id="errBanner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:var(--danger-bright);color:var(--white);padding:10px 16px;font-size:var(--fs-note);box-shadow:0 2px 6px rgba(0,0,0,.3);"></div>
     <div class="container">
         <!-- 头部 -->
         <div class="header">
@@ -36,7 +36,13 @@
                 <span class="seven-segment" id="minute2">0</span>
             </div>
             <div class="date-display" id="dateDisplay">2026年6月3日 星期二</div>
-            <div class="click-hint">点击时间可修改排盘时间</div>
+            <!-- 首页提示与恢复入口：仅改过时间后出现，实时状态完全隐藏 -->
+            <div id="customTimeNotice" class="custom-time-notice">
+                <span class="notice-dot" aria-hidden="true"></span>
+                <span id="customTimeNoticeText">已切换为自定义排盘时间</span>
+                <button id="quickRestore" class="restore-btn" type="button">恢复实时</button>
+            </div>
+            <div class="click-hint" id="clickHint">点击时间可修改排盘时间</div>
         </div>
 
         <!-- 主内容区域 -->
@@ -251,14 +257,14 @@
                 </div>
             </div>
 
-            <!-- 快速选择 -->
+            <!-- 快速选择：仅填入此刻，不直接改变排盘 -->
             <div class="quick-select">
-                <button id="quickNow" class="quick-btn">当前时间</button>
+                <button id="quickNow" class="quick-btn" type="button">填入此刻</button>
             </div>
 
-            <!-- 确认按钮 -->
+            <!-- 确认按钮：恢复实时入口统一放在首页时间区 -->
             <div class="modal-footer">
-                <button id="confirmTime" class="btn primary">确定</button>
+                <button id="confirmTime" class="btn primary" type="button">确定</button>
             </div>
         </div>
     </div>

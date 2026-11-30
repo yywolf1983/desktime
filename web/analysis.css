@@ -6,8 +6,8 @@
 .analysis-section .section-sub {
     margin: -8px 0 22px;
     text-align: center;
-    font-size: 0.78rem;
-    letter-spacing: 2.5px;
+    font-size: var(--fs-caption);
+    letter-spacing: var(--ls-wide);
     color: var(--text-muted);
 }
 
@@ -18,8 +18,8 @@
 .analysis-loading {
     padding: 28px;
     text-align: center;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
+    font-size: var(--fs-note);
+    letter-spacing: var(--ls-normal);
     color: var(--text-muted);
     border: 1px dashed var(--border-color);
     border-radius: 10px;
@@ -52,22 +52,22 @@
 }
 
 .verdict-label {
-    font-size: 0.72rem;
-    letter-spacing: 3px;
+    font-size: var(--fs-micro);
+    letter-spacing: var(--ls-wide);
     color: var(--text-muted);
 }
 
 .verdict-grade {
-    font-size: 1.7rem;
+    font-size: var(--fs-headline);
     font-weight: 700;
-    letter-spacing: 2px;
-    line-height: 1.2;
+    letter-spacing: var(--ls-wide);
+    line-height: var(--lh-tight);
 }
 
 .verdict-reason {
     margin-top: 12px;
-    font-size: 0.94rem;
-    line-height: 1.8;
+    font-size: var(--fs-note);
+    line-height: var(--lh-relaxed);
     color: var(--text-secondary);
 }
 
@@ -75,8 +75,8 @@
     margin-top: 10px;
     padding-left: 12px;
     border-left: 2px solid rgba(191, 160, 85, 0.55);
-    font-size: 1rem;
-    line-height: 1.75;
+    font-size: var(--fs-body);
+    line-height: var(--lh-loose);
     color: var(--text-primary);
 }
 
@@ -87,22 +87,22 @@
     margin-top: 16px;
     padding-top: 12px;
     border-top: 0.5px dashed var(--border-color);
-    font-size: 0.78rem;
-    letter-spacing: 1px;
+    font-size: var(--fs-caption);
+    letter-spacing: var(--ls-normal);
     color: var(--text-muted);
 }
 
 .verdict-stats b {
     margin-left: 4px;
-    font-size: 0.95rem;
+    font-size: var(--fs-note);
     color: var(--text-primary);
     font-weight: 600;
 }
 
 .verdict.v0 { border-left-color: var(--green); }
 .verdict.v0 .verdict-grade { color: var(--green); }
-.verdict.v1 { border-left-color: #9dbb7d; }
-.verdict.v1 .verdict-grade { color: #9dbb7d; }
+.verdict.v1 { border-left-color: var(--green-soft); }
+.verdict.v1 .verdict-grade { color: var(--green-soft); }
 .verdict.v2 { border-left-color: var(--gold); }
 .verdict.v2 .verdict-grade { color: var(--gold-light); }
 .verdict.v3 { border-left-color: var(--red); }
@@ -113,9 +113,9 @@
     margin: -8px 0 0;
     padding: 0 2px;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.5px;
-    line-height: 1.7;
+    font-size: var(--fs-micro);
+    letter-spacing: var(--ls-tight);
+    line-height: var(--lh-loose);
     color: var(--text-muted);
 }
 
@@ -143,19 +143,19 @@
 }
 
 .basis-key {
-    font-size: 0.72rem;
-    letter-spacing: 2px;
+    font-size: var(--fs-micro);
+    letter-spacing: var(--ls-wide);
     color: var(--text-muted);
 }
 
 .basis-head b {
-    font-size: 1.05rem;
+    font-size: var(--fs-body);
     color: var(--gold-light);
-    letter-spacing: 1px;
+    letter-spacing: var(--ls-normal);
 }
 
 .basis-head em {
-    font-size: 0.76rem;
+    font-size: var(--fs-micro);
     font-style: normal;
     color: var(--text-muted);
 }
@@ -165,26 +165,26 @@
     margin-bottom: 8px;
     padding: 2px 9px;
     border-radius: 20px;
-    font-size: 0.75rem;
-    letter-spacing: 1px;
+    font-size: var(--fs-micro);
+    letter-spacing: var(--ls-normal);
     border: 0.5px solid currentColor;
 }
 
 .basis-one {
-    font-size: 0.9rem;
-    line-height: 1.7;
+    font-size: var(--fs-note);
+    line-height: var(--lh-loose);
     color: var(--text-secondary);
 }
 
 .basis-act {
     margin-top: 6px;
-    font-size: 0.88rem;
-    line-height: 1.7;
+    font-size: var(--fs-note);
+    line-height: var(--lh-loose);
     color: var(--text-primary);
 }
 
 .is-good { color: var(--green); }
-.is-mild { color: #9dbb7d; }
+.is-mild { color: var(--green-soft); }
 .is-neutral { color: var(--gold); }
 .is-bad { color: var(--red); }
 
@@ -204,8 +204,8 @@
 
 .use-card h5 {
     margin-bottom: 10px;
-    font-size: 0.95rem;
-    letter-spacing: 1px;
+    font-size: var(--fs-note);
+    letter-spacing: var(--ls-normal);
     color: var(--green);
 }
 
@@ -219,8 +219,8 @@
 .use-card li {
     padding-left: 14px;
     position: relative;
-    font-size: 0.92rem;
-    line-height: 1.6;
+    font-size: var(--fs-note);
+    line-height: var(--lh-body);
     color: var(--text-primary);
 }
 
@@ -241,7 +241,7 @@
 }
 
 .use-card.use-bad h5 { color: var(--red); }
-.use-empty { font-size: 0.9rem; color: var(--text-muted); }
+.use-empty { font-size: var(--fs-note); color: var(--text-muted); }
 
 /* ---------- 区块小标题 ---------- */
 .section-head {
@@ -256,14 +256,14 @@
 }
 
 .section-head h4 {
-    font-size: 1rem;
-    letter-spacing: 2px;
+    font-size: var(--fs-body);
+    letter-spacing: var(--ls-wide);
     color: var(--gold);
 }
 
 .section-head span {
-    font-size: 0.76rem;
-    letter-spacing: 0.5px;
+    font-size: var(--fs-micro);
+    letter-spacing: var(--ls-tight);
     color: var(--text-muted);
 }
 
@@ -294,14 +294,14 @@
 }
 
 .domain-name {
-    font-size: 0.98rem;
-    letter-spacing: 2px;
+    font-size: var(--fs-body);
+    letter-spacing: var(--ls-wide);
     color: var(--text-primary);
 }
 
 .domain-lv {
-    font-size: 0.75rem;
-    letter-spacing: 1px;
+    font-size: var(--fs-micro);
+    letter-spacing: var(--ls-normal);
 }
 
 .lv-good .domain-lv { color: var(--green); }
@@ -309,15 +309,15 @@
 .lv-low .domain-lv { color: var(--red); }
 
 .domain-why {
-    font-size: 0.78rem;
-    letter-spacing: 0.3px;
+    font-size: var(--fs-caption);
+    letter-spacing: var(--ls-tight);
     color: var(--text-muted);
     margin-bottom: 6px;
 }
 
 .domain-act {
-    font-size: 0.92rem;
-    line-height: 1.65;
+    font-size: var(--fs-note);
+    line-height: var(--lh-body);
     color: var(--text-primary);
 }
 
@@ -336,8 +336,8 @@
 }
 
 .yiji-card h5 {
-    font-size: 0.95rem;
-    letter-spacing: 2px;
+    font-size: var(--fs-note);
+    letter-spacing: var(--ls-wide);
     margin-bottom: 4px;
 }
 
@@ -347,8 +347,8 @@
 .yiji-ji h5 { color: var(--red); }
 
 .yiji-basis {
-    font-size: 0.74rem;
-    letter-spacing: 0.3px;
+    font-size: var(--fs-micro);
+    letter-spacing: var(--ls-tight);
     color: var(--text-muted);
     margin-bottom: 8px;
 }
@@ -363,8 +363,8 @@
 .yiji-card li {
     position: relative;
     padding-left: 14px;
-    font-size: 0.92rem;
-    line-height: 1.6;
+    font-size: var(--fs-note);
+    line-height: var(--lh-body);
     color: var(--text-primary);
 }
 
@@ -390,8 +390,8 @@
     padding: 14px 18px;
     cursor: pointer;
     list-style: none;
-    font-size: 0.95rem;
-    letter-spacing: 2px;
+    font-size: var(--fs-note);
+    letter-spacing: var(--ls-wide);
     color: var(--gold);
     transition: background 0.2s ease;
 }
@@ -403,15 +403,15 @@
 .fold > summary::after {
     content: '+';
     margin-left: auto;
-    font-size: 1rem;
+    font-size: var(--fs-body);
     color: var(--text-muted);
 }
 
 .fold[open] > summary::after { content: '−'; }
 
 .fold > summary span {
-    font-size: 0.74rem;
-    letter-spacing: 0.5px;
+    font-size: var(--fs-micro);
+    letter-spacing: var(--ls-tight);
     color: var(--text-muted);
 }
 
@@ -443,32 +443,32 @@
 }
 
 .pd-name {
-    font-size: 0.9rem;
-    letter-spacing: 1px;
+    font-size: var(--fs-note);
+    letter-spacing: var(--ls-normal);
     color: var(--gold-light);
 }
 
-.pd-luck { font-size: 0.78rem; color: var(--text-secondary); }
+.pd-luck { font-size: var(--fs-caption); color: var(--text-secondary); }
 .luck-good .pd-luck { color: var(--green); }
 .luck-bad .pd-luck { color: var(--red); }
 
 .pd-tags {
-    font-size: 0.74rem;
-    line-height: 1.6;
+    font-size: var(--fs-micro);
+    line-height: var(--lh-body);
     color: var(--text-muted);
     margin-bottom: 6px;
 }
 
 .pd-why {
-    font-size: 0.86rem;
-    line-height: 1.6;
+    font-size: var(--fs-caption);
+    line-height: var(--lh-body);
     color: var(--text-primary);
     margin-bottom: 4px;
 }
 
 .pd-act {
-    font-size: 0.82rem;
-    line-height: 1.6;
+    font-size: var(--fs-caption);
+    line-height: var(--lh-body);
     color: var(--text-secondary);
 }
 
@@ -490,14 +490,14 @@
 
 .term-row span {
     flex: 0 0 92px;
-    font-size: 0.82rem;
-    letter-spacing: 1px;
+    font-size: var(--fs-caption);
+    letter-spacing: var(--ls-normal);
     color: var(--gold);
 }
 
 .term-row p {
-    font-size: 0.86rem;
-    line-height: 1.6;
+    font-size: var(--fs-caption);
+    line-height: var(--lh-body);
     color: var(--text-secondary);
 }
 
@@ -520,8 +520,8 @@
 }
 
 .exp-item-title {
-    font-size: 1rem;
-    letter-spacing: 1.5px;
+    font-size: var(--fs-body);
+    letter-spacing: var(--ls-normal);
     color: var(--gold-light);
 }
 
@@ -530,15 +530,15 @@
     margin: 6px 0 8px;
     padding: 1px 8px;
     border-radius: 20px;
-    font-size: 0.72rem;
-    letter-spacing: 1px;
+    font-size: var(--fs-micro);
+    letter-spacing: var(--ls-normal);
     border: 0.5px solid currentColor;
     color: var(--text-muted);
 }
 
 .exp-item-desc {
-    font-size: 0.88rem;
-    line-height: 1.7;
+    font-size: var(--fs-note);
+    line-height: var(--lh-loose);
     color: var(--text-secondary);
 }
 
@@ -546,16 +546,16 @@
     margin-top: 8px;
     padding-top: 8px;
     border-top: 0.5px dashed var(--border-color);
-    font-size: 0.85rem;
-    line-height: 1.6;
+    font-size: var(--fs-caption);
+    line-height: var(--lh-body);
     color: var(--text-primary);
 }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 768px) {
     .verdict { padding: 20px 18px; }
-    .verdict-grade { font-size: 1.4rem; }
-    .verdict-act { font-size: 0.95rem; }
+    .verdict-grade { font-size: var(--fs-title); }
+    .verdict-act { font-size: var(--fs-note); }
     .basis-grid,
     .use-grid,
     .domain-grid,
@@ -565,13 +565,13 @@
     }
     .term-list { grid-template-columns: 1fr; }
     .term-row span { flex-basis: 76px; }
-    .fold > summary { padding: 12px 14px; font-size: 0.9rem; }
+    .fold > summary { padding: 12px 14px; font-size: var(--fs-note); }
     .palace-detail-grid,
     .term-list { padding-left: 14px; padding-right: 14px; }
 }
 /* ===== 排版阶梯：注释类小字提升到可读下限，建立三档正文 + 两档注释 ===== */
-.analysis-section .section-sub { font-size: 0.88rem; }
+.analysis-section .section-sub { font-size: var(--fs-note); }
 :is(.verdict-label, .basis-key, .section-head span, .exp-item-category,
     .panbar, .domain-lv, .fold > summary span) { font-size: var(--fs-caption); }
 :is(.verdict-stats, .basis-head em, .basis-grade, .domain-why,
-    .yiji-basis, .pd-tags) { font-size: 0.88rem; }
+    .yiji-basis, .pd-tags) { font-size: var(--fs-note); }

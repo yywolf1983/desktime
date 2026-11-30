@@ -71,7 +71,7 @@
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/text_primary"
                         android:textStyle="bold"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginTop="8dp"
                         android:layout_marginBottom="10dp" />
 
@@ -206,7 +206,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -245,7 +245,7 @@
                             android:text="坐向：宜开门纳气，旺文昌"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/eastShuisha"
                             android:layout_width="match_parent"
@@ -253,7 +253,7 @@
                             android:text="砂水：宜高耸苍翠，忌破碎低矮"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/eastLayout"
                             android:layout_width="match_parent"
@@ -261,7 +261,7 @@
                             android:text="布局：宜建书房、开门，忌尖角冲射"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                     </LinearLayout>
 
                     <TextView
@@ -285,7 +285,7 @@
                             android:text="坐向：宜开门纳阳气，旺事业"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/southShuisha"
                             android:layout_width="match_parent"
@@ -293,7 +293,7 @@
                             android:text="砂水：宜端庄秀丽，忌尖射冲煞"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/southLayout"
                             android:layout_width="match_parent"
@@ -301,7 +301,7 @@
                             android:text="布局：宜建客厅、开门，忌阴暗潮湿"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                     </LinearLayout>
 
                     <TextView
@@ -325,7 +325,7 @@
                             android:text="坐向：宜纳气平和，利口才"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/westShuisha"
                             android:layout_width="match_parent"
@@ -333,7 +333,7 @@
                             android:text="砂水：宜驯服柔顺，忌高大雄健"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/westLayout"
                             android:layout_width="match_parent"
@@ -341,7 +341,7 @@
                             android:text="布局：宜建厨房储藏室，忌高大建筑"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                     </LinearLayout>
 
                     <TextView
@@ -365,7 +365,7 @@
                             android:text="坐向：宜有水蓄财，忌开门纳气"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/northShuisha"
                             android:layout_width="match_parent"
@@ -373,7 +373,7 @@
                             android:text="砂水：宜厚实稳重，忌空虚塌陷"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/northLayout"
                             android:layout_width="match_parent"
@@ -381,7 +381,7 @@
                             android:text="布局：宜建水池，忌开门高大障碍"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                     </LinearLayout>
 
                     <TextView
@@ -405,7 +405,7 @@
                             android:text="坐向：宜开门纳气，旺文昌"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/southeastShuisha"
                             android:layout_width="match_parent"
@@ -413,7 +413,7 @@
                             android:text="砂水：宜清秀高耸，忌堵塞压迫"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/southeastLayout"
                             android:layout_width="match_parent"
@@ -421,7 +421,7 @@
                             android:text="布局：宜建书房办公，忌堵塞污秽"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                     </LinearLayout>
 
                     <TextView
@@ -445,7 +445,7 @@
                             android:text="坐向：宜纳气稳重，旺人丁"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/southwestShuisha"
                             android:layout_width="match_parent"
@@ -453,7 +453,7 @@
                             android:text="砂水：宜稳重厚实，忌陡峭险峻"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/southwestLayout"
                             android:layout_width="match_parent"
@@ -461,7 +461,7 @@
                             android:text="布局：宜建卧室储藏室，忌空旷尖角"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                     </LinearLayout>
 
                     <TextView
@@ -485,7 +485,7 @@
                             android:text="坐向：宜纳气尊贵，旺贵人"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/northwestShuisha"
                             android:layout_width="match_parent"
@@ -493,7 +493,7 @@
                             android:text="砂水：宜高大雄伟，忌低洼潮湿"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/northwestLayout"
                             android:layout_width="match_parent"
@@ -501,7 +501,7 @@
                             android:text="布局：宜建主卧书房，忌低洼潮湿"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                     </LinearLayout>
 
                     <TextView
@@ -524,7 +524,7 @@
                             android:text="坐向：宜开门纳气，旺贵人"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/northeastShuisha"
                             android:layout_width="match_parent"
@@ -532,7 +532,7 @@
                             android:text="砂水：宜敦厚稳重，忌崩塌破碎"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                         <TextView
                             android:id="@+id/northeastLayout"
                             android:layout_width="match_parent"
@@ -540,7 +540,7 @@
                             android:text="布局：宜建大门靠山，忌低洼道路直冲"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="2dp"/>
                     </LinearLayout>
                 </LinearLayout>
 
@@ -548,7 +548,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -573,14 +573,14 @@
                         android:text="山水相依，藏风聚气。左青龙右白虎，前朱雀后玄武。山管人丁水管财，看山看水先看来路与去口。"
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="1dp" />
+                        android:lineSpacingExtra="2dp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <LinearLayout
@@ -624,7 +624,7 @@
                             android:text="正在读取方位与形势说明…"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp" />
+                            android:lineSpacingExtra="2dp" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -643,7 +643,7 @@
                         android:textColor="@color/gold_light"
                         android:textStyle="bold"
                         android:letterSpacing="0.1"
-                        android:shadowColor="#000000"
+                        android:shadowColor="@color/black"
                         android:shadowDx="0"
                         android:shadowDy="1"
                         android:shadowRadius="2" android:lineSpacingExtra="4dp" />
@@ -653,7 +653,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
 
@@ -678,14 +678,14 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="1dp"/>
+                        android:lineSpacingExtra="2dp"/>
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
 
@@ -710,14 +710,14 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="1dp"/>
+                        android:lineSpacingExtra="2dp"/>
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
 
@@ -742,7 +742,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="1dp"/>
+                        android:lineSpacingExtra="2dp"/>
                 </LinearLayout>
 
             </LinearLayout>

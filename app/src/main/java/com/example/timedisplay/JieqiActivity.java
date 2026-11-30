@@ -15,7 +15,7 @@ import java.util.Calendar;
 public class JieqiActivity extends Activity {
 
     private static final String COLOR_GOLD = "#E6C46A";
-    private static final String COLOR_GRAY = "#999999";
+    private static final String COLOR_GRAY = "#7C8C9C";
     private static final String COLOR_SEASON = "#FF8FCDEB";
     private static final String COLOR_PAST = "#FF9AA7B8";
     private static final String HOU_PREFIX_1 = "初候 · ";

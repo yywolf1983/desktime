@@ -47,4 +47,13 @@
     <dimen name="home_weekday_text_size">@dimen/fs_note</dimen>
     <dimen name="home_jieqi_text_size">@dimen/fs_note</dimen>
     <dimen name="home_small_button_size">28dp</dimen>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         排版尺度约定（全局一致，禁止再引入阶梯外的数值）
+         间距 padding / margin：偶数阶梯 2 / 4 / 6 / 8 / 10 / 12 / 14 / 16 / 24dp
+             横屏可为节省高度取更小一档，但不超出阶梯、不反大于竖屏。
+         字距 letterSpacing：仅两档 0.05（正文/常规）、0.1（标题强调）。
+         行距 lineSpacingExtra：仅两档 2dp（紧凑）、4dp（标准）。
+         描边 stroke width：统一 1dp；圆角按组件层级 8dp(小按钮) / 16dp(卡片) / 22dp(胶囊按钮)。
+         ═══════════════════════════════════════════════════════════ -->
 </resources>

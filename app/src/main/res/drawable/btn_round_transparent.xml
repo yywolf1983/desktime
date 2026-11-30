@@ -10,7 +10,7 @@
         <shape android:shape="oval">
             <solid android:color="#18282842" />
             <stroke
-                android:width="0.5dp"
+                android:width="1dp"
                 android:color="#286A80B0" />
         </shape>
     </item>

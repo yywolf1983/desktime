@@ -314,10 +314,10 @@ public class CustomDateTimePickerDialog extends Dialog {
                 tv.setPadding(padPx, padPx, padPx, padPx);
                 tv.setMinHeight(minHeightPx);
                 if (position == selected) {
-                    tv.setTextColor(Color.parseColor("#CCB866"));
+                    tv.setTextColor(Color.parseColor("#D6BE86"));
                     tv.setBackgroundResource(R.drawable.card_background);
                 } else {
-                    tv.setTextColor(Color.parseColor("#E8DFC8"));
+                    tv.setTextColor(Color.parseColor("#E8D9A8"));
                     tv.setBackgroundColor(Color.TRANSPARENT);
                 }
                 // API 26+:启用自动按宽度缩放字号,窄屏字号自动再收一档
@@ -336,10 +336,10 @@ public class CustomDateTimePickerDialog extends Dialog {
             TextView tv = (TextView) grid.getChildAt(i);
             if (tv == null) continue;
             if (i == position) {
-                tv.setTextColor(Color.parseColor("#CCB866"));
+                tv.setTextColor(Color.parseColor("#D6BE86"));
                 tv.setBackgroundResource(R.drawable.card_background);
             } else {
-                tv.setTextColor(Color.parseColor("#E8DFC8"));
+                tv.setTextColor(Color.parseColor("#E8D9A8"));
                 tv.setBackgroundColor(Color.TRANSPARENT);
             }
         }

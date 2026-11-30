@@ -35,7 +35,7 @@
                 android:textColor="@color/gold"
                 android:textSize="@dimen/fs_title"
                 android:textStyle="bold"
-                android:letterSpacing="0.06" android:lineSpacingExtra="4dp" />
+                android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
 
             <TextView
                 android:id="@+id/backButton"
@@ -59,7 +59,7 @@
             android:textSize="@dimen/fs_note"
             android:textColor="@color/text_accent"
             android:gravity="center"
-            android:letterSpacing="0.02"
+            android:letterSpacing="0.05"
             android:layout_marginBottom="8dp" />
 
         <!-- 横屏分两屏：左屏=事项类别，右屏=吉日结果 -->
@@ -86,7 +86,7 @@
                     android:textColor="@color/gold"
                     android:textSize="@dimen/fs_caption"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08"
+                    android:letterSpacing="0.1"
                     android:layout_marginBottom="6dp" />
 
                 <ScrollView

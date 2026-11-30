@@ -317,7 +317,7 @@ public class MainActivity extends Activity {
         int dateColor;
         if (isCustomTime) {
             // 自定义时间：仅以高亮橙金色区分，去掉前缀文字，避免突兀
-            dateColor = Color.parseColor("#FFC55A");
+            dateColor = Color.parseColor("#F3BA66");
         } else {
             dateColor = getResources().getColor(R.color.date_blue);
         }

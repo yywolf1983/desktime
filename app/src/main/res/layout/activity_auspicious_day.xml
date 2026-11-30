@@ -36,7 +36,7 @@
                 android:textColor="@color/gold"
                 android:textSize="@dimen/fs_headline"
                 android:textStyle="bold"
-                android:letterSpacing="0.06" android:lineSpacingExtra="4dp" />
+                android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
 
             <TextView
                 android:id="@+id/backButton"
@@ -60,7 +60,7 @@
             android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
             android:textColor="@color/text_accent"
             android:gravity="center"
-            android:letterSpacing="0.02"
+            android:letterSpacing="0.05"
             android:layout_marginBottom="10dp" />
 
         <!-- 事项分类标题 -->
@@ -71,7 +71,7 @@
             android:textColor="@color/gold"
             android:textSize="@dimen/fs_section"
             android:textStyle="bold"
-            android:letterSpacing="0.08"
+            android:letterSpacing="0.1"
             android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
 
         <!-- 事项分类（动态填充，每行 3 个按钮） -->
@@ -95,7 +95,7 @@
             android:layout_height="wrap_content"
             android:text="请选择上方事项以查看吉日"
             android:textColor="@color/gold"
-            android:textSize="@dimen/fs_section" android:letterSpacing="0.12"
+            android:textSize="@dimen/fs_section" android:letterSpacing="0.1"
             android:textStyle="bold"
             android:gravity="center"
             android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />

@@ -33,14 +33,14 @@
                 android:textColor="@color/gold"
                 android:textSize="@dimen/fs_display"
                 android:textStyle="bold"
-                android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
+                android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="9dp"
+            android:padding="8dp"
             android:background="@drawable/card_background">
 
             <LinearLayout
@@ -58,7 +58,7 @@
                     android:textColor="@color/gold"
                     android:textStyle="bold"
                     android:fontFamily="sans-serif-light"
-                    android:letterSpacing="0.08"
+                    android:letterSpacing="0.1"
                     tools:text="甲辰年" android:lineSpacingExtra="4dp" />
 
                 <TextView
@@ -125,7 +125,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -142,7 +142,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -174,7 +174,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -196,7 +196,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="当前时辰"
-                        android:textSize="@dimen/fs_section" android:letterSpacing="0.12"
+                        android:textSize="@dimen/fs_section" android:letterSpacing="0.1"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
@@ -213,7 +213,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="养生宜忌"
-                        android:textSize="@dimen/fs_section" android:letterSpacing="0.12"
+                        android:textSize="@dimen/fs_section" android:letterSpacing="0.1"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
@@ -230,7 +230,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="五运详解"
-                        android:textSize="@dimen/fs_section" android:letterSpacing="0.12"
+                        android:textSize="@dimen/fs_section" android:letterSpacing="0.1"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
@@ -247,7 +247,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="六气详解"
-                        android:textSize="@dimen/fs_section" android:letterSpacing="0.12"
+                        android:textSize="@dimen/fs_section" android:letterSpacing="0.1"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
@@ -264,7 +264,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="运气与时辰关联"
-                        android:textSize="@dimen/fs_section" android:letterSpacing="0.12"
+                        android:textSize="@dimen/fs_section" android:letterSpacing="0.1"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
@@ -281,7 +281,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <TextView
@@ -298,7 +298,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
 
@@ -330,7 +330,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
 
@@ -362,7 +362,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="8dp"
                         android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
 
