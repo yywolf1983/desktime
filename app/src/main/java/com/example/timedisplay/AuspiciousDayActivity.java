@@ -254,15 +254,16 @@ public class AuspiciousDayActivity extends Activity {
             ad.weekday = wdf.format(cal.getTime());
             ad.dayPillar = dayPillar;
             ad.jianChu = jianChu;
-            ad.yi = HuangLi.formatYiJi(HuangLi.getYi(jianChu), "宜：");
-            ad.ji = HuangLi.formatYiJi(HuangLi.getJi(jianChu), "忌：");
+            ad.yi = HuangLi.formatYiJi(HuangLi.getYi(jianChu), "可办：");
+            ad.ji = HuangLi.formatYiJi(HuangLi.getJi(jianChu), "缓办：");
             ad.level = level;
             days.add(ad);
 
             cal.add(Calendar.DAY_OF_MONTH, 1);
         }
 
-        resultTitle.setText(cat.name + " · 吉日（共 " + days.size() + " 个，已排除凶日）");
+        // 排版优化：标题先给结果与口径（凭什么筛出来的），再列日
+        resultTitle.setText(cat.name + " · 可用 " + days.size() + " 天（按建除十二神筛，凶日已剔除）");
         resultList.setAdapter(new DayAdapter(days));
         resultList.setOnItemClickListener((parent, view, position, id) -> {
             AlmanacDay ad = (AlmanacDay) parent.getItemAtPosition(position);

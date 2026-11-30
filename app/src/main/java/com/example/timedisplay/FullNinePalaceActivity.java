@@ -25,6 +25,9 @@ public class FullNinePalaceActivity extends Activity {
     private TextView expZhifuZhishi;
     private TextView expGan;
     private TextView expSummary;
+    private TextView expReason;
+    private TextView expAction;
+    private TextView expStats;
     private TextView expDirection;
     private TextView expYiJi;
     private TextView expLife;
@@ -101,6 +104,9 @@ public class FullNinePalaceActivity extends Activity {
         expZhifuZhishi = (TextView) findViewById(R.id.expZhifuZhishi);
         expGan = (TextView) findViewById(R.id.expGan);
         expSummary = (TextView) findViewById(R.id.expSummary);
+        expReason = (TextView) findViewById(R.id.expReason);
+        expAction = (TextView) findViewById(R.id.expAction);
+        expStats = (TextView) findViewById(R.id.expStats);
         expDirection = (TextView) findViewById(R.id.expDirection);
         expYiJi = (TextView) findViewById(R.id.expYiJi);
         expLife = (TextView) findViewById(R.id.expLife);
@@ -676,44 +682,55 @@ public class FullNinePalaceActivity extends Activity {
         String shiGanWuXing = QiMenCalculator.getWuXing(timeGan);
         String dayZhi = dayPillar.substring(1, 2);
         
+        // 定盘条：只做核对，不解释。术语一律下沉到「细节核对」。
         StringBuilder sbBasic = new StringBuilder();
-        sbBasic.append("<font color='#CCB866'><b>").append(jieqi).append(" · ").append(isYangDun ? "阳遁" : "阴遁").append(ju).append("局</b></font><br/>");
-        
-        sbBasic.append("　《秘笈》曰：<font color='#7C8C9C'>「六甲为时首，而应局斯灵。」</font><br/><br/>");
-
-        sbBasic.append("📆 旬首 <font color='#E6C46A'><b>").append(xunShou).append("</b></font>　空亡 <font color='#F3BA66'><b>").append(kongWang).append("</b></font><br/>");
-        sbBasic.append("<font color='#7C8C9C'>").append(getKongWangExplanation(kongWang)).append("</font><br/><br/>");
-        
-        sbBasic.append("🐴 马星 <font color='#E6C46A'><b>").append(maXing).append("</b></font><br/>");
-        sbBasic.append("<font color='#7C8C9C'>").append(getMaXingExplanation(maXing)).append("</font><br/><br/>");
-        
-        sbBasic.append("<font color='#CCB866'><b>旺相休囚</b></font><br/>");
-        sbBasic.append("<font color='#7C8C9C'>").append(getWangCuiDescription(wangCui, riGanPalace)).append("</font><br/>");
-        sbBasic.append("<font color='#7C8C9C'>　《烟波钓叟歌》：「与我同行即为相，我生之月诚为旺，废于父母休于财，囚于官鬼真不妄。」</font>");
+        sbBasic.append("<font color='#CCB866'><b>")
+               .append(jieqi).append(" · ").append(isYangDun ? "阳遁" : "阴遁").append(ju).append("局")
+               .append("</b></font>　旬首 ").append(xunShou)
+               .append("　空亡 <font color='#F3BA66'>").append(kongWang).append("</font>")
+               .append("　马星 ").append(maXing).append("<br/>");
+        sbBasic.append("<font color='#7C8C9C'>")
+               .append(getWangCuiBrief(wangCui, DIRECTIONS))
+               .append("</font><br/>");
+        sbBasic.append("<font color='#7C8C9C'>空亡：").append(getKongWangBrief(kongWang))
+               .append("　马星：").append(getMaXingBrief(maXing)).append("</font>");
         expBasic.setText(android.text.Html.fromHtml(sbBasic.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         if (expSummary != null) {
-            expSummary.setText(getQiMenSummary(yearPillar, monthPillar, dayPillar, timePillar, zhiFuStar, zhiShiDoor, isYangDun, ju));
+            String[] vd = buildVerdict(r.luck, zhiFuPalace, zhiShiPalace, zhiFuStar, zhiShiDoor, PALACE_NAMES);
+            expSummary.setText(vd[0]);
+            try {
+                expSummary.setTextColor(android.graphics.Color.parseColor(vd[4]));
+            } catch (Exception ignored) {
+            }
+            if (expReason != null) expReason.setText(vd[1]);
+            if (expAction != null) expAction.setText(vd[2]);
+            if (expStats != null) expStats.setText(vd[3]);
         }
         
         StringBuilder sbZhifuZhishi = new StringBuilder();
         String zhiFuColor = getStarLuckColor(zhiFuStar);
         String zhiShiColor = getDoorLuckColor(zhiShiDoor);
-        sbZhifuZhishi.append("值符：<font color='").append(zhiFuColor).append("'>").append(zhiFuStar).append("星</font>")
+        sbZhifuZhishi.append("<font color='").append(zhiFuColor).append("'><b>值符 ").append(zhiFuStar).append("</b></font>")
           .append("（").append(getStarGrade(zhiFuStar)).append("）落").append(PALACE_NAMES[zhiFuPalace])
-          .append("<font color='#7C8C9C'>　九星之领袖，所到之处百恶消散</font><br/>");
-        sbZhifuZhishi.append("值使：<font color='").append(zhiShiColor).append("'>").append(zhiShiDoor).append("门</font>")
+          .append("　<font color='#7C8C9C'>").append(getStarOneLine(zhiFuStar)).append("</font><br/>");
+        sbZhifuZhishi.append("<font color='#7C8C9C'>　姿态：").append(getStarAction(zhiFuStar)).append("</font><br/><br/>");
+        sbZhifuZhishi.append("<font color='").append(zhiShiColor).append("'><b>值使 ").append(zhiShiDoor).append("门</b></font>")
           .append("（").append(getDoorGrade(zhiShiDoor)).append("）落").append(PALACE_NAMES[zhiShiPalace])
-          .append("<font color='#7C8C9C'>　八门之枢机，用事之要</font>");
+          .append("　<font color='#7C8C9C'>").append(getDoorOneLine(zhiShiDoor)).append("</font><br/>");
+        sbZhifuZhishi.append("<font color='#7C8C9C'>　动作：").append(getDoorAction(zhiShiDoor)).append("</font>");
         expZhifuZhishi.setText(android.text.Html.fromHtml(sbZhifuZhishi.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         StringBuilder sbGan = new StringBuilder();
-        sbGan.append("<font color='#7C8C9C'>日干为人，时干为事，观其落宫与生克，以定主客。</font><br/>");
-        sbGan.append("日干 ").append(dayGan).append(dayZhi).append("(").append(riGanWuXing).append(")").append("落").append(riGanPalace >= 0 ? PALACE_NAMES[riGanPalace] : "--").append("<br/>");
-        sbGan.append("时干 ").append(timeGan).append(timeZhi).append("(").append(shiGanWuXing).append(")").append("落").append(shiGanPalace >= 0 ? PALACE_NAMES[shiGanPalace] : "--").append("<br/>");
+        sbGan.append("我（日干 ").append(dayGan).append(dayZhi).append("·").append(riGanWuXing).append("）落")
+             .append(riGanPalace >= 0 ? PALACE_NAMES[riGanPalace] : "--")
+             .append("　此宫").append(riGanPalace >= 0 ? r.luck[riGanPalace] : "未明").append("<br/>");
+        sbGan.append("事（时干 ").append(timeGan).append(timeZhi).append("·").append(shiGanWuXing).append("）落")
+             .append(shiGanPalace >= 0 ? PALACE_NAMES[shiGanPalace] : "--")
+             .append("　此宫").append(shiGanPalace >= 0 ? r.luck[shiGanPalace] : "未明").append("<br/><br/>");
         String riShiRelation = getRiShiRelationship(dayGan, timeGan);
         String riShiColor = getRiShiRelationColor(riShiRelation);
-        sbGan.append("日时关系：<font color='").append(riShiColor).append("'>").append(riShiRelation).append("</font>");
+        sbGan.append("关系：<font color='").append(riShiColor).append("'>").append(riShiRelation).append("</font>");
         expGan.setText(android.text.Html.fromHtml(sbGan.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         // 综合评等已由 QiMenCalculator.calculate 统一融合（含格局克应），
@@ -764,60 +781,68 @@ public class FullNinePalaceActivity extends Activity {
             }
         }
         
-        sbDirection.append("<font color='#7C8C9C'>《秘笈》曰：「九天之上好扬兵，九地潜藏可立营，伏兵但向太阴位，若逢六合利逃形。」")
-          .append("三吉门所在之方，为出行谋事之所宜。</font><br/><br/>");
-        sbDirection.append("<font color='#7C8C9C'>下以「门」一项论方位宜忌（仅看八门，不含星神与格局），宫之综合吉凶见九宫评等。</font><br/><br/>");
-        if (luckyDirections.length() > 0) sbDirection.append("<font color='#3FA34D'>吉门方</font>：").append(luckyDirections).append("（开休生·门吉）<br/>");
-        if (neutralDirections.length() > 0) sbDirection.append("⚪ <font color='#E6C46A'>平门方</font>：").append(neutralDirections).append("（杜景·门平）<br/>");
-        if (unluckyDirections.length() > 0) sbDirection.append("<font color='#E0593B'>凶门方</font>：").append(unluckyDirections).append("（死惊伤·门凶）<br/>");
-
-        sbDirection.append("<br/>");
-        sbDirection.append("<b>旺相休囚死分布：</b><br/>");
-        sbDirection.append("<font color='#7C8C9C'>「吉宿更能逢旺相，万举万全必成功；若遇休囚并废没，劝君不必进前程。」</font><br/>");
-        if (wangPositions.length() > 0) sbDirection.append("<font color='#3FA34D'>旺</font>：").append(wangPositions).append("（得时·百事顺）<br/>");
-        if (xiangPositions.length() > 0) sbDirection.append("<font color='#3FA34D'>相</font>：").append(xiangPositions).append("（得生·次吉）<br/>");
-        if (xiuPositions.length() > 0) sbDirection.append("<font color='#E6C46A'>休</font>：").append(xiuPositions).append("（退藏·静养）<br/>");
-        if (qiuPositions.length() > 0) sbDirection.append("<font color='#F3BA66'>囚</font>：").append(qiuPositions).append("（受克·不利）<br/>");
-        if (siPositions.length() > 0) sbDirection.append("<font color='#E0593B'>死</font>：").append(siPositions).append("（处死·衰败）</font>");
+        // 方位：只讲「往哪办 / 避什么」，引文与口诀在细节区。
+        if (luckyDirections.length() > 0) {
+            sbDirection.append("<font color='#3FA34D'><b>吉门方</b></font>　").append(luckyDirections).append("（开休生）<br/>");
+            sbDirection.append("<font color='#7C8C9C'>　办正事往这几个方向：见人、递交、谈条件。</font><br/>");
+        } else {
+            sbDirection.append("吉门方：本局三吉门未落明面，按平宫办。<br/>");
+        }
+        if (unluckyDirections.length() > 0) {
+            sbDirection.append("<font color='#E0593B'><b>凶门方</b></font>　").append(unluckyDirections).append("（死惊伤）<br/>");
+            sbDirection.append("<font color='#7C8C9C'>　能不往就不往；必须去就少停留、别单独去。</font><br/>");
+        }
+        if (neutralDirections.length() > 0) {
+            sbDirection.append("<font color='#E6C46A'>平门方</font>　").append(neutralDirections).append("（杜景）<br/>");
+            sbDirection.append("<font color='#7C8C9C'>　可去，但别指望有加成。</font><br/>");
+        }
+        sbDirection.append("<br/><b>旺衰分布</b><br/>");
+        if (wangPositions.length() > 0) sbDirection.append("<font color='#3FA34D'>旺</font>：").append(wangPositions).append("（当令有力）<br/>");
+        if (xiangPositions.length() > 0) sbDirection.append("<font color='#3FA34D'>相</font>：").append(xiangPositions).append("（得生有助）<br/>");
+        if (xiuPositions.length() > 0) sbDirection.append("<font color='#E6C46A'>休</font>：").append(xiuPositions).append("（气退可养）<br/>");
+        if (qiuPositions.length() > 0) sbDirection.append("<font color='#F3BA66'>囚</font>：").append(qiuPositions).append("（受制难行）<br/>");
+        if (siPositions.length() > 0) sbDirection.append("<font color='#E0593B'>死</font>：").append(siPositions).append("（无力难成）");
         expDirection.setText(android.text.Html.fromHtml(sbDirection.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         StringBuilder sbYiJi = new StringBuilder();
-        sbYiJi.append("《秘笈》曰：").append(getShiGanZhuShi(timeGan)).append("\n");
-        sbYiJi.append("宜：");
+        sbYiJi.append("<b>可办</b>（依据：值使").append(zhiShiDoor).append("门·").append(getDoorGrade(zhiShiDoor)).append("）\n");
         String[] yiItems = getYiActivitiesDetailed(zhiShiDoor, timeGan);
-        for (int i = 0; i < Math.min(yiItems.length, 5); i++) {
-            if (i > 0) {
-                sbYiJi.append("、");
-            }
-            sbYiJi.append(yiItems[i]);
+        for (int i = 0; i < Math.min(yiItems.length, 3); i++) {
+            sbYiJi.append("　· ").append(yiItems[i]).append(i == 2 ? "" : "\n");
         }
-        sbYiJi.append("\n");
-        sbYiJi.append("忌：");
-        String[] jiItems = getJiActivitiesDetailed(zhiShiDoor, timeGan);
-        for (int i = 0; i < Math.min(jiItems.length, 5); i++) {
-            if (i > 0) {
-                sbYiJi.append("、");
-            }
-            sbYiJi.append(jiItems[i]);
+        // 缓办取「第一个凶门」所主之忌，与本盘对应，而不是只跟值使门走
+        String firstBadDoor = "";
+        for (int i = 0; i < 9; i++) {
+            String dd = eightDoors[i];
+            if ("死".equals(dd) || "惊".equals(dd) || "伤".equals(dd)) { firstBadDoor = dd; break; }
         }
-        expYiJi.setText(sbYiJi.toString());
+        sbYiJi.append("\n\n<b>缓办</b>");
+        if (!firstBadDoor.isEmpty()) {
+            sbYiJi.append("（依据：").append(firstBadDoor).append("门落凶方）\n");
+            String[] jiItems = getJiActivitiesDetailed(firstBadDoor, timeGan);
+            for (int i = 0; i < Math.min(jiItems.length, 3); i++) {
+                sbYiJi.append("　· ").append(jiItems[i]).append(i == 2 ? "" : "\n");
+            }
+        } else {
+            sbYiJi.append("（本局无三凶门）\n　· 本局无明确忌项，按常理办");
+        }
+        expYiJi.setText(android.text.Html.fromHtml(sbYiJi.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         String riGanLuck = riGanPalace >= 0 ? luckData[riGanPalace] : "未知";
         String shiGanLuck = shiGanPalace >= 0 ? luckData[shiGanPalace] : "未知";
         
         StringBuilder sbLife = new StringBuilder();
-        sbLife.append("当前宜以").append(getMindAdvice(zhiShiDoor, zhiFuStar)).append("；事业学业")
-              .append(getCareerAdvice(zhiShiDoor, zhiFuStar)).append("，财运").append(getWealthAdvice(zhiShiDoor, zhiFuStar))
-              .append("，健康饮食").append(getHealthAdvice(zhiShiDoor, zhiFuStar)).append("，感情人际")
-              .append(getRelationshipAdvice(zhiShiDoor, zhiFuStar)).append("，出行").append(getTravelAdvice(zhiShiDoor, zhiFuStar)).append("。");
+        sbLife.append(buildDomainAdvice(zhiShiDoor, zhiFuStar, riGanPalace >= 0 ? wangCui[riGanPalace] : "平", zhiShiPalace, PALACE_NAMES));
         expLife.setText(android.text.Html.fromHtml(sbLife.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         StringBuilder sbTime = new StringBuilder();
-        sbTime.append(getShichenName(timeZhi)).append(" ").append(timeGan).append(timeZhi).append("(").append(shiGanWuXing).append(")\n");
+        sbTime.append("<b>").append(getShichenName(timeZhi)).append("</b>　").append(timeGan).append(timeZhi)
+              .append("（").append(shiGanWuXing).append("）\n");
         sbTime.append(getTimeFortune(timeZhi, zhiShiDoor, zhiFuStar));
-        expTime.setText(sbTime.toString());
+        expTime.setText(android.text.Html.fromHtml(sbTime.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
-        expOverall.setText(getOverallAdviceSimple(isYangDun, ju, zhiFuStar, zhiShiDoor));
+        expOverall.setText(android.text.Html.fromHtml(buildActionPlan(zhiFuStar, zhiShiDoor, zhiFuPalace, zhiShiPalace,
+                luckyDirections.toString(), unluckyDirections.toString(), PALACE_NAMES), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         if (expTianDiPanDesc != null) expTianDiPanDesc.setText(android.text.Html.fromHtml(getTianDiPanDesc(PALACE_NAMES, nineStars, PALACE_NAMES), android.text.Html.FROM_HTML_MODE_LEGACY));
         if (expPalacesDesc != null) expPalacesDesc.setText(android.text.Html.fromHtml(getPalacesDesc(PALACE_NAMES, nineStars, eightDoors, eightGods, luckData, tianPan, diPanTianGan, wangCui, DIRECTIONS), android.text.Html.FROM_HTML_MODE_LEGACY));
@@ -853,6 +878,243 @@ public class FullNinePalaceActivity extends Activity {
         }
     }
     
+    // ==================== 详情页白话文案（与 Web 端同一口径） ====================
+
+    /** 品级 → 分值：上吉/吉门=2，次吉=1，平=0，小凶=-1，凶/凶门/大凶=-2。 */
+    private int gradeScore(String grade) {
+        if (grade == null) return 0;
+        switch (grade) {
+            case "大吉": case "上吉": case "吉门": return 2;
+            case "吉": case "次吉": case "小吉": return 1;
+            case "平": case "平门": case "平吉": return 0;
+            case "小凶": case "平凶": return -1;
+            case "凶": case "凶门": case "大凶": return -2;
+            default: return 0;
+        }
+    }
+
+    /**
+     * 今日结论拆四层：0 等级词 1 一句主因 2 一句动作 3 关键数字 4 等级配色。
+     * 排版由布局负责分层，此处只出内容，避免一个 TextView 里靠换行堆叠。
+     */
+    private String[] buildVerdict(String[] luckData, int zhiFuPalace, int zhiShiPalace,
+                                  String zhiFuStar, String zhiShiDoor, String[] palaceNames) {
+        int lucky = 0, unlucky = 0, flat = 0;
+        if (luckData != null) {
+            for (String g : luckData) {
+                int v = gradeScore(g);
+                if (v > 0) lucky++;
+                else if (v < 0) unlucky++;
+                else flat++;
+            }
+        }
+        int diff = lucky - unlucky;
+        int idx = diff >= 5 ? 0 : diff >= 2 ? 1 : diff >= -1 ? 2 : 3;
+        int starS = gradeScore(getStarGrade(zhiFuStar));
+        int doorS = gradeScore(getDoorGrade(zhiShiDoor));
+        if (starS >= 2 && doorS >= 2 && idx > 0) idx--;
+        if (starS <= -1 && doorS <= -1 && idx < 3) idx++;
+
+        String[] grades = {"大吉", "小吉", "平稳", "宜慎"};
+        String[] colors = {"#3FA34D", "#9DBB7D", "#E6C46A", "#E0593B"};
+        String[] usable = {"可用", "可用", "平常", "宜缓"};
+
+        StringBuilder reason = new StringBuilder();
+        reason.append(usable[idx]).append("　吉宫 ").append(lucky).append("、凶宫 ").append(unlucky)
+              .append("；值符").append(zhiFuStar).append("（").append(getStarGrade(zhiFuStar)).append("）落")
+              .append(palaceNames[zhiFuPalace])
+              .append("，值使").append(zhiShiDoor).append("门（").append(getDoorGrade(zhiShiDoor)).append("）落")
+              .append(palaceNames[zhiShiPalace]);
+        if (zhiFuPalace == zhiShiPalace) reason.append("，星门同宫");
+        reason.append("。");
+
+        String action;
+        if (zhiFuPalace == zhiShiPalace) {
+            action = palaceNames[zhiFuPalace] + "这一格是本局最强：" + getDoorAction(zhiShiDoor)
+                   + "；" + getStarAction(zhiFuStar) + "。";
+        } else {
+            action = "按" + zhiShiDoor + "门办：" + getDoorAction(zhiShiDoor)
+                   + "；" + getStarAction(zhiFuStar) + "。急事可先走" + palaceNames[zhiFuPalace] + "。";
+        }
+
+        String stats = "吉宫 " + lucky + "　凶宫 " + unlucky + "　平宫 " + flat;
+        return new String[]{grades[idx], reason.toString(), action, stats, colors[idx]};
+    }
+
+    /** 九星一句主事（白话）。 */
+    private String getStarOneLine(String star) {
+        if (star == null) return "九星之一";
+        switch (star) {
+            case "天蓬": return "主讼争、险陷、损耗";
+            case "天芮": return "主疾病、拖延、牵绊";
+            case "天冲": return "主发起、竞争、快去快回";
+            case "天辅": return "主文教、贵人、修身";
+            case "天禽": return "主居中调和，四时皆通";
+            case "天心": return "主机谋、决策、医药";
+            case "天柱": return "主口舌、阻滞、破败";
+            case "天任": return "主稳重、积累、田宅";
+            case "天英": return "主虚名、宴饮、火光";
+            default: return "九星之一";
+        }
+    }
+
+    /** 八门一句主事（白话）。 */
+    private String getDoorOneLine(String door) {
+        if (door == null) return "八门之一";
+        switch (door) {
+            case "开": return "主开通、通达、公开";
+            case "休": return "主休养、安宁、和缓";
+            case "生": return "主生长、财源、经营";
+            case "景": return "主文书、消息、声名";
+            case "杜": return "主闭塞、隐藏、守密";
+            case "伤": return "主损伤、争斗、变动";
+            case "死": return "主停滞、收敛、结束";
+            case "惊": return "主惊恐、口舌、官非";
+            default: return "八门之一";
+        }
+    }
+
+    /** 九星姿态动作。 */
+    private String getStarAction(String star) {
+        if (star == null) return "按常理办";
+        switch (star) {
+            case "天蓬": return "不单独行动，不带贵重物品";
+            case "天芮": return "宜就医问诊，忌此时谈合作";
+            case "天冲": return "宜推进、投标、短途往返";
+            case "天辅": return "宜学习、面试、见师长";
+            case "天禽": return "宜调解、定盘、稳守";
+            case "天心": return "宜做方案、下判断、求医";
+            case "天柱": return "少表态，先听后说";
+            case "天任": return "宜长线、置办、谈条件";
+            case "天英": return "少赴宴，防口舌与用火";
+            default: return "按常理办";
+        }
+    }
+
+    /** 八门动作。 */
+    private String getDoorAction(String door) {
+        if (door == null) return "按常理办";
+        switch (door) {
+            case "开": return "见人、递材料、谈条件";
+            case "休": return "休整、复盘、见熟人";
+            case "生": return "谈钱、下单、置办";
+            case "景": return "写方案、作汇报、对外发声";
+            case "杜": return "保密、内部整理、研发";
+            case "伤": return "谈判让一步，别起冲突";
+            case "死": return "收尾、清理，不启新事";
+            case "惊": return "少签约、少表态";
+            default: return "按常理办";
+        }
+    }
+
+    /** 旺衰一句话摘要（定盘条用，替代原引文）。 */
+    private String getWangCuiBrief(String[] wangCui, String[] directions) {
+        StringBuilder wang = new StringBuilder();
+        StringBuilder shuai = new StringBuilder();
+        for (int i = 0; i < 9; i++) {
+            if (i == 4 || wangCui[i] == null) continue;
+            String wc = wangCui[i];
+            if ("旺".equals(wc) || "相".equals(wc)) {
+                if (wang.length() > 0) wang.append("、");
+                wang.append(directions[i]);
+            } else if ("囚".equals(wc) || "死".equals(wc)) {
+                if (shuai.length() > 0) shuai.append("、");
+                shuai.append(directions[i]);
+            }
+        }
+        return "旺：" + (wang.length() > 0 ? wang.toString() : "无")
+             + "　衰：" + (shuai.length() > 0 ? shuai.toString() : "无");
+    }
+
+    private String getKongWangBrief(String kongWang) {
+        if (kongWang == null || kongWang.equals("--")) return "无";
+        return kongWang + "（落空之宫事虚，别在这里下重注）";
+    }
+
+    private String getMaXingBrief(String maXing) {
+        if (maXing == null || maXing.equals("--")) return "无";
+        return maXing + "（主走动、消息传递）";
+    }
+
+    // 六个面：{名称, 门优, 门可, 星优, 星忌}
+    private static final String[][] DOMAIN_DEFS = {
+        {"事业", "开生", "景休", "天心天辅天禽", "天蓬天柱"},
+        {"财务", "生开", "休", "天任天禽天心", "天蓬"},
+        {"沟通", "开景", "休生", "天辅天心", "天柱天蓬"},
+        {"出行", "开休", "生景", "天冲天任", "天蓬天芮"},
+        {"健康", "生休", "开", "天芮天心", "天蓬天柱"},
+        {"心神", "休杜", "景生", "天禽天心", "天蓬"}
+    };
+
+    // 六个面的动作：列顺序固定为 休 生 伤 杜 景 死 惊 开
+    private static final String[][] DOMAIN_ACTIONS = {
+        {"复盘准备，不新开项目", "谈条件、推进落地", "处理内部事务，别与人硬碰", "内部定策略，先不公开",
+         "写方案、作汇报、对外发声", "收尾交接，别开新项目", "少开会少表态，改书面沟通", "约见关键人、递方案"},
+        {"整理账目，不新增支出", "谈钱、下单、收款", "催款可以，别借出", "守财、别走漏消息",
+         "只记账、不做决定", "结算、清账、止损", "不签新合同、不担保", "对接资源、谈合作条款"},
+        {"私下聊，别在公开场合说", "谈合作细节", "别争输赢，只谈事实", "少说、多听、守住底线",
+         "用文字表达，写清楚再发", "这一局不宜表态", "话到嘴边留三分", "当面谈，把话讲透"},
+        {"近处走走，不赶路", "为办事出行，顺便置办", "路上别争、别开快车", "不必远行，可推迟",
+         "赴约、参会", "不宜远行，改期", "出行前再确认一遍行程", "办正事，白天往返"},
+        {"早睡、少消耗", "可安排问诊、体检", "别做剧烈运动", "静养，减少应酬",
+         "关注身体信号并记下来", "不宜手术或大动，改期", "心慌就停一停，别硬撑", "白天活动，别闷着"},
+        {"早睡、独处、放空", "做点有产出的小事", "有火先不动手", "少刷信息，收一收",
+         "写下来，把思绪理清", "接受停一停，不硬推", "少看刺激性的内容", "找人说话，别自己扛"}
+    };
+
+    private static final String[] DOOR_ORDER = {"休", "生", "伤", "杜", "景", "死", "惊", "开"};
+
+    /** 六个面：门 + 星 + 旺衰 三因子打分，输出判断与动作。 */
+    private String buildDomainAdvice(String door, String star, String wangCui, int zhiShiPalace, String[] palaceNames) {
+        int dIdx = -1;
+        if (door != null) {
+            for (int i = 0; i < DOOR_ORDER.length; i++) {
+                if (DOOR_ORDER[i].equals(door)) { dIdx = i; break; }
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int k = 0; k < DOMAIN_DEFS.length; k++) {
+            String name = DOMAIN_DEFS[k][0];
+            int score = 0;
+            if (door != null && DOMAIN_DEFS[k][1].contains(door)) score += 2;
+            else if (door != null && DOMAIN_DEFS[k][2].contains(door)) score += 1;
+            else score -= 1;
+            if (star != null && DOMAIN_DEFS[k][3].contains(star)) score += 2;
+            else if (star != null && DOMAIN_DEFS[k][4].contains(star)) score -= 1;
+            if ("旺".equals(wangCui) || "相".equals(wangCui)) score += 1;
+            else if ("囚".equals(wangCui) || "死".equals(wangCui)) score -= 1;
+
+            String lv = score >= 4 ? "可办" : score >= 2 ? "可办，有保留" : "缓办";
+            String color = score >= 4 ? "#3FA34D" : score >= 2 ? "#E6C46A" : "#E0593B";
+            String act = dIdx >= 0 ? DOMAIN_ACTIONS[k][dIdx] : "按常理办";
+
+            sb.append("<b>").append(name).append("</b>　<font color='").append(color).append("'>").append(lv).append("</font>")
+              .append("　<font color='#7C8C9C'>").append(door).append("门×").append(star).append("×").append(wangCui).append("</font><br/>")
+              .append("<font color='#7C8C9C'>　→ ").append(act).append("</font>")
+              .append(k == DOMAIN_DEFS.length - 1 ? "" : "<br/><br/>");
+        }
+        return sb.toString();
+    }
+
+    /** 今日建议：三条可执行动作。 */
+    private String buildActionPlan(String star, String door, int zfPalace, int zsPalace,
+                                   String luckyDirs, String unluckyDirs, String[] palaceNames) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("1. 先办对外的事：").append(getDoorAction(door))
+          .append("（值使").append(door).append("门 · ").append(palaceNames[zsPalace]).append("）<br/>");
+        sb.append("2. ").append(getStarAction(star)).append("，放在")
+          .append(palaceNames[zfPalace]).append("这个方向、白天做<br/>");
+        if (unluckyDirs != null && unluckyDirs.length() > 0) {
+            sb.append("3. 签约或表态避开：").append(unluckyDirs).append("<br/>");
+        } else {
+            sb.append("3. 本局无三凶门，按开休生三吉门的方位办即可<br/>");
+        }
+        if (luckyDirs != null && luckyDirs.length() > 0) {
+            sb.append("可用的加成集中在：").append(luckyDirs);
+        }
+        return sb.toString();
+    }
+
     private String getTianDiPanDesc(String[] palaces, String[] nineStars, String[] palaceNames) {
         StringBuilder desc = new StringBuilder();
 
@@ -1865,40 +2127,6 @@ public class FullNinePalaceActivity extends Activity {
         }
     }
     
-    private String getOverallAdviceSimple(boolean isYangDun, int ju, String star, String door) {
-        StringBuilder sb = new StringBuilder();
-
-        String starGrade = getStarGrade(star);
-        String doorGrade = getDoorGrade(door);
-        boolean isLuckyStar = "上吉".equals(starGrade) || "次吉".equals(starGrade);
-        boolean isLuckyDoor = "吉门".equals(doorGrade);
-
-        if (isLuckyStar && isLuckyDoor) {
-            sb.append("整体运势：大吉（值符值使皆吉），宜乘时而进\n");
-        } else if (isLuckyStar || isLuckyDoor) {
-            sb.append("整体运势：小吉（值符值使一吉），宜稳步而行\n");
-        } else {
-            sb.append("整体运势：平平（值符值使欠佳），宜慎守勿进\n");
-        }
-
-        sb.append("《秘笈》曰：「急从神兮缓从门。」有急难则从值符方而行，从容行事则择吉门而出。\n");
-
-        if (door != null) {
-            switch (door) {
-                case "开": sb.append("行事：开门主开通，宜谒贵求谋、立宅赴官"); break;
-                case "生": sb.append("行事：生门主生发，宜嫁娶造作、求财营商"); break;
-                case "休": sb.append("行事：休门主休养，宜赴官迁徙、祭祀入宅"); break;
-                case "景": sb.append("行事：景门主文书，宜上书献策、求名举科"); break;
-                case "杜": sb.append("行事：杜门主闭塞，宜躲灾避难、隐伏藏形"); break;
-                case "伤": sb.append("行事：伤门主损伤，惟宜渔猎捕捉、索债追亡"); break;
-                case "死": sb.append("行事：死门主收敛，惟宜吊死送丧、葬埋捕捉"); break;
-                case "惊": sb.append("行事：惊门主惊疑，惟宜词讼捕捉、设疑伏兵"); break;
-            }
-        }
-
-        return sb.toString();
-    }
-
     /** 空亡：奇门以旬空论，空亡之方谋望难成，吉凶减半。 */
     private String getKongWangExplanation(String kongWang) {
         if (kongWang == null || kongWang.equals("--")) return "空亡之方，事体不实，谋望难成。";
@@ -1940,32 +2168,6 @@ public class FullNinePalaceActivity extends Activity {
         }
     }
     
-    private String getQiMenSummary(String yearPillar, String monthPillar, String dayPillar, String timePillar, String zhiFuStar, String zhiShiDoor, boolean isYangDun, int ju) {
-        String dayGan = dayPillar.substring(0, 1);
-        String dayGanWuXing = QiMenCalculator.getWuXing(dayGan);
-
-        String starGrade = getStarGrade(zhiFuStar);
-        String doorGrade = getDoorGrade(zhiShiDoor);
-        boolean isLuckyStar = "上吉".equals(starGrade) || "次吉".equals(starGrade);
-        boolean isLuckyDoor = "吉门".equals(doorGrade);
-
-        StringBuilder sb = new StringBuilder();
-        sb.append(dayGanWuXing).append("日").append(dayGan).append(" · ");
-        sb.append(isYangDun ? "阳遁" : "阴遁").append(ju).append("局\n");
-        sb.append("值符 ").append(zhiFuStar).append("星（").append(starGrade).append("）");
-        sb.append(" · 值使 ").append(zhiShiDoor).append("门（").append(doorGrade).append("）\n");
-        sb.append("《三元经》曰：「辅禽心星为上吉，冲任次吉理须明；大凶天蓬与天芮，小凶天柱及天英。」\n");
-        sb.append("整体格局：");
-        if (isLuckyStar && isLuckyDoor) {
-            sb.append("★★★ 大吉　值符值使皆吉，吉门又合三奇");
-        } else if (isLuckyStar || isLuckyDoor) {
-            sb.append("★★ 小吉　值符值使一吉，宜稳步而行");
-        } else {
-            sb.append("★ 平平　值符值使欠佳，宜慎守勿进");
-        }
-        return sb.toString();
-    }
-
     /** 九星品级，依《三元经》："辅禽心星为上吉，冲任次吉理须明；大凶天蓬与天芮，小凶天柱及天英。" */
     private String getStarGrade(String star) {
         if (star == null) return "未明";

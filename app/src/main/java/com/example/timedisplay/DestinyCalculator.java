@@ -539,6 +539,8 @@ public class DestinyCalculator {
     public static String getPersonalityAnalysis(String dayGan, String dayZhi) {
         StringBuilder sb = new StringBuilder();
         sb.append(getGanDescription(dayGan)).append(" · ").append(getZhiDescription(dayZhi));
+        sb.append("<br/><br/><font color='#7C8C9C'>【怎么用】</font><br/>")
+          .append("这个性格在规则清楚的环境里最省力；需要临场变通的场合，提前准备两个备选，别硬扛。");
         return sb.toString();
     }
     
@@ -1057,6 +1059,10 @@ public class DestinyCalculator {
         
         sb.append("<br/>月干十神：<font color='#3FA34D'><b>").append(monthShen).append("</b></font>，主事业指引，").append(getTenGodExplanation(monthShen)).append("。");
         sb.append("<br/><br/>").append(getCareerDirectionDetail(wuXing, monthShen, isStrong, isWeak));
+        sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>");
+        if (isStrong) sb.append("今年优先争取「带团队的项目」，别急着换赛道——身强任事，换赛道反而消耗。");
+        else if (isWeak) sb.append("先找能给你背书的人或平台，再谈独立开局面——身弱借力，比硬拼省一半力气。");
+        else sb.append("保持现在的节奏，把一件事做深，别同时开三条线。");
         return sb.toString();
     }
     
@@ -1111,7 +1117,7 @@ public class DestinyCalculator {
         }
 
         // 求财方位与时机
-        sb.append("<br/><font color='#7C8C9C'>【求财方位】</font><br/>");
+        sb.append("<br/><font color='#7C8C9C'>【求财方位】</font>　");
         switch (wuXing) {
             case "木": sb.append("求财旺方：<font color='#3FA34D'><b>中央·东北·西南</b></font>。"); break;
             case "火": sb.append("求财旺方：<font color='#E0593B'><b>西方·西北</b></font>。"); break;
@@ -1120,6 +1126,10 @@ public class DestinyCalculator {
             case "水": sb.append("求财旺方：<font color='#E0593B'><b>南方</b></font>。"); break;
         }
         sb.append("<br/><br/>").append(getWealthStyleDetail(wuXing, isStrong, isWeak));
+        sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>");
+        if (isStrong) sb.append("先把收入结构列出来，只留一条主线加一条副线，砍掉第三条。");
+        else if (isWeak) sb.append("今年不新开投资，先把已有的账收干净；借钱给人一律不借。");
+        else sb.append("按比例存：收入三成先存下，剩下的再谈投资。");
         return sb.toString();
     }
     
@@ -1144,6 +1154,8 @@ public class DestinyCalculator {
         }
         sb.append("<br/>良配：五行相济，性").append(isYangGan(dayGan) ? "阴柔温润" : "刚健爽朗").append("者，彼此成全。");
         sb.append("<br/><br/>").append(getPeachBlossomAnalysis(yearZhi, monthZhi, dayZhi, timeZhi));
+        sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>")
+          .append("把「我希望你怎么做」直接说出来一次，比让对方猜三次有用。");
         return sb.toString();
     }
     

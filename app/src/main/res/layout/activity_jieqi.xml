@@ -103,7 +103,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="传统习俗"
-                        android:textSize="14sp"
+                        android:textSize="15sp"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
@@ -118,9 +118,9 @@
                         android:id="@+id/tradition"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="15sp"
+                        android:textSize="14sp"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="3dp"/>
+                        android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -192,7 +192,7 @@
                     android:layout_height="wrap_content"
                     android:text="物候 · 三候"
                     android:textColor="@color/gold"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.12" />
                 <View
@@ -228,13 +228,13 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:textSize="14sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/gold"/>
                         <TextView
                             android:id="@+id/hou1Days"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="16sp"
+                            android:textSize="16sp" android:letterSpacing="0.12"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
                             android:paddingStart="8dp"/>
@@ -243,7 +243,7 @@
                         android:id="@+id/hou1Desc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="15sp"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp"
                         android:textColor="@color/text_secondary"
                         android:paddingTop="4dp"
                         android:paddingStart="4dp"/>
@@ -271,13 +271,13 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:textSize="14sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/gold"/>
                         <TextView
                             android:id="@+id/hou2Days"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="16sp"
+                            android:textSize="16sp" android:letterSpacing="0.12"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
                             android:paddingStart="8dp"/>
@@ -286,7 +286,7 @@
                         android:id="@+id/hou2Desc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="15sp"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp"
                         android:textColor="@color/text_secondary"
                         android:paddingTop="4dp"
                         android:paddingStart="4dp"/>
@@ -313,13 +313,13 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:textSize="14sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/gold"/>
                         <TextView
                             android:id="@+id/hou3Days"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="16sp"
+                            android:textSize="16sp" android:letterSpacing="0.12"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
                             android:paddingStart="8dp"/>
@@ -328,7 +328,7 @@
                         android:id="@+id/hou3Desc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="15sp"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp"
                         android:textColor="@color/text_secondary"
                         android:paddingTop="4dp"
                         android:paddingStart="4dp"/>
@@ -338,7 +338,7 @@
                     android:id="@+id/daysToNext"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textSize="15sp"
+                    android:textSize="14sp" android:lineSpacingExtra="4dp"
                     android:textColor="@color/warning"
                     android:gravity="center"
                     android:padding="14dp"
@@ -363,7 +363,7 @@
                     android:layout_height="wrap_content"
                     android:text="全年一览"
                     android:textColor="@color/gold"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.12" />
                 <View
@@ -399,7 +399,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="全年节气"
-                        android:textSize="14sp"
+                        android:textSize="15sp"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"/>

@@ -424,35 +424,79 @@ public class DestinyActivity extends android.app.Activity {
         setHtmlText(xijiText, xijiStr);
     }
 
+    // ==================== 命理六维：先给一句话结论，再给细断 ====================
+    // 排版说明：正文段落 14sp / 行距 4dp；结论行用金色小标题压住，避免整段古文难入口。
+
+    private String withBrief(String brief, String body) {
+        return "<font color='#CCB866'><b>一句话</b></font>　" + brief + "<br/><br/>" + body;
+    }
+
+    private String strengthWord() {
+        if (isStrong) return "身强能扛事，行动先于情绪";
+        if (isWeak) return "身弱敏感，靠借力比硬拼省一半力气";
+        return "身中和，节奏稳，别被情绪带着走";
+    }
+
+    private String briefPersonality() {
+        return dayGan + dayGanWuXing + "日主，" + strengthWord() + "。";
+    }
+
+    private String briefCareer() {
+        String base = "月干" + mGanShen + "，";
+        if (isStrong) return base + "适合规则清楚、有职级的地方做事，别在换赛道上耗。";
+        if (isWeak) return base + "先找能背书的人或平台，再谈独立开局面。";
+        return base + "把一件事做深，比同时开三条线强。";
+    }
+
+    private String briefWealth() {
+        if (isStrong) return "身强能担财，可以主动开源，但只留一条主线加一条副线。";
+        if (isWeak) return "身弱慎财，先把已有的账收干净，借钱给人一律不借。";
+        return "财上走稳定路线：收入三成先存下，再谈投资。";
+    }
+
+    private String briefRelationship() {
+        return "配偶宫为" + dayZhi + "，看这一支的五行与冲合——合则省心，冲则要多沟通一次。";
+    }
+
+    private String briefHealth() {
+        return "生扶 " + (shengCount + biCount) + "、克泄 " + keCount + "，"
+             + (isStrong ? "气足易上火，注意消耗型作息。" : isWeak ? "底气偏薄，先补睡再谈锻炼。" : "偏平衡，保持作息规律即可。");
+    }
+
+    private String briefSocial() {
+        return "年干" + yGanShen + "、月干" + mGanShen + "、时干" + tGanShen
+             + "——三层关系里，月干那层最影响你的日常人际。";
+    }
+
     private void populatePersonality() {
         String pers = DestinyCalculator.getPersonalityRich(dayGan, dayZhi, dayGanWuXing, isStrong, isWeak, isBalance);
-        setHtmlText(personalityText, pers);
+        setHtmlText(personalityText, withBrief(briefPersonality(), pers));
     }
 
     private void populateCareer() {
         String career = DestinyCalculator.getCareerAnalysisRich(dayGan, dayGanWuXing, monthGan, monthZhi, mGanShen, isStrong, isWeak);
-        setHtmlText(careerText, career);
+        setHtmlText(careerText, withBrief(briefCareer(), career));
     }
 
     private void populateWealth() {
         String wealth = DestinyCalculator.getWealthAnalysisRich(dayGan, dayGanWuXing, pillars, isStrong, isWeak);
-        setHtmlText(wealthText, wealth);
+        setHtmlText(wealthText, withBrief(briefWealth(), wealth));
     }
 
     private void populateRelationship() {
         String dayZhiWuXing = DestinyCalculator.getWuXing(dayZhi);
         String rel = DestinyCalculator.getRelationshipAnalysisRich(dayGan, dayZhi, dayGanWuXing, dayZhiWuXing, dayZodiac, yearZhi, monthZhi, timeZhi);
-        setHtmlText(relationshipText, rel);
+        setHtmlText(relationshipText, withBrief(briefRelationship(), rel));
     }
 
     private void populateHealth() {
         String health = DestinyCalculator.getHealthAnalysisRich(dayGanWuXing, shengCount, keCount, biCount);
-        setHtmlText(healthText, health);
+        setHtmlText(healthText, withBrief(briefHealth(), health));
     }
 
     private void populateSocial() {
         String social = DestinyCalculator.getSocialAnalysisRich(dayGan, dayGanWuXing, yGanShen, mGanShen, tGanShen, yearGan, zodiac, isStrong, isWeak, yearZhi, monthZhi, dayZhi, timeZhi);
-        setHtmlText(socialText, social);
+        setHtmlText(socialText, withBrief(briefSocial(), social));
     }
 
     private void populatePillarsDetail() {

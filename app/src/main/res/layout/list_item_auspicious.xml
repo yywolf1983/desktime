@@ -38,7 +38,7 @@
         android:id="@+id/itemPillar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="12sp"
+        android:textSize="14sp" android:lineSpacingExtra="4dp"
         android:textColor="@color/text_accent"
         android:layout_marginBottom="3dp" />
 
@@ -46,17 +46,17 @@
         android:id="@+id/itemYi"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="12sp"
+        android:textSize="14sp"
         android:textColor="@color/text_primary"
-        android:lineSpacingExtra="2dp"
+        android:lineSpacingExtra="4dp"
         android:layout_marginBottom="2dp" />
 
     <TextView
         android:id="@+id/itemJi"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="12sp"
+        android:textSize="14sp"
         android:textColor="@color/text_secondary"
-        android:lineSpacingExtra="2dp" />
+        android:lineSpacingExtra="4dp" />
 
 </LinearLayout>

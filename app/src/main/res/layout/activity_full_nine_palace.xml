@@ -63,22 +63,23 @@
                         android:layout_gravity="center_horizontal"/>
                 </LinearLayout>
 
+                <!-- ① 今日结论：先给判断，再给定盘信息 -->
                 <LinearLayout
                     android:id="@+id/zhkyGroup"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="14dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="综合研判"
-                        android:textSize="13sp"
+                        android:text="今日结论"
+                        android:textSize="14sp"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05"
+                        android:letterSpacing="0.12"
                         android:layout_marginBottom="6dp"/>
                     <View
                         android:layout_width="match_parent"
@@ -89,450 +90,437 @@
                         android:id="@+id/expSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="当前格局待判，起局后即示吉凶方位"
-                        android:textSize="13sp"
-                        android:textColor="@color/text_primary"
+                        android:text="正在排盘…"
+                        android:textSize="26sp"
+                        android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="10dp"/>
-
+                        android:letterSpacing="0.04"/>
+                    <TextView
+                        android:id="@+id/expReason"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_secondary"
+                        android:lineSpacingExtra="3dp"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="10dp">
+                            <View
+                                android:layout_width="2dp"
+                                android:layout_height="match_parent"
+                                android:background="@color/gold"/>
+                            <TextView
+                                android:id="@+id/expAction"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="10dp"
+                                android:textSize="15sp"
+                                android:textColor="@color/text_primary"
+                                android:lineSpacingExtra="3dp"/>
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/expStats"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"/>
                     <TextView
                         android:id="@+id/expBasic"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_secondary"
-                        android:textSize="15sp"
+                        android:textSize="12sp"
                         android:lineSpacingExtra="2dp"/>
                 </LinearLayout>
 
+                <!-- ② 三条依据：为什么这么判 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="14dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="时空格局"
+                        android:text="三条依据"
+                        android:textSize="14sp"
                         android:textColor="@color/gold"
-                        android:textSize="13sp"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05"
+                        android:letterSpacing="0.12"
                         android:layout_marginBottom="6dp"/>
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:background="@drawable/gold_separator"
                         android:layout_marginBottom="10dp"/>
-
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="值符值使"
-                        android:textSize="13sp"
+                        android:text="值符 · 值使"
+                        android:textSize="12sp"
                         android:textColor="@color/gold"
-                        android:textStyle="bold"
+                        android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expZhifuZhishi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="10dp"/>
-
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="12dp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="日时关系"
-                        android:textSize="13sp"
+                        android:text="日干 · 时干（我 / 事）"
+                        android:textSize="12sp"
                         android:textColor="@color/gold"
-                        android:textStyle="bold"
+                        android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expGan"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="10dp"/>
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp"/>
+                </LinearLayout>
 
+                <!-- ③ 怎么办：方位、宜忌、时辰 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/card_background">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="方位吉凶"
-                        android:textSize="13sp"
+                        android:text="怎么办"
+                        android:textSize="14sp"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
+                        android:letterSpacing="0.12"
+                        android:layout_marginBottom="6dp"/>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@drawable/gold_separator"
+                        android:layout_marginBottom="10dp"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="方位 · 往哪办"
+                        android:textSize="12sp"
+                        android:textColor="@color/gold"
+                        android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expDirection"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="2dp"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="9dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="12dp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="用事要诀"
+                        android:text="宜忌 · 可办 / 缓办"
+                        android:textSize="12sp"
                         android:textColor="@color/gold"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp"/>
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="10dp"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="日辰宜忌"
-                        android:textSize="13sp"
-                        android:textColor="@color/gold"
-                        android:textStyle="bold"
+                        android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expYiJi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="10dp"/>
-
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="12dp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="时辰运势"
-                        android:textSize="13sp"
+                        android:text="时辰 · 身体节律"
+                        android:textSize="12sp"
                         android:textColor="@color/gold"
-                        android:textStyle="bold"
+                        android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expTime"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="10dp"/>
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp"/>
+                </LinearLayout>
 
+                <!-- ④ 按事分域：六个生活面的判断与动作 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/card_background">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="日用提示"
-                        android:textSize="13sp"
+                        android:text="按事分域"
+                        android:textSize="14sp"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
-                    <TextView
-                        android:id="@+id/expLife"
+                        android:letterSpacing="0.12"
+                        android:layout_marginBottom="6dp"/>
+                    <View
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="2dp"
+                        android:layout_height="1dp"
+                        android:background="@drawable/gold_separator"
                         android:layout_marginBottom="10dp"/>
-
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="综合建言"
-                        android:textSize="13sp"
+                        android:text="今日建议"
+                        android:textSize="12sp"
                         android:textColor="@color/gold"
-                        android:textStyle="bold"
+                        android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/expOverall"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="2dp"/>
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="12dp"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="六个面"
+                        android:textSize="12sp"
+                        android:textColor="@color/gold"
+                        android:letterSpacing="0.08"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:id="@+id/expLife"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp"/>
                 </LinearLayout>
 
+                <!-- ⑤ 细节核对：逐项拆解与古籍原文，供核对，不必先读 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="9dp"
+                    android:padding="14dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="专业精解"
-                        android:textSize="16sp"
+                        android:text="细节核对"
+                        android:textSize="14sp"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:letterSpacing="0.1" />
-                </LinearLayout>
+                        android:letterSpacing="0.12"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="以下为逐项拆解与古籍原文，核对时再看；日常只读上面四块即可。"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
+                        android:lineSpacingExtra="2dp"
+                        android:layout_marginBottom="10dp"/>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="9dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="天盘地盘"
-                        android:textColor="@color/gold"
                         android:textSize="13sp"
+                        android:textColor="@color/gold"
                         android:textStyle="bold"
-                        android:layout_marginBottom="4dp"
-                        android:paddingBottom="6dp"
-                        android:letterSpacing="0.05"/>
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="6dp"/>
+                        android:letterSpacing="0.06"
+                        android:layout_marginBottom="4dp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="天盘主动，为星神随时飞布；地盘主静，为九宫方位定位。天盘加临地盘，吉凶于是乎见。"
-                        android:textSize="15sp"
-                        android:textColor="@color/text_annotation"
+                        android:text="天盘主动，随时飞布；地盘主静，定位九宫。天盘加临地盘，吉凶由此见。"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
                         android:layout_marginBottom="6dp"/>
                     <TextView
                         android:id="@+id/expTianDiPanDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="15sp"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="6dp"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="9dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="九星排布"
-                        android:textColor="@color/gold"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"
-                        android:paddingBottom="6dp"
-                        android:letterSpacing="0.05"/>
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="6dp"/>
-                    <TextView
-                        android:id="@+id/expNineStarsDesc"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textSize="13sp"
+                        android:textSize="14sp"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="6dp"/>
-                </LinearLayout>
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="14dp"/>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="9dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="八门排布"
-                        android:textColor="@color/gold"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"
-                        android:paddingBottom="6dp"
-                        android:letterSpacing="0.05"/>
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="6dp"/>
-                    <TextView
-                        android:id="@+id/expEightDoorsDesc"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textSize="13sp"
-                        android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="6dp"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="9dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="八神排布"
-                        android:textColor="@color/gold"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"
-                        android:paddingBottom="6dp"
-                        android:letterSpacing="0.05"/>
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="6dp"/>
-                    <TextView
-                        android:id="@+id/expGodsDesc"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textSize="13sp"
-                        android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="6dp"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="9dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="各宫详解"
-                        android:textColor="@color/gold"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"
-                        android:paddingBottom="6dp"
-                        android:letterSpacing="0.05"/>
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="6dp"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="逐宫拆解，列天盘加地盘之干，与星、门、神之组合吉凶。"
-                        android:textSize="15sp"
-                        android:textColor="@color/text_annotation"
-                        android:layout_marginBottom="6dp"/>
-                    <TextView
-                        android:id="@+id/expPalacesDesc"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textSize="15sp"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="6dp"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="9dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="格局克应 · 吉凶诸格"
-                        android:textColor="@color/gold"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"
-                        android:paddingBottom="6dp"
-                        android:letterSpacing="0.05"/>
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="6dp"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="依《秘笈大全》十干克应，逐宫检天盘加地盘之格，并察击刑、门迫、入墓、五不遇之忌。"
-                        android:textSize="15sp"
-                        android:textColor="@color/text_annotation"
-                        android:layout_marginBottom="6dp"/>
-                    <TextView
-                        android:id="@+id/expGejuKeying"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textSize="13sp"
-                        android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="6dp"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="9dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="排盘依据"
-                        android:textColor="@color/gold"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"
-                        android:paddingBottom="6dp"
-                        android:letterSpacing="0.05"/>
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:background="@drawable/gold_separator"
                         android:layout_marginBottom="10dp"/>
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="列本盘四柱、奇门局数（阳遁／阴遁几局）与起局规则，依《烟波钓叟歌》为准，便于核对。"
-                        android:textSize="15sp"
-                        android:textColor="@color/text_annotation"
+                        android:text="九星"
+                        android:textSize="13sp"
+                        android:textColor="@color/gold"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.06"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:id="@+id/expNineStarsDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_primary"
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="12dp"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="八门"
+                        android:textSize="13sp"
+                        android:textColor="@color/gold"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.06"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:id="@+id/expEightDoorsDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_primary"
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="12dp"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="八神"
+                        android:textSize="13sp"
+                        android:textColor="@color/gold"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.06"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:id="@+id/expGodsDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_primary"
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="14dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@drawable/gold_separator"
+                        android:layout_marginBottom="10dp"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="各宫详解"
+                        android:textSize="13sp"
+                        android:textColor="@color/gold"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.06"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="逐宫列出天盘加地盘之干，与星、门、神的组合，并给出这一宫的结论。"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="6dp"/>
+                    <TextView
+                        android:id="@+id/expPalacesDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_primary"
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="14dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@drawable/gold_separator"
+                        android:layout_marginBottom="10dp"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="格局克应 · 吉凶诸格"
+                        android:textSize="13sp"
+                        android:textColor="@color/gold"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.06"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="十干克应诸格，并查击刑、门迫、入墓、五不遇等忌例；命中才列。"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="6dp"/>
+                    <TextView
+                        android:id="@+id/expGejuKeying"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_primary"
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="14dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@drawable/gold_separator"
+                        android:layout_marginBottom="10dp"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="排盘依据"
+                        android:textSize="13sp"
+                        android:textColor="@color/gold"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.06"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="列本盘四柱、局数与起局规则，依《烟波钓叟歌》为准，便于核对。"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
                         android:layout_marginBottom="6dp"/>
                     <TextView
                         android:id="@+id/expPaipanYiju"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="15sp"
-                        android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="5dp"
-                        android:lineSpacingMultiplier="1.05"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/text_secondary"
+                        android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
             </LinearLayout>

@@ -397,12 +397,13 @@ public class WuyunLiuqiActivity extends Activity {
         StringBuilder info = new StringBuilder();
         info.append("<font color='" + COLOR_GOLD + "' size='+1'><b>").append(SHICHEN_NAMES[index]).append("</b></font> ");
         info.append("<font color='" + COLOR_LIGHT_BLUE + "'>(").append(SHICHEN_TIMES[index]).append(")</font><br/>");
-        info.append("<font color='" + COLOR_WATER + "'>古名：").append(SHICHEN_QUOTES[index]).append("</font> · ");
-        info.append("<font color='#FFA500'>五行：").append(WUXING_ZODIAC[index]).append("</font><br/>");
-        info.append("<font color='" + COLOR_JI + "'>经络：").append(SHICHEN_ZANGFU[index]).append("经").append("</font> · ");
-        info.append("<font color='#DDA0DD'>方位：").append(SHICHEN_FANGWEI[index]).append("</font><br/>");
-        info.append("<font color='#F3BA66'>纳音：").append(WUXING_SHEJI[index]).append("</font> · ");
-        info.append("<font color='#FFB84D'>物候：").append(SHICHEN_WUYIN[index]).append("</font>");
+        // 排版优化：一行只放一个标签，避免五个属性挤在同一行互相盖过
+        info.append("<font color='" + COLOR_WATER + "'>古名 ").append(SHICHEN_QUOTES[index]).append("</font><br/>");
+        info.append("<font color='#FFA500'>五行 ").append(WUXING_ZODIAC[index])
+            .append("　<font color='" + COLOR_JI + "'>经络 ").append(SHICHEN_ZANGFU[index]).append("经</font>")
+            .append("　<font color='#DDA0DD'>方位 ").append(SHICHEN_FANGWEI[index]).append("</font></font><br/>");
+        info.append("<font color='#F3BA66'>纳音 ").append(WUXING_SHEJI[index])
+            .append("　<font color='#FFB84D'>物候 ").append(SHICHEN_WUYIN[index]).append("</font></font>");
         if (currentShichenInfo != null) {
             currentShichenInfo.setText(android.text.Html.fromHtml(info.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         }
@@ -481,7 +482,7 @@ public class WuyunLiuqiActivity extends Activity {
             }
             if (i < 4) info.append("<br/>");
         }
-        info.append("<br/><br/><font color='" + COLOR_GOLD + "'><b>当前").append(yunDetails[detailIndex][3]).append(sijiYun[currentYunIndex]).append("运养生要点：</b></font><br/>");
+        info.append("<br/><br/><font color='" + COLOR_GOLD + "'><b>这半个月怎么过：").append(yunDetails[detailIndex][3]).append(sijiYun[currentYunIndex]).append("运</b></font><br/>");
         info.append("<font color='").append(yunDetails[detailIndex][2]).append("'>").append(wuyunYangsheng[detailIndex][1]).append("</font>");
         if (wuyunInfo != null) {
             wuyunInfo.setText(android.text.Html.fromHtml(info.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
@@ -633,12 +634,16 @@ public class WuyunLiuqiActivity extends Activity {
         StringBuilder detail = new StringBuilder();
         detail.append(STATIC_TEACHING);
 
-        detail.append("<font color='" + COLOR_GOLD + "'><b>").append(yearGanZhi).append("年运气特点</b></font><br/>");
-        detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>年干").append(yearGan).append("：").append(zhongYun).append("</font><br/>");
-        detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>年支").append(yearZhi).append("：").append(LIUYI_NAMES[siTianIndex]).append("司天</font><br/>");
+        String zaiQuanName = LIUYI_NAMES[(siTianIndex + 3) % 6];
+        detail.append("<font color='" + COLOR_GOLD + "'><b>").append(yearGanZhi).append("年：今年是怎么个气候</b></font><br/>");
+        detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>中运 ").append(zhongYun).append("</font>　定全年基调<br/>");
+        detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>司天 ").append(LIUYI_NAMES[siTianIndex]).append("</font>　管上半年<br/>");
+        detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>在泉 ").append(zaiQuanName).append("</font>　管下半年<br/>");
+        detail.append("<font color='" + COLOR_GRAY + "'>怎么读：中运看全年，司天看上半年，在泉看下半年；三者不一致时，上半年以司天为主，下半年以在泉为主。</font><br/>");
 
-        detail.append("<br/><font color='" + COLOR_GOLD + "'><b>养生原则</b></font><br/>");
-        detail.append("<font color='" + COLOR_GRAY + "'>春养肝、夏养心、长夏养脾、秋养肺、冬养肾，顺时调摄以合天人。当年运气太过不及，尤须据中运司天偏性制宜。</font>");
+        detail.append("<br/><font color='" + COLOR_GOLD + "'><b>这半年怎么养</b></font><br/>");
+        detail.append("<font color='" + COLOR_GRAY + "'>上半年按司天（").append(LIUYI_NAMES[siTianIndex])
+              .append("）的偏性防，下半年按在泉（").append(zaiQuanName).append("）的偏性防；季节上仍是春养肝、夏养心、长夏养脾、秋养肺、冬养肾。</font>");
 
         if (wuyunLiuqiDetail != null) {
             wuyunLiuqiDetail.setText(android.text.Html.fromHtml(detail.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
@@ -842,11 +847,11 @@ public class WuyunLiuqiActivity extends Activity {
         yunshi.append("在泉 ").append(zaiQuan).append("：").append(getLiuyiDetailedAnalysis(zaiQuan)).append("<br/><br/>");
 
         String[][] yunshiAnalysis = {
-            {"木", "木运主风，肝气当令。太过则风动眩搐，不及则肝郁筋挛；<br/>财气随风浮动，宜乘势进取、忌妄动躁进。<br/>春应肝胆，宜青蔬条达以疏。", COLOR_JI},
-            {"火", "火运主热，心气当令。太过则热盛烦渴，不及则寒悸神疲；<br/>财气宣通，宜明谨理财、忌冒进。<br/>夏应心小肠，宜赤食清静以养。", COLOR_XIONG},
-            {"土", "土运主湿，脾气当令。太过则湿壅胀满，不及则瘦薄乏力；<br/>财气平顺，宜稳守深耕、忌虚浮。<br/>长夏应脾胃，宜黄食有常以培。", COLOR_EARTH},
-            {"金", "金运主燥，肺气当令。太过则燥烈咳秘，不及则喘泻湿生；<br/>财气收敛，宜纳获储积、忌侈散。<br/>秋应肺大肠，宜白食润泽以护。", COLOR_METAL},
-            {"水", "水运主寒，肾气当令。太过则寒凝痛痹，不及则热尿频数；<br/>财气潜藏，宜蓄势守成、忌盲动。<br/>冬应肾膀胱，宜黑食温煦以涵。", COLOR_WATER}
+            {"木", "木运当令，主肝胆。太过易头眩抽筋，不及易胸闷拘紧；钱上顺势可以，别硬冲。春天多吃青绿蔬菜。", COLOR_JI},
+            {"火", "火运当令，主心与小肠。太过易燥热心烦，不及易怕冷没精神；钱上流通快，理财要清醒。夏天清淡、少熬夜。", COLOR_XIONG},
+            {"土", "土运当令，主脾胃。太过易胀满，不及易乏力消瘦；钱上平稳，宜守成深耕。长夏别贪凉。", COLOR_EARTH},
+            {"金", "金运当令，主肺与大肠。太过易干咳便秘，不及易喘泻；钱上宜收不宜散。秋天多润燥。", COLOR_METAL},
+            {"水", "水运当令，主肾与膀胱。太过易寒痛，不及易尿频；钱上宜蓄不宜动。冬天保暖、早睡。", COLOR_WATER}
         };
 
         String wuxing = getWuXing(yearGan);
@@ -879,9 +884,9 @@ public class WuyunLiuqiActivity extends Activity {
             case "水": color = COLOR_WATER; base = "水运属寒，主封藏润下，应于肾膀胱。"; break;
             default:  color = COLOR_GOLD;   base = "运气不详。"; break;
         }
-        String tendency = taiGuo ? "本年<font color='" + COLOR_GOLD + "'>太过</font>，本气偏盛，所胜妄行、所不胜来侮，谨防本脏及乘克之疾。"
-                        : buJi ? "本年<font color='" + COLOR_GOLD + "'>不及</font>，本气衰少，所不胜乘之、所胜反侮，亦生乖变。"
-                        : "本年平气，气候调和。";
+        String tendency = taiGuo ? "今年这股气偏<font color='" + COLOR_GOLD + "'>过盛</font>：容易压过别的气，先注意本脏，再注意它克的那一脏。"
+                        : buJi ? "今年这股气偏<font color='" + COLOR_GOLD + "'>不足</font>：容易被别的气压住，同样容易出问题。"
+                        : "今年这股气不偏不倚，气候相对平和。";
         return "<font color='" + color + "'>" + base + "<br/>" + tendency + "</font>";
     }
     

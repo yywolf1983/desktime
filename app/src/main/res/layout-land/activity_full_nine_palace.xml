@@ -81,7 +81,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="综合研判"
+                            android:text="今日结论"
                             android:textSize="13sp"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
@@ -96,12 +96,45 @@
                             android:id="@+id/expSummary"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="当前格局待判，起局后即示吉凶方位"
-                            android:textSize="13sp"
-                            android:textColor="@color/text_primary"
+                            android:text="正在排盘…"
+                            android:textSize="26sp"
+                            android:textColor="@color/gold"
                             android:textStyle="bold"
-                            android:lineSpacingExtra="2dp"
-                            android:layout_marginBottom="10dp"/>
+                            android:letterSpacing="0.04"/>
+                        <TextView
+                            android:id="@+id/expReason"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textSize="14sp"
+                            android:textColor="@color/text_secondary"
+                            android:lineSpacingExtra="3dp"/>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="10dp">
+                                <View
+                                    android:layout_width="2dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@color/gold"/>
+                                <TextView
+                                    android:id="@+id/expAction"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="10dp"
+                                    android:textSize="15sp"
+                                    android:textColor="@color/text_primary"
+                                    android:lineSpacingExtra="3dp"/>
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/expStats"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary"/>
 
                         <TextView
                             android:id="@+id/expBasic"
@@ -122,7 +155,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="时空格局"
+                            android:text="三条依据"
                             android:textColor="@color/gold"
                             android:textSize="13sp"
                             android:textStyle="bold"
@@ -137,7 +170,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="值符值使"
+                            android:text="值符 · 值使"
                             android:textSize="13sp"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
@@ -154,7 +187,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="日时关系"
+                            android:text="日干 · 时干（我 / 事）"
                             android:textSize="13sp"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
@@ -171,7 +204,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="方位吉凶"
+                            android:text="方位 · 往哪办"
                             android:textSize="13sp"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
@@ -195,7 +228,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="用事要诀"
+                            android:text="怎么办"
                             android:textColor="@color/gold"
                             android:textSize="13sp"
                             android:textStyle="bold"
@@ -210,7 +243,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="日辰宜忌"
+                            android:text="宜忌 · 可办 / 缓办"
                             android:textSize="13sp"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
@@ -227,7 +260,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="时辰运势"
+                            android:text="时辰 · 身体节律"
                             android:textSize="13sp"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
@@ -244,7 +277,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="日用提示"
+                            android:text="六个面"
                             android:textSize="13sp"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
@@ -261,7 +294,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="综合建言"
+                            android:text="今日建议"
                             android:textSize="13sp"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
@@ -285,7 +318,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="专业精解"
+                            android:text="细节核对"
                             android:textSize="16sp"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
@@ -318,8 +351,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="天盘主动，为星神随时飞布；地盘主静，为九宫方位定位。天盘加临地盘，吉凶于是乎见。"
-                            android:textSize="15sp"
-                            android:textColor="@color/text_annotation"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary"
                             android:layout_marginBottom="6dp"/>
                         <TextView
                             android:id="@+id/expTianDiPanDesc"
@@ -340,7 +373,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="九星排布"
+                            android:text="九星"
                             android:textColor="@color/gold"
                             android:textSize="13sp"
                             android:textStyle="bold"
@@ -372,7 +405,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="八门排布"
+                            android:text="八门"
                             android:textColor="@color/gold"
                             android:textSize="13sp"
                             android:textStyle="bold"
@@ -404,7 +437,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="八神排布"
+                            android:text="八神"
                             android:textColor="@color/gold"
                             android:textSize="13sp"
                             android:textStyle="bold"
@@ -452,8 +485,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="逐宫拆解，列天盘加地盘之干，与星、门、神之组合吉凶。"
-                            android:textSize="15sp"
-                            android:textColor="@color/text_annotation"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary"
                             android:layout_marginBottom="6dp"/>
                         <TextView
                             android:id="@+id/expPalacesDesc"
@@ -490,8 +523,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="依《秘笈大全》十干克应，逐宫检天盘加地盘之格，并察击刑、门迫、入墓、五不遇之忌。"
-                            android:textSize="15sp"
-                            android:textColor="@color/text_annotation"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary"
                             android:layout_marginBottom="6dp"/>
                         <TextView
                             android:id="@+id/expGejuKeying"
@@ -529,8 +562,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="列本盘四柱、奇门局数（阳遁／阴遁几局）与起局规则，依《烟波钓叟歌》为准，便于核对。"
-                            android:textSize="15sp"
-                            android:textColor="@color/text_annotation"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary"
                             android:layout_marginBottom="6dp"/>
                         <TextView
                             android:id="@+id/expPaipanYiju"

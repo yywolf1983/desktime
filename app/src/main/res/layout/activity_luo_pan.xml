@@ -81,10 +81,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="旋转罗盘选择方位查看详情"
-                        android:textSize="13sp"
+                        android:textSize="14sp"
                         android:textColor="@color/text_primary"
                         android:textStyle="bold"
-                        android:lineSpacingExtra="3dp"
+                        android:lineSpacingExtra="4dp"
                         android:layout_marginTop="8dp"
                         android:layout_marginBottom="10dp" />
 
@@ -112,6 +112,15 @@
                             android:textColor="@color/text_primary" />
                     </LinearLayout>
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="干支五行 · 这一格的属性"
+                    android:textSize="12sp"
+                    android:textColor="@color/gold"
+                    android:letterSpacing="0.08"/>
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -123,7 +132,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="五行: 水"
-                            android:textSize="13sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/wuxing_water"
                             android:gravity="center" />
                         <TextView
@@ -132,7 +141,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="地支: 子"
-                            android:textSize="13sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/text_accent"
                             android:gravity="center" />
                         <TextView
@@ -141,10 +150,19 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="天干: 壬"
-                            android:textSize="13sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/success"
                             android:gravity="center" />
                     </LinearLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="卦与朝向 · 门朝哪、宅属什么"
+                    android:textSize="12sp"
+                    android:textColor="@color/gold"
+                    android:letterSpacing="0.08"/>
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -157,7 +175,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="八卦: 坎"
-                            android:textSize="13sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/wuxing_water"
                             android:gravity="center" />
                         <TextView
@@ -166,7 +184,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="朝向: 午"
-                            android:textSize="13sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/success"
                             android:gravity="center" />
                         <TextView
@@ -175,10 +193,19 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="纳音: 桑柘木"
-                            android:textSize="13sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/wuxing_wood"
                             android:gravity="center" />
                     </LinearLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="吉凶 · 这一格能不能用"
+                    android:textSize="12sp"
+                    android:textColor="@color/gold"
+                    android:letterSpacing="0.08"/>
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -191,7 +218,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="神煞: 天德"
-                            android:textSize="13sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/warning"
                             android:gravity="center" />
                         <TextView
@@ -200,7 +227,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="吉凶: 吉"
-                            android:textSize="13sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/success"
                             android:gravity="center" />
                         <TextView
@@ -209,7 +236,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="归藏: 水"
-                            android:textSize="13sp"
+                            android:textSize="14sp" android:lineSpacingExtra="4dp"
                             android:textColor="@color/text_accent"
                             android:gravity="center" />
                     </LinearLayout>
@@ -226,7 +253,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="八方形势宜忌"
-                        android:textSize="13sp"
+                        android:textSize="15sp"
                         android:textColor="@color/gold_light"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
@@ -237,11 +264,19 @@
                         android:background="@drawable/gold_separator"
                         android:layout_marginBottom="10dp"/>
 
+<TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:text="只看与你家门窗、常住房间相关的那两三方即可，其余不必逐条读。"
+    android:textSize="12sp"
+    android:textColor="@color/text_secondary"
+    android:lineSpacingExtra="2dp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="东方"
-                        android:textSize="13sp"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp"
                         android:textColor="@color/wuxing_wood"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp"/>
@@ -255,33 +290,32 @@
                             android:id="@+id/eastZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="坐向：宜开门纳气，旺文昌"
-                            android:textSize="13sp"
+                            android:text="方位 · 星【等级】"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/eastShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="砂水：宜高耸苍翠，忌破碎低矮"
-                            android:textSize="13sp"
+                            android:text="可作 ／ 忌"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/eastLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="布局：宜建书房、开门，忌尖角冲射"
-                            android:textSize="13sp"
+                            android:text="形势"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                     </LinearLayout>
-
-                    <TextView
+                                    <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="南方"
-                        android:textSize="13sp"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp"
                         android:textColor="@color/wuxing_fire"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp"/>
@@ -295,33 +329,33 @@
                             android:id="@+id/southZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="坐向：宜开门纳阳气，旺事业"
-                            android:textSize="13sp"
+                            android:text="方位 · 星【等级】"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/southShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="砂水：宜端庄秀丽，忌尖射冲煞"
-                            android:textSize="13sp"
+                            android:text="可作 ／ 忌"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/southLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="布局：宜建客厅、开门，忌阴暗潮湿"
-                            android:textSize="13sp"
+                            android:text="形势"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="西方"
-                        android:textSize="13sp"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp"
                         android:textColor="@color/wuxing_metal"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp"/>
@@ -335,33 +369,33 @@
                             android:id="@+id/westZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="坐向：宜纳气平和，利口才"
-                            android:textSize="13sp"
+                            android:text="方位 · 星【等级】"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/westShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="砂水：宜驯服柔顺，忌高大雄健"
-                            android:textSize="13sp"
+                            android:text="可作 ／ 忌"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/westLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="布局：宜建厨房储藏室，忌高大建筑"
-                            android:textSize="13sp"
+                            android:text="形势"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="北方"
-                        android:textSize="13sp"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp"
                         android:textColor="@color/wuxing_water"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp"/>
@@ -375,33 +409,33 @@
                             android:id="@+id/northZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="坐向：宜有水蓄财，忌开门纳气"
-                            android:textSize="13sp"
+                            android:text="方位 · 星【等级】"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/northShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="砂水：宜厚实稳重，忌空虚塌陷"
-                            android:textSize="13sp"
+                            android:text="可作 ／ 忌"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/northLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="布局：宜建水池，忌开门高大障碍"
-                            android:textSize="13sp"
+                            android:text="形势"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="东南"
-                        android:textSize="13sp"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp"
                         android:textColor="@color/wuxing_wood"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp"/>
@@ -415,33 +449,33 @@
                             android:id="@+id/southeastZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="坐向：宜开门纳气，旺文昌"
-                            android:textSize="13sp"
+                            android:text="方位 · 星【等级】"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/southeastShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="砂水：宜清秀高耸，忌堵塞压迫"
-                            android:textSize="13sp"
+                            android:text="可作 ／ 忌"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/southeastLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="布局：宜建书房办公，忌堵塞污秽"
-                            android:textSize="13sp"
+                            android:text="形势"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="西南"
-                        android:textSize="13sp"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp"
                         android:textColor="@color/wuxing_earth"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp"/>
@@ -455,33 +489,33 @@
                             android:id="@+id/southwestZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="坐向：宜纳气稳重，旺人丁"
-                            android:textSize="13sp"
+                            android:text="方位 · 星【等级】"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/southwestShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="砂水：宜稳重厚实，忌陡峭险峻"
-                            android:textSize="13sp"
+                            android:text="可作 ／ 忌"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/southwestLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="布局：宜建卧室储藏室，忌空旷尖角"
-                            android:textSize="13sp"
+                            android:text="形势"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="西北"
-                        android:textSize="13sp"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp"
                         android:textColor="@color/wuxing_metal"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp"/>
@@ -495,33 +529,33 @@
                             android:id="@+id/northwestZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="坐向：宜纳气尊贵，旺贵人"
-                            android:textSize="13sp"
+                            android:text="方位 · 星【等级】"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/northwestShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="砂水：宜高大雄伟，忌低洼潮湿"
-                            android:textSize="13sp"
+                            android:text="可作 ／ 忌"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/northwestLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="布局：宜建主卧书房，忌低洼潮湿"
-                            android:textSize="13sp"
+                            android:text="形势"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="东北"
-                        android:textSize="13sp"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp"
                         android:textColor="@color/wuxing_earth"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp"/>
@@ -534,26 +568,26 @@
                             android:id="@+id/northeastZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="坐向：宜开门纳气，旺贵人"
-                            android:textSize="13sp"
+                            android:text="方位 · 星【等级】"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/northeastShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="砂水：宜敦厚稳重，忌崩塌破碎"
-                            android:textSize="13sp"
+                            android:text="可作 ／ 忌"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                         <TextView
                             android:id="@+id/northeastLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="布局：宜建大门靠山，忌低洼道路直冲"
-                            android:textSize="13sp"
+                            android:text="形势"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp"/>
+                            android:lineSpacingExtra="4dp"/>
                     </LinearLayout>
                 </LinearLayout>
 
@@ -568,7 +602,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="山水形势"
-                        android:textSize="13sp"
+                        android:textSize="15sp"
                         android:textColor="@color/gold_light"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
@@ -584,9 +618,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="山水相依，藏风聚气。左青龙右白虎，前朱雀后玄武。山管人丁水管财，山环水绕富贵来。"
-                        android:textSize="13sp"
+                        android:textSize="14sp"
                         android:textColor="@color/text_primary"
-                        android:lineSpacingExtra="1dp" />
+                        android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -613,7 +647,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="阴宅风水"
-                            android:textSize="13sp"
+                            android:textSize="15sp"
                             android:textColor="@color/gold_light"
                             android:textStyle="bold"
                             android:letterSpacing="0.05"
@@ -635,9 +669,9 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="寻龙点穴，择吉而葬。龙真穴的，砂水环绕，明堂开阔，水口紧锁。"
-                            android:textSize="13sp"
+                            android:textSize="14sp"
                             android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="1dp" />
+                            android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -670,7 +704,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="八宅吉凶"
-                        android:textSize="13sp"
+                        android:textSize="15sp"
                         android:textColor="@color/gold_light"
                         android:layout_marginBottom="4dp"
                         android:textStyle="bold"
@@ -681,13 +715,21 @@
                         android:background="@drawable/gold_separator"
                         android:layout_marginBottom="6dp"/>
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="八宅：把房子按坐向分东四宅、西四宅，八方的吉凶由此定。"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:lineSpacingExtra="2dp"/>
                     <TextView
                         android:id="@+id/bazhaiDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="1dp"/>
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -702,7 +744,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="九星飞宫"
-                        android:textSize="13sp"
+                        android:textSize="15sp"
                         android:textColor="@color/gold_light"
                         android:layout_marginBottom="4dp"
                         android:textStyle="bold"
@@ -713,13 +755,21 @@
                         android:background="@drawable/gold_separator"
                         android:layout_marginBottom="6dp"/>
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="九星：从坐山起游年，飞到八方看出各方的本位星与吉凶。"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:lineSpacingExtra="2dp"/>
                     <TextView
                         android:id="@+id/jiuxingDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="1dp"/>
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -734,7 +784,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="八门遁法"
-                        android:textSize="13sp"
+                        android:textSize="15sp"
                         android:textColor="@color/gold_light"
                         android:layout_marginBottom="4dp"
                         android:textStyle="bold"
@@ -745,13 +795,21 @@
                         android:background="@drawable/gold_separator"
                         android:layout_marginBottom="6dp"/>
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="八门：休生开为吉门，死惊伤为凶门，杜景为平；下方给的是方位用法。"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:lineSpacingExtra="2dp"/>
                     <TextView
                         android:id="@+id/bamenDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="1dp"/>
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
             </LinearLayout>

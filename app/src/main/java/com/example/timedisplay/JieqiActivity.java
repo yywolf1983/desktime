@@ -145,8 +145,13 @@ public class JieqiActivity extends Activity {
                 cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH), index);
         jieqiDate.setText(date[0] + "年" + date[1] + "月" + date[2] + "日");
 
+        // 排版优化：从单一句改成分层——还剩几天、本节气走到第几天、本候还剩几天
         int days = JieqiData.calculateDaysToNextJieqi(cal);
-        daysToNext.setText("距离下一个节气还有 " + days + " 天");
+        int into = calculateDaysIntoJieqi(cal);
+        int hou = into / 5 + 1;
+        int houLeft = 5 - into % 5;
+        daysToNext.setText("距下一个节气 " + days + " 天　·　本节气第 " + (into + 1)
+                + " 天（第 " + hou + " 候）　·　本候还剩 " + houLeft + " 天");
     }
 
     private void clearTextViews(TextView... views) {

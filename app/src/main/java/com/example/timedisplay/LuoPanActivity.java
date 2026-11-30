@@ -58,6 +58,90 @@ public class LuoPanActivity extends android.app.Activity {
             "覆灯火", "覆灯火", "天河水", "天河水", "大驿土", "大驿土", "钗钏金", "钗钏金", "桑柘木", "桑柘木",
             "大溪水", "大溪水", "沙中土", "沙中土", "天上火", "天上火", "石榴木", "石榴木", "大海水", "大海水"
     };
+    // ==================== 八宅大游年（八方形势宜忌的唯一判定源） ====================
+    // 行序：坎 艮 震 巽 中 乾 兑 坤 离；列序：坎 艮 震 巽 乾 兑 坤 离
+    // 值：0伏位 1生气 2延年 3天医 4祸害 5六煞 6五鬼 7绝命
+    // 依大游年歌：乾六天五祸绝延生 / 坎五天生延绝祸六 / 艮六绝祸生延天五 / 震延生祸绝五天六
+    //             巽天五六祸生绝延 / 离六五绝延祸生天 / 坤天延绝生祸五六 / 兑生祸延绝六五天
+    private static final int[][] BAZHAI_FLYING = {
+        {0, 6, 3, 1, 5, 4, 7, 2},  // 坎宅
+        {6, 0, 5, 7, 3, 2, 1, 4},  // 艮宅
+        {3, 5, 0, 2, 6, 7, 4, 1},  // 震宅
+        {1, 7, 2, 0, 4, 5, 6, 3},  // 巽宅
+        {0, 0, 0, 0, 0, 0, 0, 0},  // 中宫：八宅不论
+        {5, 3, 6, 4, 0, 1, 2, 7},  // 乾宅
+        {4, 2, 7, 5, 1, 0, 3, 6},  // 兑宅
+        {7, 1, 4, 6, 2, 3, 0, 5},  // 坤宅
+        {2, 4, 1, 3, 7, 6, 5, 0}   // 离宅
+    };
+    private static final String[] BAGUA9 = {"坎", "艮", "震", "巽", "中", "乾", "兑", "坤", "离"};
+    private static final String[] BAGUA8 = {"坎", "艮", "震", "巽", "乾", "兑", "坤", "离"};
+
+    private static final String[] YOUNIAN_NAMES = {"伏位", "生气", "延年", "天医", "祸害", "六煞", "五鬼", "绝命"};
+    private static final String[] YOUNIAN_LEVEL = {"小吉", "大吉", "吉", "吉", "凶", "凶", "大凶", "大凶"};
+    // 八星宜忌（八宅法通行用法）
+    // 用途规则：卧室、大门、书房走吉方；灶、厕、储物走凶方（灶压凶方，火门朝吉方）
+    private static final String[] YOUNIAN_YI = {
+        "静室、书房、储物",            // 伏位
+        "主卧、大门、书房",            // 生气
+        "卧室、客厅、婚房",            // 延年
+        "卧室、书房、养病静养",        // 天医
+        "储物间、过道",                // 祸害
+        "厕所、过道",                  // 六煞
+        "厨房（灶坐凶方、火门朝吉）、储物、空置",  // 五鬼
+        "厕所、仓储、空置"             // 绝命
+    };
+    private static final String[] YOUNIAN_JI = {
+        "长期空置、动土、灶",          // 伏位
+        "厕所、长期空置、灶",          // 生气
+        "厕所、灶",                    // 延年
+        "厕所、重物压顶、灶",          // 天医
+        "主卧、大门",                  // 祸害
+        "主卧、婚房",                  // 六煞
+        "主卧、大门",                  // 五鬼
+        "主卧、大门"                   // 绝命
+    };
+    // ==================== 八方判定统一算法（v3）====================
+    // 八宫序号：顺时针自北 0..7（北 东北 东 东南 南 西南 西 西北），与盘面方位角一一对应
+    private static final String[] SECTOR_NAMES = {"北", "东北", "东", "东南", "南", "西南", "西", "西北"};
+    private static final String[] SECTOR_BAGUA = {"坎", "艮", "震", "巽", "离", "坤", "兑", "乾"};
+    private static final String[] SECTOR_WUXING = {"水", "土", "木", "木", "火", "土", "金", "金"};
+    private static final String[] SECTOR_PERSON = {"中男", "少男", "长男", "长女", "中女", "老母", "少女", "老父"};
+    // 布局区块按「东 南 西 北 东南 西南 西北 东北」排列：宫序 → 区块下标
+    private static final int[] SECTOR_TO_SLOT = {3, 7, 0, 4, 1, 5, 2, 6};
+    // 四灵由坐向派生：0 玄武（坐后） 1 青龙（左 90°） 2 朱雀（向前） 3 白虎（右 90°）
+    private static final String[] BEAST_ROLE = {"玄武", "青龙", "朱雀", "白虎"};
+    private static final String[] BEAST_SIDE = {"坐后", "左手", "向前", "右手"};
+    private static final String[] BEAST_YI = {
+        "宜高厚有靠、层层递升", "宜高耸苍翠、高于右手", "宜开阔平正、有水环抱", "宜低伏柔顺、低于左手"
+    };
+    private static final String[] BEAST_JI = {
+        "忌低洼空缺、背后见水", "忌破碎尖射、低陷塌落", "忌逼压近迫、直冲反弓", "忌高昂逼压、开口冲射"
+    };
+    private static final String[] BEAST_ZHU = {"主根基、人丁", "主贵人、文书", "主事业、名声", "主财运、女口"};
+
+    private int baguaIndex9(String bagua) {
+        for (int i = 0; i < BAGUA9.length; i++) {
+            if (BAGUA9[i].equals(bagua)) return i;
+        }
+        return -1;
+    }
+
+    private int baguaIndex8(String bagua) {
+        for (int i = 0; i < BAGUA8.length; i++) {
+            if (BAGUA8[i].equals(bagua)) return i;
+        }
+        return -1;
+    }
+
+    /** 宅卦 × 方位卦 → 游年星（0..7）；宅卦缺失或为中宫时返回 -1。 */
+    private int getYouNianStar(String zhaiBagua, String fangBagua) {
+        int zi = baguaIndex9(zhaiBagua);
+        int fi = baguaIndex8(fangBagua);
+        if (zi < 0 || zi == 4 || fi < 0) return -1;
+        return BAZHAI_FLYING[zi][fi];
+    }
+
     // 建除十二神（自月建之支起「建」，顺行十二神）
     private static final String[] JIANCHU_12 = {"建", "除", "满", "平", "定", "执", "破", "危", "成", "收", "开", "闭"};
     // 地支序号表
@@ -77,15 +161,16 @@ public class LuoPanActivity extends android.app.Activity {
 
     // 八宅吉凶方释义口诀
     private static final String BAZHAI_KOUJUE =
-            "八宅方位吉凶：<br/>"
-            + "• <font color='#3FA34D'><b>生气方</b></font>（最吉）：主丁财两旺，宜主卧、大门；<br/>"
-            + "• <font color='#3FA34D'><b>天医方</b></font>（次吉）：主祛病延年，宜体弱居住；<br/>"
-            + "• <font color='#3FA34D'><b>延年方</b></font>（次吉）：主婚姻美满、健康长寿，宜夫妻房；<br/>"
-            + "• <font color='#E6C46A'><b>伏位方</b></font>（平）：主平稳守成，宜静养读书；<br/>"
-            + "• <font color='#E0593B'><b>祸害方</b></font>（凶）：主口舌是非、胃病，宜作厕所；<br/>"
-            + "• <font color='#E0593B'><b>六煞方</b></font>（凶）：主感情纠纷、失眠，宜作储物间；<br/>"
-            + "• <font color='#E0593B'><b>五鬼方</b></font>（凶）：主官非破财、火灾，宜作厨房；<br/>"
-            + "• <font color='#E0593B'><b>绝命方</b></font>（大凶）：主伤残、绝嗣，宜作厕所仓库。<br/><br/>";
+            "<font color='#7C8C9C'>用法：先看自家大门朝哪一方，再对下表——吉方做主卧、大门，凶方做厕所、储物间这类不常待的地方；不必逐条背。</font><br/>"
+            + "八宅方位吉凶：<br/>"
+            + "• <font color='#3FA34D'><b>生气方</b></font>（大吉）：主丁财两旺，宜主卧、大门；<br/>"
+            + "• <font color='#3FA34D'><b>天医方</b></font>（吉）：主祛病延年，宜卧室、静养；<br/>"
+            + "• <font color='#3FA34D'><b>延年方</b></font>（吉）：主婚姻和睦，宜卧室、客厅、婚房；<br/>"
+            + "• <font color='#9DBB7D'><b>伏位方</b></font>（小吉）：主平稳守成，宜静室、书房、储物；<br/>"
+            + "• <font color='#E0593B'><b>祸害方</b></font>（凶）：主口舌小病，宜储物间、过道；<br/>"
+            + "• <font color='#E0593B'><b>六煞方</b></font>（凶）：主感情是非，宜厕所、过道；<br/>"
+            + "• <font color='#E0593B'><b>五鬼方</b></font>（大凶）：主官非火险，宜厨房（灶坐凶方、火门朝吉）；<br/>"
+            + "• <font color='#E0593B'><b>绝命方</b></font>（大凶）：主伤损破财，宜厕所、仓储、空置。<br/><br/>";
 
     // 九星吉凶口诀
     private static final String JIUXING_KOUJUE =
@@ -238,10 +323,10 @@ public class LuoPanActivity extends android.app.Activity {
         // 纳音依六十甲子（随日柱），神煞依建除十二神（随月建与日支），均非按坐山固定
         if (nayinInfo != null) nayinInfo.setText("纳音: " + getDayNayin());
         if (shenshaInfo != null) shenshaInfo.setText("神煞: " + getJianChuShen());
-        if (jixiongInfo != null) jixiongInfo.setText("吉凶: " + getJiXiong(mountain, wuxing));
+        if (jixiongInfo != null) jixiongInfo.setText("旺衰: " + getWangShuai(mountain, wuxing));
         if (diguiInfo != null) diguiInfo.setText("归藏: " + getGuiZang(wuxing));
 
-        updateBafangInfo(mountain, chaoXiang, wuxing, bagua);
+        updateBafangInfo(mountain, chaoXiang, wuxing, bagua, baguaDirIndex);
 
         setupBazhaiNinePalace(bagua, normalizedAzimuth);
         setupJiuxingNinePalace(bagua, normalizedAzimuth);
@@ -259,78 +344,14 @@ public class LuoPanActivity extends android.app.Activity {
         }
     }
 
-    private void updateBafangInfo(String mountain, String chaoXiang, String wuxing, String bagua) {
-        String[] directions = {"东方", "南方", "西方", "北方", "东南", "西南", "西北", "东北"};
-        String[] baguas = {"震", "离", "兑", "坎", "巽", "坤", "乾", "艮"};
-        String[] wuxings = {"木", "火", "金", "水", "木", "土", "金", "土"};
-        String[] beasts = {"青龙", "朱雀", "白虎", "玄武", "青龙", "白虎", "玄武", "青龙"};
-        
-        String[][] shuiShaJiInfo = {
-            {"青龙高耸，主文昌贵人，峰秀出文人", "东方木宜挺拔，长子出息"},
-            {"朱雀翔舞，主名声事业，明堂纳祥", "南方火宜秀丽，中女有为"},
-            {"白虎驯服，主财源家安，山柔聚财", "西方金宜低伏，少女有福"},
-            {"玄武厚重，主根基子孙，山环水绕", "北方水宜厚实，晚运亨通"},
-            {"巽峰高耸，主文星贵人，溪婉财广", "东南木宜秀丽，长女聪慧"},
-            {"坤砂端方，主家和人丁，山圆土厚", "西南土宜平坦，老母康健"},
-            {"乾峰巍峨，主权威事业，山环水抱", "西北金宜雄伟，老父康健"},
-            {"艮砂敦厚，主家安子孙，靠山稳固", "东北土宜厚实，少男健壮"}
-        };
-        
-        String[][] shuiShaXiongInfo = {
-            {"青龙破碎，主官非家败，尖射损丁", "东方忌破碎，尖角主官非"},
-            {"朱雀阴暗，主疾病横祸，尖射血光", "南方忌冲射，阴暗主心病"},
-            {"白虎昂头，主争斗凶灾，杀气重", "西方忌高昂，直冲损丁财"},
-            {"玄武空缺，主破财根摇，水泄家败", "北方忌空缺，低洼主肾病"},
-            {"巽位堵塞，主困顿病灾，污秽招疫", "东南忌堵塞，文运暗"},
-            {"坤砂陡峭，主灾祸母殃，势斜根危", "西南忌陡峭，主脾胃病"},
-            {"乾位低洼，主财散贵离，破碎招灾", "西北忌低洼，主肺疾"},
-            {"艮砂崩塌，主横祸丁伤，直冲犯煞", "东北忌崩塌，主手足疾"}
-        };
-        
-        String[][] shuiShaPingInfo = {
-            {"山势平缓，主家道平顺，草木茂盛", "东方木气平和，安稳度日"},
-            {"明堂开阔，主身心安康，阳光柔和无灾", "南方火气平和，知足常乐"},
-            {"白虎伏卧，主家宅安宁，地势平坦", "西方金气平和，和气生财"},
-            {"玄武平缓，主根基稳健，靠山适中", "北方水气平和，细水长流"},
-            {"巽位舒展，主文运平稳，通风明亮", "东南木气平和，稳步兴旺"},
-            {"坤砂圆润，主福寿安康，地势平坦", "西南土气平和，家和万事兴"},
-            {"乾位平正，主贵人相助，山水平财亨", "西北金气平和，稳中有进"},
-            {"艮砂厚实，主家宅稳固，山势平缓", "东北土气平和，根深叶茂"}
-        };
-        
-        String[][] layoutJiInfo = {
-            {"宜开正门、书房、花木", "朝东利学业事业"},
-            {"宜开南门、客厅、明堂", "朝南利名声远播"},
-            {"宜设厨仓、修路", "西宜静利财运"},
-            {"宜水池、花园、靠山", "北有靠利晚年"},
-            {"宜侧门、书房、花木", "巽文昌利贵人"},
-            {"宜主卧、储藏、平台", "坤主母利长寿"},
-            {"宜主位、书房、高台", "乾天贵利官运"},
-            {"宜大门、祠堂、厚墙", "艮子孙利兴旺"}
-        };
-        
-        String[][] layoutXiongInfo = {
-            {"忌凶门、厕、杂物", "东开门长子灾"},
-            {"忌阴暗、厨、污水", "南阴暗主心病"},
-            {"忌高物挡、厕、喧声", "西挡气主肺病"},
-            {"忌开门泄、楼挡、低洼", "北开门财气泄"},
-            {"忌堵、杂物、污秽", "巽堵塞文运暗"},
-            {"忌空旷无靠、厕、尖角", "坤虚空老母病"},
-            {"忌低洼潮、厨、破碎", "乾低洼老父病"},
-            {"忌道冲、厕、崩塌", "艮冲射少男伤"}
-        };
-        
-        String[][] layoutPingInfo = {
-            {"宜建杂物间，整洁通风", "东方平位宜静"},
-            {"宜建储藏室，通风干燥", "南方平位宜守"},
-            {"宜建厨房或储物，干净卫生", "西方平位宜和"},
-            {"宜建花园绿地，湿润有生机", "北方平位宜缓"},
-            {"宜设书房办公，通风明亮", "东南平位宜学"},
-            {"宜设卧室储藏，舒适安稳", "西南平位宜养"},
-            {"宜设书房储物，整洁有序", "西北平位宜思"},
-            {"宜建花园绿地，生机盎然", "东北平位宜实"}
-        };
-
+    /**
+     * 八方形势宜忌（统一算法 v3）——两层各管一段，互不改写：
+     * 理气层：宅卦（＝坐山卦）× 方位卦 定游年星，星定吉凶与「这一方拿来做什么」；
+     * 形法层：四灵随坐向派生（玄武在坐后、朱雀在向首、青龙在左手 90°、白虎在右手 90°），
+     *         四隅为旁位，按坐山五行与该方五行生克定形势，只说「这一方外面该是什么样」。
+     * 吉凶只由理气层给出，形法不参与打分，故不会出现「吉方忌灶、凶方也忌灶」这类自相矛盾。
+     */
+    private void updateBafangInfo(String mountain, String chaoXiang, String wuxing, String bagua, int seatSector) {
         TextView[] zhaoxiangViews = {eastZhaoxiang, southZhaoxiang, westZhaoxiang, northZhaoxiang,
             southeastZhaoxiang, southwestZhaoxiang, northwestZhaoxiang, northeastZhaoxiang};
         TextView[] shuishaViews = {eastShuisha, southShuisha, westShuisha, northShuisha,
@@ -338,51 +359,73 @@ public class LuoPanActivity extends android.app.Activity {
         TextView[] layoutViews = {eastLayout, southLayout, westLayout, northLayout,
             southeastLayout, southwestLayout, northwestLayout, northeastLayout};
 
-        for (int i = 0; i < 8; i++) {
-            String direction = directions[i];
-            String bfBagua = baguas[i];
-            String bfWuxing = wuxings[i];
-            String beast = beasts[i];
-            String relation = getDirectionRelation(mountain, chaoXiang, direction);
+        for (int sector = 0; sector < 8; sector++) {
+            int slot = SECTOR_TO_SLOT[sector];
+            int star = getYouNianStar(bagua, SECTOR_BAGUA[sector]);
+            if (star < 0) continue;
 
-            String wuxingRelation = getWuxingRelation(wuxing, bfWuxing);
-            String jiXiong = getLuckFromWuxingRelation(wuxingRelation);
-            String luckColor = jiXiong.equals("吉") ? "#3FA34D" : jiXiong.equals("凶") ? "#E0593B" : "#E6C46A";
+            String level = YOUNIAN_LEVEL[star];
+            String luckColor = level.equals("大吉") || level.equals("吉") ? "#3FA34D"
+                             : level.equals("小吉") ? "#9DBB7D"
+                             : level.equals("大凶") ? "#E0593B" : "#F3BA66";
+            String dirName = SECTOR_NAMES[sector] + "方";
 
-            String zhaoxiangDetail = getZhaoxiangDetail(bfBagua, bfWuxing, beast, jiXiong);
-            String zuoXiangDetail = getZuoXiangDetail(direction, mountain, chaoXiang, relation);
-
-            if (zhaoxiangViews[i] != null) {
-                String zhaoxiangHtml = "<b>格局：</b>" + bfBagua + "卦·" + bfWuxing + "·" + beast +
-                    " " + relation + wuxingRelation +
-                    "<font color='" + luckColor + "'>【" + jiXiong + "】</font>" +
-                    "<br/><font color='#7C8C9C'>　" + zhaoxiangDetail + "</font>" +
-                    "<br/><b>坐向：</b>" + zuoXiangDetail;
-                zhaoxiangViews[i].setText(Html.fromHtml(zhaoxiangHtml));
+            if (zhaoxiangViews[slot] != null) {
+                zhaoxiangViews[slot].setText(Html.fromHtml("<b>" + dirName + " · " + YOUNIAN_NAMES[star] + "</b>"
+                    + "<font color='" + luckColor + "'>【" + level + "】</font>"
+                    + "<font color='#7C8C9C'>　" + SECTOR_BAGUA[sector] + "卦" + SECTOR_WUXING[sector]
+                    + "·" + SECTOR_PERSON[sector] + "</font>"));
             }
-            if (shuishaViews[i] != null) {
-                String[] currentShuiSha = jiXiong.equals("吉") ? shuiShaJiInfo[i] :
-                                         jiXiong.equals("凶") ? shuiShaXiongInfo[i] : shuiShaPingInfo[i];
-                String shuishaHtml = "<b>砂水：</b>" + currentShuiSha[0] +
-                    "<br/><font color='#7C8C9C'>　" + currentShuiSha[1] + "</font>";
-                shuishaViews[i].setText(Html.fromHtml(shuishaHtml));
+            if (shuishaViews[slot] != null) {
+                shuishaViews[slot].setText(Html.fromHtml("<b>可作</b> " + YOUNIAN_YI[star]
+                    + "　<b>忌</b> " + YOUNIAN_JI[star]));
             }
-            if (layoutViews[i] != null) {
-                String[] currentLayout = jiXiong.equals("吉") ? layoutJiInfo[i] :
-                                         jiXiong.equals("凶") ? layoutXiongInfo[i] : layoutPingInfo[i];
-                String layoutHtml = "<b>布局：</b>" + currentLayout[0] +
-                    "<br/><font color='#7C8C9C'>　" + currentLayout[1] + "</font>";
-                layoutViews[i].setText(Html.fromHtml(layoutHtml));
+            if (layoutViews[slot] != null) {
+                layoutViews[slot].setText(Html.fromHtml("<font color='#7C8C9C'>形势 "
+                    + getFormAdvice(seatSector, sector, wuxing) + "</font>"));
             }
         }
     }
-    
-    private String getLuckFromWuxingRelation(String relation) {
-        if (relation.equals("【比和】") || relation.equals("【生我】")) return "吉";
-        if (relation.equals("【我生】") || relation.equals("【我克】")) return "平";
-        if (relation.equals("【克我】")) return "凶";
-        return "平";
+
+    /** 二十四山 → 八宫序号（0..7，顺时针自北）。 */
+    private int sectorOfMountain(String mountain) {
+        for (int i = 0; i < mountainNames.length; i++) {
+            if (mountainNames[i].equals(mountain)) {
+                return (int) ((i * 15 + 22.5f) / 45) % 8;
+            }
+        }
+        return 0;
     }
+
+    /** 某宫相对坐山属哪一灵：0 玄武 1 青龙 2 朱雀 3 白虎；四隅为旁位，返回 -1。 */
+    private int beastRoleOf(int seatSector, int sector) {
+        int d = ((sector - seatSector) % 8 + 8) % 8;
+        if (d == 0) return 0;
+        if (d == 2) return 1;
+        if (d == 4) return 2;
+        if (d == 6) return 3;
+        return -1;
+    }
+
+    /** 形法：这一方外部该是什么样。四灵按位论，四隅按坐山五行与方位五行生克论。 */
+    private String getFormAdvice(int seatSector, int sector, String seatWuxing) {
+        int role = beastRoleOf(seatSector, sector);
+        String dir = SECTOR_NAMES[sector] + "方";
+        if (role >= 0) {
+            return BEAST_ROLE[role] + "（" + dir + "·" + BEAST_SIDE[role] + "）：" + BEAST_YI[role]
+                 + "，" + BEAST_JI[role];
+        }
+        String rel = getWuxingRelation(seatWuxing, SECTOR_WUXING[sector]);
+        if (rel.equals("【生我】") || rel.equals("【比和】")) {
+            return "旁位（" + dir + "）：宜丰满整齐，忌空缺破碎";
+        }
+        if (rel.equals("【克我】")) {
+            return "旁位（" + dir + "）：宜低平通透，忌高耸压逼";
+        }
+        return "旁位（" + dir + "）：宜平整不逼，忌堆高闭塞";
+    }
+    
+
 
     /**
      * 五行生克关系（以 mainWuxing 为「我」）
@@ -423,62 +466,7 @@ public class LuoPanActivity extends android.app.Activity {
         return directions[index];
     }
 
-    
-    
-    private String getZhaoxiangDetail(String bagua, String wuxing, String beast, String jiXiong) {
-        switch (bagua) {
-            case "震":
-                return "震卦·木·青龙，主长男，主动，利进取";
-            case "离":
-                return "离卦·火·朱雀，主中女，主明，利文采";
-            case "兑":
-                return "兑卦·金·白虎，主少女，主悦，利辞令";
-            case "坎":
-                return "坎卦·水·玄武，主中男，主险，利智虑";
-            case "巽":
-                return "巽卦·木·青龙辅，主长女，主入，利学业贵人";
-            case "坤":
-                return "坤卦·土·白虎辅，主老母，主顺，利含弘";
-            case "乾":
-                return "乾卦·金·玄武辅，主老父，主健，利威权";
-            case "艮":
-                return "艮卦·土·青龙辅，主少男，主止，利安固";
-            default:
-                return "";
-        }
-    }
 
-    private String getZuoXiangDetail(String direction, String mountain, String chaoXiang, String relation) {
-        String mountainDirection = getMountainDirection(mountain);
-        String chaoXiangDirection = getChaoXiangDirection(chaoXiang);
-        if (mountainDirection.equals(direction)) {
-            return "坐山" + mountain + "：宜有倚托，主根基固、得贵人";
-        } else if (chaoXiangDirection.equals(direction)) {
-            return "朝向" + chaoXiang + "：宜开阔临水，主财源茂、前程朗";
-        } else if (relation.equals("为青龙方")) {
-            return "青龙位：宜轩昂，主长男兴、贵人来";
-        } else if (relation.equals("为白虎方")) {
-            return "白虎位：宜低伏，主少女安、财运稳";
-        }
-        return "辅弼位：宜平正，主佐助有方、福禄绵长";
-    }
-
-    private String getDirectionRelation(String mountain, String chaoXiang, String direction) {
-        String mountainDirection = getMountainDirection(mountain);
-        String chaoXiangDirection = getChaoXiangDirection(chaoXiang);
-        
-        if (mountainDirection.equals(direction)) {
-            return "为坐山";
-        } else if (chaoXiangDirection.equals(direction)) {
-            return "为朝向";
-        } else if (isLeftSide(mountainDirection, direction)) {
-            return "为青龙方";
-        } else if (isRightSide(mountainDirection, direction)) {
-            return "为白虎方";
-        }
-        return "为辅弼方";
-    }
-    
     private String getMountainDirection(String mountain) {
         String[] mountains = {"子", "癸", "丑", "艮", "寅", "甲", "卯", "乙", "辰", "巽", "巳", "丙", "午", "丁", "未", "坤", "申", "庚", "酉", "辛", "戌", "乾", "亥", "壬"};
         String[] directions = {"北方", "北方", "东北", "东北", "东方", "东方", "东方", "东方", "东南", "东南", "南方", "南方", "南方", "南方", "西南", "西南", "西方", "西方", "西方", "西方", "西北", "西北", "西北", "北方"};
@@ -572,6 +560,14 @@ public class LuoPanActivity extends android.app.Activity {
         return JIANCHU_12[idx];
     }
 
+    /** 旺衰：坐山五行与月令五行的生克，得令/平/失令。与八方吉凶（游年）分开。 */
+    private String getWangShuai(String mountain, String wuxing) {
+        String rel = getWuxingRelation(wuxing, currentMonthWuxing);
+        if (rel.equals("【比和】") || rel.equals("【生我】")) return "得令";
+        if (rel.equals("【克我】")) return "失令";
+        return "平";
+    }
+
     private String getJiXiong(String mountain, String wuxing) {
         // 以坐山五行与当前月令（节气）五行生克判定旺衰：得令生扶为吉，失令受克为凶，其余为平
         // 我 = 坐山，客 = 月令：生我=月令生坐山(得生扶)；我生=坐山泄于月令
@@ -628,20 +624,11 @@ public class LuoPanActivity extends android.app.Activity {
         // 值含义同 bazhaiNames：0伏位 1生气 2延年 3天医 4祸害 5六煞 6五鬼 7绝命
         // 依大游年歌：坎五天生延绝祸六 / 艮六绝祸生延天五 / 震延生祸绝五天六 / 巽天五六祸生绝延
         //             离六五绝延祸生天 / 坤天延绝生祸五六 / 兑生祸延绝六五天 / 乾六天五祸绝延生
-        int[][] bazhaiFlying = {
-            {0,6,3,1,5,4,7,2},  // 坎宅：坎伏 艮五鬼 震天医 巽生气 乾六煞 兑祸害 坤绝命 离延年
-            {6,0,5,7,3,2,1,4},  // 艮宅：坎五鬼 艮伏 震六煞 巽绝命 乾天医 兑延年 坤生气 离祸害
-            {3,5,0,2,6,7,4,1},  // 震宅：坎天医 艮六煞 震伏 巽延年 乾五鬼 兑绝命 坤祸害 离生气
-            {1,7,2,0,4,5,6,3},  // 巽宅：坎生气 艮绝命 震延年 巽伏 乾祸害 兑六煞 坤五鬼 离天医
-            {0,0,0,0,0,0,0,0},  // 中宫：八宅不论中宫，占位
-            {5,3,6,4,0,1,2,7},  // 乾宅：坎六煞 艮天医 震五鬼 巽祸害 乾伏 兑生气 坤延年 离绝命
-            {4,2,7,5,1,0,3,6},  // 兑宅：坎祸害 艮延年 震绝命 巽六煞 乾生气 兑伏 坤天医 离五鬼
-            {7,1,4,6,2,3,0,5},  // 坤宅：坎绝命 艮生气 震祸害 巽五鬼 乾延年 兑天医 坤伏 离六煞
-            {2,4,1,3,7,6,5,0}   // 离宅：坎延年 艮祸害 震生气 巽天医 乾绝命 兑五鬼 坤六煞 离伏
-        };
+        int[][] bazhaiFlying = BAZHAI_FLYING;
         
-        String[] bazhaiNames = {"伏位", "生气", "延年", "天医", "祸害", "六煞", "五鬼", "绝命"};
-        String[] bazhaiLuck = {"平", "吉", "吉", "吉", "凶", "凶", "凶", "凶"};
+        // 等级与八方判定共用同一张表，避免同一颗星在两处标出不同档位
+        String[] bazhaiNames = YOUNIAN_NAMES;
+        String[] bazhaiLuck = YOUNIAN_LEVEL;
         String[] bazhaiMeaning = {
             "平守敦安，宜静不宜动",
             "丁财俱旺，生气方隆",
@@ -664,8 +651,8 @@ public class LuoPanActivity extends android.app.Activity {
                 int dirIndex = i;
                 if (dirIndex >= 4) dirIndex++;
 
-                String luckColor = bazhaiLuck[starIndex].equals("吉") ? "#3FA34D" :
-                                   bazhaiLuck[starIndex].equals("凶") ? "#E0593B" : "#E6C46A";
+                String luckColor = bazhaiLuck[starIndex].equals("大吉") || bazhaiLuck[starIndex].equals("吉") ? "#3FA34D"
+                                 : bazhaiLuck[starIndex].equals("小吉") ? "#9DBB7D" : "#E0593B";
                 sb.append(bazhaiNames[starIndex]);
                 sb.append("<font color='").append(luckColor).append("'>【").append(bazhaiLuck[starIndex]).append("】</font>");
                 sb.append(directions[dirIndex]).append("·").append(baguaList[dirIndex]).append("卦·").append(wuxingList[dirIndex]);
@@ -692,7 +679,7 @@ public class LuoPanActivity extends android.app.Activity {
         sb.append("「").append(bagua).append("」宅属<b>").append(group).append("</b>（")
           .append(groupGua).append("），同组卦气相通、游年顺飞而定八方吉凶。<br/><br/>");
         sb.append(BAZHAI_KOUJUE);
-        sb.append("<br/><font color='#D6BE86'>要诀：</font>吉方布寝堂门户，凶方布溷湢储畜，趋吉而避凶。");
+        sb.append("<br/><font color='#D6BE86'>要诀：</font>吉方放床与门，凶方放厕所、储物间。");
 
         return sb.toString();
     }
@@ -908,18 +895,18 @@ public class LuoPanActivity extends android.app.Activity {
     private String getShanshuiFengshui(String mountain, String chaoXiang, String wuxing, String bagua) {
         StringBuilder sb = new StringBuilder();
 
-        sb.append("<b>山水格局：").append(mountain).append("山").append(chaoXiang).append("向</b><br/>");
-        sb.append("<font color='#7C8C9C'>山管人丁水管财，山环水抱富贵来</font><br/><br/>");
+        sb.append("<b>这一局的山与水：").append(mountain).append("山、").append(chaoXiang).append("向</b><br/>");
+        sb.append("<font color='#7C8C9C'>读法：先看背靠（山）稳不稳，再看前方（水）收不收。山管人丁、水管财，两头都占才叫藏风聚气。</font><br/><br/>");
 
         // 四兽格局总览
         sb.append("<b>【四兽总览】</b><br/>");
-        sb.append(getFourBeastsDetail(mountain, wuxing, false));
+        sb.append(getFourBeastsDetail(mountain));
         sb.append("<br/>");
 
         // 水法详解
         sb.append("<b>【水法】</b><br/>");
         sb.append("<font color='#3FA34D'>吉水</font>：环抱·九曲·朝海　<font color='#E0593B'>凶水</font>：直冲·反弓·割脚<br/>");
-        sb.append("水口：").append(getShuikouDirection(mountain)).append("方宜关拦　来水：").append(getLaishuiDirection(mountain)).append("方宜开阔<br/>");
+        sb.append("水口：").append(getShuikouDirection(mountain)).append("宜关拦　来水：").append(getLaishuiDirection(mountain)).append("宜开阔<br/>");
 
         // 坐山向水吉凶
         sb.append("<br/><b>【坐山向水】</b><br/>");
@@ -928,66 +915,26 @@ public class LuoPanActivity extends android.app.Activity {
         return sb.toString();
     }
 
-    private String getFourBeastsDetail(String mountain, String wuxing, boolean forYinzhai) {
+    /**
+     * 四兽格局：方位由坐向派生，不再按固定罗盘方位套四灵。
+     * 玄武居坐后、朱雀居向首、青龙居左手 90°、白虎居右手 90°；四隅不属四灵，此处不列。
+     */
+    private String getFourBeastsDetail(String mountain) {
+        int seat = sectorOfMountain(mountain);
         StringBuilder sb = new StringBuilder();
-
-        String[] beastNames = {"青龙（左）", "朱雀（前）", "白虎（右）", "玄武（后）"};
-        String[] beastWuxings = {"木", "火", "金", "水"};
-        String[] yangzhaiJi = {
-            "高耸端丽，主贵人提携",
-            "开阔朗明，主声名远播",
-            "低伏驯顺，主财源广进",
-            "厚实凝重，主根基深厚"
-        };
-        String[] yangzhaiXiong = {
-            "低陷破碎，主小人暗算",
-            "阴暗壅塞，主口舌是非",
-            "高亢雄肆，主争斗凶灾",
-            "空虚坍陷，主根基动摇"
-        };
-        String[] yinzhaiJi = {
-            "宜高耸环抱，主出文贵",
-            "宜端正方阔，主有声望",
-            "宜低伏驯顺，主多财富",
-            "宜厚重稳固，主多福寿"
-        };
-        String[] yinzhaiXiong = {
-            "忌高昂反背，主争斗官非",
-            "忌尖射逼压，主口舌是非",
-            "忌雄健昂头，主凶灾败财",
-            "忌空缺坍陷，主根基动摇"
-        };
-
-        for (int i = 0; i < 4; i++) {
-            String relation = getWuxingRelation(wuxing, beastWuxings[i]);
-            String jiXiong = getLuckFromWuxingRelation(relation);
-            String color = jiXiong.equals("吉") ? "#3FA34D" : jiXiong.equals("凶") ? "#E0593B" : "#E6C46A";
-            sb.append("　<font color='").append(color).append("'>【").append(jiXiong).append("】</font>");
-            sb.append(beastNames[i]).append("：");
-            if (forYinzhai) {
-                sb.append(jiXiong.equals("凶") ? yinzhaiXiong[i] : yinzhaiJi[i]);
-            } else {
-                sb.append(jiXiong.equals("凶") ? yangzhaiXiong[i] : yangzhaiJi[i]);
-            }
-            sb.append("<br/>");
+        for (int role = 0; role < 4; role++) {
+            int sector = (seat + role * 2) % 8;
+            sb.append("　<b>").append(BEAST_ROLE[role]).append(" · ").append(SECTOR_NAMES[sector])
+              .append("方（").append(BEAST_SIDE[role]).append("）</b>：")
+              .append("<font color='#3FA34D'>").append(BEAST_YI[role]).append("</font>，")
+              .append("<font color='#E0593B'>").append(BEAST_JI[role]).append("</font><br/>");
         }
-
         return sb.toString();
     }
 
+    /** 来水（天门）：在青龙方，即左手侧进水，宜开阔。 */
     private String getLaishuiDirection(String mountain) {
-        String[] laishuiMap = {
-            "西北", "西北", "西南", "西南", "东南", "东南",
-            "东方", "东方", "南方", "南方", "北方", "北方",
-            "东南", "东南", "东北", "东北", "西南", "西南",
-            "西北", "西北", "东北", "东北", "东方", "东方"
-        };
-        for (int i = 0; i < mountainNames.length; i++) {
-            if (mountainNames[i].equals(mountain)) {
-                return laishuiMap[i];
-            }
-        }
-        return "东南";
+        return SECTOR_NAMES[(sectorOfMountain(mountain) + 2) % 8] + "方";
     }
 
     private String getShanShuiJiXiong(String mountain, String chaoXiang, String wuxing) {
@@ -996,8 +943,9 @@ public class LuoPanActivity extends android.app.Activity {
         String chaoXiangDir = getChaoXiangDirection(chaoXiang);
 
         sb.append("坐").append(mountain).append("向").append(chaoXiang).append("，背山面水乃上格。<br/>");
-        sb.append("　坐山宜有崇冈，玄武垂头则人丁旺<br/>");
-        sb.append("　朝向宜有流水，朱雀翔舞则财源广<br/>");
+        int seat = sectorOfMountain(mountain);
+        sb.append("　坐后").append(SECTOR_NAMES[seat]).append("方（玄武）宜有崇冈，垂头则人丁旺<br/>");
+        sb.append("　向首").append(SECTOR_NAMES[(seat + 4) % 8]).append("方（朱雀）宜有流水，翔舞则财源广<br/>");
 
         // 判断山水格局类型
         String pattern = getShanshuiPattern(mountain, wuxing);
@@ -1031,26 +979,16 @@ public class LuoPanActivity extends android.app.Activity {
         }
     }
     
+    /** 水口（地户）：在白虎方，即右手侧出水，宜有关拦。 */
     private String getShuikouDirection(String mountain) {
-        String[] shuikouMap = {
-            "东南", "东南", "东北", "东北", "西南", "西南", 
-            "西方", "西方", "北方", "北方", "东方", "东方",
-            "西北", "西北", "南方", "南方", "东北", "东北",
-            "东南", "东南", "西南", "西南", "西方", "西方"
-        };
-        for (int i = 0; i < mountainNames.length; i++) {
-            if (mountainNames[i].equals(mountain)) {
-                return shuikouMap[i];
-            }
-        }
-        return "东南";
+        return SECTOR_NAMES[(sectorOfMountain(mountain) + 6) % 8] + "方";
     }
     
     private String getYinzhaiFengshui(String mountain, String chaoXiang, String wuxing, String bagua) {
         StringBuilder sb = new StringBuilder();
 
-        sb.append("<b>寻龙点穴，龙穴砂水向五吉</b><br/>");
-        sb.append("<font color='#7C8C9C'>阴宅重藏风聚气，先人安则后代宁</font><br/><br/>");
+        sb.append("<b>阴宅：看龙、穴、砂、水、向五件事</b><br/>");
+        sb.append("<font color='#7C8C9C'>用不上就别看这块。真要选地，先确认这五件是否齐全，再谈吉凶。</font><br/><br/>");
 
         // 龙穴砂水向 五要素
         sb.append("<b>【地理五诀】</b><br/>");
@@ -1077,7 +1015,7 @@ public class LuoPanActivity extends android.app.Activity {
 
         // 砂水环抱（扩充，随坐山变化）
         sb.append("<b>【砂水环抱】</b><br/>");
-        sb.append(getFourBeastsDetail(mountain, wuxing, true));
+        sb.append(getFourBeastsDetail(mountain));
         sb.append("<br/>");
 
         // 水口详解
@@ -1085,7 +1023,7 @@ public class LuoPanActivity extends android.app.Activity {
         sb.append("水口者，财库之门户也。<br/>");
         sb.append("<font color='#3FA34D'>【吉】</font>紧锁有关拦，财气不散<br/>");
         sb.append("<font color='#E0593B'>【凶】</font>直泄无遮拦，财去人散<br/>");
-        sb.append("　水口方位：").append(getShuikouDirection(mountain)).append("方，宜有山峦洲渚以关拦<br/>");
+        sb.append("　水口方位：").append(getShuikouDirection(mountain)).append("，宜有山峦洲渚以关拦<br/>");
         sb.append("　天门开：来水之方宜开阔，水有源则财用不竭<br/>");
         sb.append("　地户闭：去水之方宜紧闭，水有拦则财常聚<br/><br/>");
 
@@ -1098,7 +1036,7 @@ public class LuoPanActivity extends android.app.Activity {
         sb.append("<b>【").append(mountain).append("山").append(chaoXiang).append("向】</b><br/>");
         sb.append(getYinzhaiSpecificAdvice(mountain));
         sb.append("<br/>");
-        sb.append("　来龙方位：").append(getLaiLongDirection(mountain)).append("方来龙为上，山势宜起伏有力<br/>");
+        sb.append("　来龙方位：").append(getLaiLongDirection(mountain)).append("来龙为上，山势宜起伏有力<br/>");
         sb.append("　格局评定：").append(getYinzhaiPattern(mountain, wuxing)).append("<br/>");
 
         return sb.toString();
@@ -1131,18 +1069,9 @@ public class LuoPanActivity extends android.app.Activity {
         return sb.toString();
     }
 
+    /** 来龙：自坐后（玄武方）来，其左右两侧为辅。 */
     private String getLaiLongDirection(String mountain) {
-        String[] lailongMap = {
-            "西北", "正北", "西北", "正北", "东北", "正东", "东北", "正东",
-            "东南", "正南", "东南", "正南", "正南", "正南", "西南", "西南",
-            "正西", "正西", "正西", "西北", "西北", "西北", "正北", "东北"
-        };
-        for (int i = 0; i < mountainNames.length; i++) {
-            if (mountainNames[i].equals(mountain)) {
-                return lailongMap[i];
-            }
-        }
-        return "西北";
+        return SECTOR_NAMES[sectorOfMountain(mountain)] + "方";
     }
 
     private String getYinzhaiPattern(String mountain, String wuxing) {
@@ -1170,40 +1099,26 @@ public class LuoPanActivity extends android.app.Activity {
         }
     }
     
+    /**
+     * 二十四向阴宅选址要点：由坐向派生，不再逐山硬编。
+     * 坐后玄武宜高厚、向首朱雀宜开阔、左手青龙宜高、右手白虎宜低，出水口落右手方。
+     */
     private String getYinzhaiSpecificAdvice(String mountain) {
-        String[] advice = {
-            "子山午向：宜选北方有山玄武厚实，南方有水朱雀开阔之地。山势宜从西北方来龙，东南方出水为吉。",
-            "癸山丁向：宜选东北方有山，西南方有水之地。山势宜从北方来龙，东南方出水为佳。",
-            "丑山未向：宜选东北方有山守护，南方有水开阔之地。山势宜从西北方来龙，西南方出水为吉。",
-            "艮山坤向：宜选东北方有高大山峰，西南方有水旺财之地。山势宜从东北方来龙，南方出水为佳。",
-            "寅山申向：宜选东方有山青龙高耸，西方有水白虎驯服之地。山势宜从东北方来龙，南方出水为吉。",
-            "甲山庚向：宜选东方有山，北方有水之地。山势宜从东方来龙，西方出水为佳。",
-            "卯山酉向：宜选东方有山青龙高耸，西方有水朱雀开阔之地。山势宜从东南方来龙，西方出水为吉。",
-            "乙山辛向：宜选东南方有山，西方有水之地。山势宜从东方来龙，西北方出水为佳。",
-            "辰山戌向：宜选东南方有山，西北方有水之地。山势宜从南方来龙，北方出水为吉。",
-            "巽山乾向：宜选东南方有水旺财，西北方有山贵人之地。山势宜从东南方来龙，西北方出水为佳。",
-            "巳山亥向：宜选南方有山，北方有水之地。山势宜从东南方来龙，西北方出水为吉。",
-            "丙山壬向：宜选南方有山朱雀高耸，北方有水玄武厚实之地。山势宜从南方来龙，北方出水为佳。",
-            "午山子向：宜选南方有山，北方有水之地。此为水火既济格局，山势宜从南方来龙，北方出水为吉。",
-            "丁山癸向：宜选西南方有山，北方有水之地。山势宜从南方来龙，东北方出水为佳。",
-            "未山丑向：宜选西南方有山，东北方有水之地。山势宜从西南方来龙，东北方出水为吉。",
-            "坤山艮向：宜选西南方有山靠山稳固，东北方有水旺财之地。山势宜从西南方来龙，东北方出水为佳。",
-            "申山寅向：宜选西方有山白虎驯服，东方有水青龙高耸之地。山势宜从西北方来龙，东方出水为吉。",
-            "庚山甲向：宜选西方有山，东方有水之地。山势宜从西方来龙，东方出水为佳。",
-            "酉山卯向：宜选西方有山，东方有水之地。山势宜从西北方来龙，东方出水为吉。",
-            "辛山乙向：宜选西北方有山，东方有水之地。山势宜从西方来龙，东南方出水为佳。",
-            "戌山辰向：宜选西北方有山，东南方有水之地。山势宜从西北方来龙，东南方出水为吉。",
-            "乾山巽向：宜选西北方有高大山峰贵人相助，东南方有水旺财之地。山势宜从西北方来龙，东南方出水为佳。",
-            "亥山巳向：宜选北方有水旺财，东南方有山之地。山势宜从北方来龙，东南方出水为吉。",
-            "壬山丙向：宜选北方有山玄武厚实，南方有水朱雀开阔之地。山势宜从北方来龙，南方出水为佳。"
-        };
-        
+        int idx = -1;
         for (int i = 0; i < mountainNames.length; i++) {
-            if (mountainNames[i].equals(mountain)) {
-                return advice[i];
-            }
+            if (mountainNames[i].equals(mountain)) { idx = i; break; }
         }
-        return "宜选靠山稳固、砂水环绕、明堂开阔之地，山势宜蜿蜒起伏，水势宜环抱有情。";
+        if (idx < 0) return "宜选靠山稳固、砂水环绕、明堂开阔之地。";
+        int seat = (int) ((idx * 15 + 22.5f) / 45) % 8;
+        String chaoXiang = mountainNames[(idx + 12) % 24];
+        String chaoSector = SECTOR_NAMES[(seat + 4) % 8];
+        String leftSector = SECTOR_NAMES[(seat + 2) % 8];
+        String rightSector = SECTOR_NAMES[(seat + 6) % 8];
+        return "坐" + mountain + "向" + chaoXiang + "："
+             + "坐后" + SECTOR_NAMES[seat] + "方宜高厚有靠（玄武）；"
+             + "向首" + chaoSector + "方宜开阔、有水环抱（朱雀）；"
+             + "左手" + leftSector + "方宜高（青龙）、右手" + rightSector + "方宜低（白虎）；"
+             + "出水口落" + rightSector + "方并有关拦为吉。";
     }
     
     private String getLuoPanSummary(String mountain, String chaoXiang, String wuxing) {
@@ -1214,7 +1129,7 @@ public class LuoPanActivity extends android.app.Activity {
         StringBuilder lucky = new StringBuilder();
         for (int pass = 0; pass < 2; pass++) {
             for (int i = 0; i < dirNames.length; i++) {
-                String rel = getWuxingRelation(dirWuxing[i], wuxing);
+                String rel = getWuxingRelation(wuxing, dirWuxing[i]);
                 if (pass == 0 && rel.equals("【生我】")) {
                     if (lucky.length() > 0) lucky.append("、");
                     lucky.append(dirNames[i]).append("(生方)");
@@ -1225,6 +1140,9 @@ public class LuoPanActivity extends android.app.Activity {
             }
         }
         String luckyDir = lucky.length() > 0 ? lucky.toString() : "无特别方位";
-        return "坐" + mountain + "向" + chaoXiang + "，五行属" + wuxing + "，" + jixiong + "。吉利方位：" + luckyDir;
+        // 排版优化：摘要拆成「结论 / 读数 / 用法」三行，不再一句话堆到底
+        return "结论：坐" + mountain + "向" + chaoXiang + "，" + wuxing + "局，" + jixiong + "。\n"
+             + "读数：坐山定宅、朝向定门；坐山" + mountain + "（" + wuxing + "），朝向" + chaoXiang + "。\n"
+             + "用法：门开在" + getChaoXiangDirection(chaoXiang) + "最顺；" + luckyDir + " 这几位可放门、床、书桌。";
     }
 }
