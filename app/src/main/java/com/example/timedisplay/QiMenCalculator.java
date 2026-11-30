@@ -155,12 +155,16 @@ public final class QiMenCalculator {
         int[][] gj = QiMenGeJu.geJuPerPalace(r.tianPanTianGan, r.diPanTianGan, r.eightDoors,
                 r.eightGods, r.nineStars, dayGan, timeGan, timePillar, r.zhiShiPalace, r.xunShou);
         for (int i = 0; i < 9; i++) {
-            // 中宫只作「天禽寄坤」标注，不参与评级与吉宫计数（天禽上吉不应使中宫恒大吉）。
-            String centerStar = (i == 4) ? "" : r.nineStars[i];
-            int score = luckScore(centerStar, r.eightDoors[i], r.eightGods[i], r.wangCui[i])
+            // 中宫只作「天禽寄坤」标注，不参与评级、格局、空亡与吉宫计数。
+            if (i == 4) {
+                r.luck[i] = "平";
+                r.wangCui[i] = "";
+                continue;
+            }
+            int score = luckScore(r.nineStars[i], r.eightDoors[i], r.eightGods[i], r.wangCui[i])
                       + gj[i][0] + boardBias;
             // 日空之宫力量打折：此前空亡只写在文案里、不影响评级。
-            if (i != 4 && isPalaceInKongWang(i, kongWangOfDay(dayPillar))) score -= 1;
+            if (isPalaceInKongWang(i, kongWangOfDay(dayPillar))) score -= 1;
             if (gj[i][1] == 1 && score > 1) score = 1;   // 大凶格局封顶「平吉」
             r.luck[i] = scoreToLabel(score);
         }
@@ -562,7 +566,7 @@ public final class QiMenCalculator {
         int[] core = {r.zhiFuPalace, r.zhiShiPalace, r.riGanPalace, r.shiGanPalace};
         int sum = 0;
         for (int p : core) {
-            if (p < 0 || p >= 9 || used[p]) continue;
+            if (p < 0 || p >= 9 || p == 4 || used[p]) continue;
             used[p] = true;
             sum += luckScore(r.nineStars[p], r.eightDoors[p], r.eightGods[p], r.wangCui[p]);
         }

@@ -35,7 +35,7 @@
                     android:layout_height="wrap_content"
                     android:text="命理解读"
                     android:textColor="@color/gold"
-                    android:textSize="22sp"
+                    android:textSize="@dimen/fs_display"
                     android:textStyle="bold"
                     android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
             </LinearLayout>
@@ -53,7 +53,7 @@
                     android:layout_height="wrap_content"
                     android:text="四柱排盘"
                     android:textColor="@color/gold"
-                    android:textSize="15sp"
+                    android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
                     android:letterSpacing="0.05"
                     android:layout_marginBottom="8dp" android:lineSpacingExtra="4dp" />
@@ -80,14 +80,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="年柱"
-                            android:textSize="12sp"
+                            android:textSize="@dimen/fs_caption"
                             android:textColor="@color/text_secondary"
                             android:layout_marginBottom="4dp"/>
                         <TextView
                             android:id="@+id/destinyYearPillar"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="22sp"
+                            android:textSize="@dimen/fs_display"
                             android:textColor="@color/gold"
                             android:textStyle="bold" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
@@ -103,14 +103,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="月柱"
-                            android:textSize="12sp"
+                            android:textSize="@dimen/fs_caption"
                             android:textColor="@color/text_secondary"
                             android:layout_marginBottom="4dp"/>
                         <TextView
                             android:id="@+id/destinyMonthPillar"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="22sp"
+                            android:textSize="@dimen/fs_display"
                             android:textColor="@color/gold"
                             android:textStyle="bold" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
@@ -126,14 +126,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="日柱"
-                            android:textSize="12sp"
+                            android:textSize="@dimen/fs_caption"
                             android:textColor="@color/text_secondary"
                             android:layout_marginBottom="4dp"/>
                         <TextView
                             android:id="@+id/destinyDayPillar"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="22sp"
+                            android:textSize="@dimen/fs_display"
                             android:textColor="@color/gold"
                             android:textStyle="bold" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
@@ -149,14 +149,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="时柱"
-                            android:textSize="12sp"
+                            android:textSize="@dimen/fs_caption"
                             android:textColor="@color/text_secondary"
                             android:layout_marginBottom="4dp"/>
                         <TextView
                             android:id="@+id/destinyTimePillar"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="22sp"
+                            android:textSize="@dimen/fs_display"
                             android:textColor="@color/gold"
                             android:textStyle="bold" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
@@ -170,19 +170,19 @@
                     android:gravity="center"
                     android:layout_marginTop="6dp">
                     <TextView android:id="@+id/yearWuXing" android:layout_width="0dp" android:layout_height="wrap_content"
-                        android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:lineSpacingExtra="4dp"
+                        android:layout_weight="1" android:gravity="center" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
                         android:textColor="@color/text_secondary" android:paddingHorizontal="4dp" android:paddingVertical="2dp"
                         android:background="@drawable/card_border" android:layout_marginHorizontal="2dp" android:text="年" />
                     <TextView android:id="@+id/monthWuXing" android:layout_width="0dp" android:layout_height="wrap_content"
-                        android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:lineSpacingExtra="4dp"
+                        android:layout_weight="1" android:gravity="center" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
                         android:textColor="@color/text_secondary" android:paddingHorizontal="4dp" android:paddingVertical="2dp"
                         android:background="@drawable/card_border" android:layout_marginHorizontal="2dp" android:text="月" />
                     <TextView android:id="@+id/dayWuXing" android:layout_width="0dp" android:layout_height="wrap_content"
-                        android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:lineSpacingExtra="4dp"
+                        android:layout_weight="1" android:gravity="center" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
                         android:textColor="@color/text_secondary" android:paddingHorizontal="4dp" android:paddingVertical="2dp"
                         android:background="@drawable/card_border" android:layout_marginHorizontal="2dp" android:text="日" />
                     <TextView android:id="@+id/timeWuXing" android:layout_width="0dp" android:layout_height="wrap_content"
-                        android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:lineSpacingExtra="4dp"
+                        android:layout_weight="1" android:gravity="center" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
                         android:textColor="@color/text_secondary" android:paddingHorizontal="4dp" android:paddingVertical="2dp"
                         android:background="@drawable/card_border" android:layout_marginHorizontal="2dp" android:text="时" />
                 </LinearLayout>
@@ -201,7 +201,7 @@
                     android:layout_height="wrap_content"
                     android:text="命局核心"
                     android:textColor="@color/gold"
-                    android:textSize="15sp"
+                    android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
                     android:letterSpacing="0.06"
                     android:layout_marginBottom="8dp" android:lineSpacingExtra="4dp" />
@@ -232,34 +232,39 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="日主"
-                            android:textSize="12sp"
+                            android:textSize="@dimen/fs_caption"
                             android:textColor="@color/text_secondary"
                             android:letterSpacing="0.1"
                             android:layout_marginBottom="4dp"/>
                         <TextView
                             android:id="@+id/dayMasterLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textSize="24sp"
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:gravity="center"
+                            android:textSize="@dimen/fs_hero"
                             android:textStyle="bold"
                             android:textColor="@color/gold"
                             android:shadowColor="@color/gold_transparent"
-                            android:shadowRadius="6" android:lineSpacingExtra="4dp" />
+                            android:shadowRadius="6" />
                         <TextView
                             android:id="@+id/dayMasterWuXingLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="12sp"
+                            android:gravity="center"
+                            android:minWidth="72dp"
+                            android:textSize="@dimen/fs_caption"
+                            android:textColor="@color/text_annotation"
                             android:paddingHorizontal="6dp"
-                            android:paddingVertical="2dp"
-                            android:layout_marginTop="4dp"
+                            android:paddingVertical="3dp"
+                            android:layout_marginTop="2dp"
                             android:background="@drawable/card_border"/>
                         <TextView
                             android:id="@+id/dayMasterIcon"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textSize="16sp"
-                            android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
+                            android:layout_width="match_parent"
+                            android:layout_height="28dp"
+                            android:gravity="center"
+                            android:textSize="@dimen/fs_lead"
+                            android:layout_marginTop="2dp" />
                     </LinearLayout>
 
                     <!-- 日支卡片 -->
@@ -276,30 +281,37 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="日支"
-                            android:textSize="12sp"
+                            android:textSize="@dimen/fs_caption"
                             android:textColor="@color/text_secondary"
                             android:letterSpacing="0.1"
                             android:layout_marginBottom="4dp"/>
                         <TextView
                             android:id="@+id/dayBranchLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textSize="24sp"
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:gravity="center"
+                            android:textSize="@dimen/fs_hero"
                             android:textStyle="bold"
-                            android:textColor="@color/gold" android:lineSpacingExtra="4dp" />
+                            android:textColor="@color/gold" />
                         <TextView
                             android:id="@+id/dayBranchZodiac"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="12sp"
-                            android:textColor="@color/text_secondary"
-                            android:layout_marginTop="3dp"/>
+                            android:gravity="center"
+                            android:minWidth="72dp"
+                            android:textSize="@dimen/fs_caption"
+                            android:textColor="@color/text_annotation"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="3dp"
+                            android:layout_marginTop="2dp"
+                            android:background="@drawable/card_border"/>
                         <TextView
                             android:id="@+id/dayBranchIcon"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textSize="16sp"
-                            android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
+                            android:layout_width="match_parent"
+                            android:layout_height="28dp"
+                            android:gravity="center"
+                            android:textSize="@dimen/fs_lead"
+                            android:layout_marginTop="2dp" />
                     </LinearLayout>
 
                     <!-- 年支生肖卡片 -->
@@ -316,32 +328,50 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="生肖"
-                            android:textSize="12sp"
+                            android:textSize="@dimen/fs_caption"
                             android:textColor="@color/text_secondary"
                             android:letterSpacing="0.1"
                             android:layout_marginBottom="4dp"/>
                         <TextView
                             android:id="@+id/zodiacLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textSize="24sp"
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:gravity="center"
+                            android:textSize="@dimen/fs_hero"
                             android:textStyle="bold"
-                            android:textColor="@color/gold" android:lineSpacingExtra="4dp" />
+                            android:textColor="@color/gold" />
                         <TextView
                             android:id="@+id/zodiacYearLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="12sp"
-                            android:textColor="@color/text_secondary"
-                            android:layout_marginTop="3dp"/>
+                            android:gravity="center"
+                            android:minWidth="72dp"
+                            android:textSize="@dimen/fs_caption"
+                            android:textColor="@color/text_annotation"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="3dp"
+                            android:layout_marginTop="2dp"
+                            android:background="@drawable/card_border"/>
                         <TextView
                             android:id="@+id/zodiacIcon"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textSize="16sp"
-                            android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
+                            android:layout_width="match_parent"
+                            android:layout_height="28dp"
+                            android:gravity="center"
+                            android:textSize="@dimen/fs_lead"
+                            android:layout_marginTop="2dp" />
                     </LinearLayout>
                 </LinearLayout>
+
+                <!-- 生肖口径脚注：从卡片内移出，避免撑高/换行破坏三卡对齐 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="生肖按八字年支推算（立春界），可能与农历生肖不同"
+                    android:textSize="@dimen/fs_caption"
+                    android:textColor="@color/text_secondary"
+                    android:gravity="center"
+                    android:lineSpacingExtra="2dp"
+                    android:layout_marginBottom="8dp" />
 
                 <!-- 身强身弱 + 提示 -->
                 <LinearLayout
@@ -354,7 +384,7 @@
                         android:id="@+id/strengthTag"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textStyle="bold"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
@@ -364,7 +394,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_secondary"
                         android:paddingStart="8dp"
                         android:lineSpacingExtra="4dp"/>
@@ -376,7 +406,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textColor="@color/text_primary"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/fs_body"
                     android:lineSpacingExtra="4dp"
                     android:padding="8dp"
                     android:background="@drawable/card_border"
@@ -395,7 +425,7 @@
                     android:layout_height="wrap_content"
                     android:text="纳音详解"
                     android:textColor="@color/gold"
-                    android:textSize="15sp"
+                    android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
                     android:letterSpacing="0.04"
                     android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
@@ -412,10 +442,10 @@
                         android:gravity="center" android:padding="6dp"
                         android:background="@drawable/card_border" android:layout_marginEnd="3dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="年柱" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+                            android:text="年柱" android:textSize="@dimen/fs_caption" android:textColor="@color/text_secondary"/>
                         <TextView android:id="@+id/nayinYearLabel"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:textSize="15sp" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
+                            android:textSize="@dimen/fs_section" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
                             android:layout_marginTop="2dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                     <LinearLayout
@@ -424,10 +454,10 @@
                         android:gravity="center" android:padding="6dp"
                         android:background="@drawable/card_border" android:layout_marginHorizontal="3dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="月柱" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+                            android:text="月柱" android:textSize="@dimen/fs_caption" android:textColor="@color/text_secondary"/>
                         <TextView android:id="@+id/nayinMonthLabel"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:textSize="15sp" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
+                            android:textSize="@dimen/fs_section" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
                             android:layout_marginTop="2dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                     <LinearLayout
@@ -436,10 +466,10 @@
                         android:gravity="center" android:padding="6dp"
                         android:background="@drawable/card_border" android:layout_marginHorizontal="3dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="日柱" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+                            android:text="日柱" android:textSize="@dimen/fs_caption" android:textColor="@color/text_secondary"/>
                         <TextView android:id="@+id/nayinDayLabel"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:textSize="15sp" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
+                            android:textSize="@dimen/fs_section" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
                             android:layout_marginTop="2dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                     <LinearLayout
@@ -448,10 +478,10 @@
                         android:gravity="center" android:padding="6dp"
                         android:background="@drawable/card_border" android:layout_marginStart="3dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="时柱" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+                            android:text="时柱" android:textSize="@dimen/fs_caption" android:textColor="@color/text_secondary"/>
                         <TextView android:id="@+id/nayinTimeLabel"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:textSize="15sp" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
+                            android:textSize="@dimen/fs_section" android:letterSpacing="0.12" android:textStyle="bold" android:textColor="@color/gold"
                             android:layout_marginTop="2dp" android:lineSpacingExtra="4dp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -462,37 +492,35 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textColor="@color/text_primary"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/fs_body"
                     android:lineSpacingExtra="4dp"
                     android:layout_marginBottom="8dp"/>
 
-                <!-- 命宫 -->
+                <!-- 命宫：改为「标题 + 描述」纵向两块，避免横排被长文案挤成细长条 -->
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingVertical="1dp"
-                    android:paddingHorizontal="6dp"
+                    android:orientation="vertical"
+                    android:padding="10dp"
                     android:background="@drawable/card_border"
                     android:layout_marginBottom="8dp">
 
                     <TextView
                         android:id="@+id/mingGongValue"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="15sp" android:letterSpacing="0.12"
+                        android:textSize="@dimen/fs_section"
+                        android:letterSpacing="0.06"
                         android:textStyle="bold"
                         android:textColor="@color/gold"
-                        android:layout_marginEnd="5dp" android:lineSpacingExtra="4dp" />
+                        android:layout_marginBottom="4dp" />
                     <TextView
                         android:id="@+id/mingGongDesc"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_accent"
-                        android:lineSpacingExtra="0dp"/>
+                        android:lineSpacingExtra="3dp" />
                 </LinearLayout>
 
                 <!-- 十二长生 -->
@@ -501,7 +529,7 @@
                     android:layout_height="wrap_content"
                     android:text="十二长生"
                     android:textColor="@color/gold"
-                    android:textSize="15sp"
+                    android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
                     android:letterSpacing="0.04"
                     android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
@@ -514,21 +542,21 @@
                         android:id="@+id/changshengDayLabel"
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1" android:gravity="center"
-                        android:textSize="14sp" android:lineSpacingExtra="4dp" android:textStyle="bold"
+                        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp" android:textStyle="bold"
                         android:padding="6dp" android:background="@drawable/card_border"
                         android:layout_marginEnd="3dp"/>
                     <TextView
                         android:id="@+id/changshengMonthLabel"
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1" android:gravity="center"
-                        android:textSize="14sp" android:lineSpacingExtra="4dp" android:textStyle="bold"
+                        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp" android:textStyle="bold"
                         android:padding="6dp" android:background="@drawable/card_border"
                         android:layout_marginHorizontal="3dp"/>
                     <TextView
                         android:id="@+id/changshengTimeLabel"
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1" android:gravity="center"
-                        android:textSize="14sp" android:lineSpacingExtra="4dp" android:textStyle="bold"
+                        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp" android:textStyle="bold"
                         android:padding="6dp" android:background="@drawable/card_border"
                         android:layout_marginStart="3dp"/>
                 </LinearLayout>
@@ -537,7 +565,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textColor="@color/text_accent"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/fs_body"
                     android:lineSpacingExtra="4dp"/>
             </LinearLayout>
 
@@ -560,7 +588,7 @@
                     android:layout_height="wrap_content"
                     android:text="格局与十神"
                     android:textColor="@color/gold"
-                    android:textSize="15sp"
+                    android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
                     android:letterSpacing="0.12" android:lineSpacingExtra="4dp" />
                 <View
@@ -582,14 +610,14 @@
                 android:background="@drawable/card_background">
                 <TextView
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="十神排布" android:textColor="@color/gold" android:textSize="15sp"
+                    android:text="十神排布" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                     android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                 <View
                     android:layout_width="match_parent" android:layout_height="1dp"
                     android:background="@drawable/gold_separator" android:layout_marginBottom="8dp"/>
                 <TextView android:id="@+id/tenGodsText"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                    android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
             </LinearLayout>
 
             <!-- 4. 五行力量 -->
@@ -602,18 +630,18 @@
                 android:background="@drawable/card_background">
                 <TextView
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="五行力量" android:textColor="@color/gold" android:textSize="15sp"
+                    android:text="五行力量" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                     android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                 <View
                     android:layout_width="match_parent" android:layout_height="1dp"
                     android:background="@drawable/gold_separator" android:layout_marginBottom="8dp"/>
                 <TextView android:id="@+id/wuxingPowerText"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"
+                    android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
                     android:layout_marginBottom="8dp"/>
                 <TextView android:id="@+id/xijiText"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"
+                    android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
                     android:padding="8dp" android:background="@drawable/card_border"/>
             </LinearLayout>
 
@@ -635,7 +663,7 @@
                     android:layout_height="wrap_content"
                     android:text="性格与人生"
                     android:textColor="@color/gold"
-                    android:textSize="15sp"
+                    android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
                     android:letterSpacing="0.12" android:lineSpacingExtra="4dp" />
                 <View
@@ -661,11 +689,11 @@
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="性格特点" android:textColor="@color/gold" android:textSize="15sp"
+                        android:text="性格特点" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                         android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/personalityText"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                        android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -676,11 +704,11 @@
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="事业运势" android:textColor="@color/gold" android:textSize="15sp"
+                        android:text="事业运势" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                         android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/careerText"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                        android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -691,11 +719,11 @@
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="财富运势" android:textColor="@color/gold" android:textSize="15sp"
+                        android:text="财富运势" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                         android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/wealthText"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                        android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -706,11 +734,11 @@
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="感情婚姻" android:textColor="@color/gold" android:textSize="15sp"
+                        android:text="感情婚姻" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                         android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/relationshipText"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                        android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -721,11 +749,11 @@
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="健康建议" android:textColor="@color/gold" android:textSize="15sp"
+                        android:text="健康建议" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                         android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/healthText"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                        android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -736,11 +764,11 @@
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="人际关系" android:textColor="@color/gold" android:textSize="15sp"
+                        android:text="人际关系" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                         android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
                     <TextView android:id="@+id/socialText"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                        android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -762,7 +790,7 @@
                     android:layout_height="wrap_content"
                     android:text="进阶参考"
                     android:textColor="@color/gold"
-                    android:textSize="15sp"
+                    android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
                     android:letterSpacing="0.12" android:lineSpacingExtra="4dp" />
                 <View
@@ -780,13 +808,13 @@
                 android:orientation="vertical" android:padding="8dp"
                 android:layout_marginBottom="8dp" android:background="@drawable/card_background">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="地支藏干" android:textColor="@color/gold" android:textSize="15sp"
+                    android:text="地支藏干" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                     android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                 <View android:layout_width="match_parent" android:layout_height="1dp"
                     android:background="@drawable/gold_separator" android:layout_marginBottom="8dp"/>
                 <TextView android:id="@+id/hiddenStemsText"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                    android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
             </LinearLayout>
 
             <!-- 12. 命局格局 -->
@@ -795,13 +823,13 @@
                 android:orientation="vertical" android:padding="8dp"
                 android:layout_marginBottom="8dp" android:background="@drawable/card_background">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="命局格局" android:textColor="@color/gold" android:textSize="15sp"
+                    android:text="命局格局" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                     android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                 <View android:layout_width="match_parent" android:layout_height="1dp"
                     android:background="@drawable/gold_separator" android:layout_marginBottom="8dp"/>
                 <TextView android:id="@+id/patternText"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                    android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
             </LinearLayout>
 
             <!-- 13. 六亲分析 -->
@@ -810,13 +838,13 @@
                 android:orientation="vertical" android:padding="8dp"
                 android:layout_marginBottom="8dp" android:background="@drawable/card_background">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="六亲分析" android:textColor="@color/gold" android:textSize="15sp"
+                    android:text="六亲分析" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                     android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                 <View android:layout_width="match_parent" android:layout_height="1dp"
                     android:background="@drawable/gold_separator" android:layout_marginBottom="8dp"/>
                 <TextView android:id="@+id/sixRelText"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                    android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
             </LinearLayout>
 
             <!-- 14. 合冲刑害 -->
@@ -825,13 +853,13 @@
                 android:orientation="vertical" android:padding="8dp"
                 android:layout_marginBottom="8dp" android:background="@drawable/card_background">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="合冲刑害" android:textColor="@color/gold" android:textSize="15sp"
+                    android:text="合冲刑害" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                     android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                 <View android:layout_width="match_parent" android:layout_height="1dp"
                     android:background="@drawable/gold_separator" android:layout_marginBottom="8dp"/>
                 <TextView android:id="@+id/branchRelText"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                    android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
             </LinearLayout>
 
             <!-- 15. 各柱详解 -->
@@ -840,13 +868,13 @@
                 android:orientation="vertical" android:padding="8dp"
                 android:layout_marginBottom="8dp" android:background="@drawable/card_background">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="四柱详解" android:textColor="@color/gold" android:textSize="15sp"
+                    android:text="四柱详解" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                     android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                 <View android:layout_width="match_parent" android:layout_height="1dp"
                     android:background="@drawable/gold_separator" android:layout_marginBottom="8dp"/>
                 <TextView android:id="@+id/pillarsDetailText"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                    android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
             </LinearLayout>
 
             <!-- 18. 命局综评 -->
@@ -855,17 +883,17 @@
                 android:orientation="vertical" android:padding="8dp"
                 android:layout_marginBottom="8dp" android:background="@drawable/card_background">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="命局综评" android:textColor="@color/gold" android:textSize="15sp"
+                    android:text="命局综评" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                     android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                 <View android:layout_width="match_parent" android:layout_height="1dp"
                     android:background="@drawable/gold_separator" android:layout_marginBottom="8dp"/>
                 <TextView android:id="@+id/levelText"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"
+                    android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
                     android:layout_marginBottom="8dp"/>
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:text="※ 以上解读基于四柱命理分析，仅供参考。命运掌握在自己手中，积极行动、好好生活比一句评语更重要。"
-                    android:textColor="@color/text_secondary" android:textSize="14sp" android:lineSpacingExtra="4dp"/>
+                    android:textColor="@color/text_secondary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"/>
             </LinearLayout>
 
             <!-- 分组：人生建议 -->
@@ -886,7 +914,7 @@
                     android:layout_height="wrap_content"
                     android:text="人生建议"
                     android:textColor="@color/gold"
-                    android:textSize="15sp"
+                    android:textSize="@dimen/fs_section"
                     android:textStyle="bold"
                     android:letterSpacing="0.12" android:lineSpacingExtra="4dp" />
                 <View
@@ -904,13 +932,13 @@
                 android:orientation="vertical" android:padding="8dp"
                 android:layout_marginBottom="8dp" android:background="@drawable/card_background">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="分域建议" android:textColor="@color/gold" android:textSize="15sp"
+                    android:text="分域建议" android:textColor="@color/gold" android:textSize="@dimen/fs_section"
                     android:textStyle="bold" android:letterSpacing="0.05" android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                 <View android:layout_width="match_parent" android:layout_height="1dp"
                     android:background="@drawable/gold_separator" android:layout_marginBottom="8dp"/>
                 <TextView android:id="@+id/lifeAdviceText"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary" android:textSize="14sp" android:lineSpacingExtra="4dp"
+                    android:textColor="@color/text_primary" android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
                     android:layout_marginBottom="8dp"/>
             </LinearLayout>
 

@@ -292,7 +292,7 @@ public class StopwatchActivity extends Activity {
                 int lapIndex = rowIndex * spanCount + colIndex;
                 if (lapIndex < totalLaps) {
                     TextView lapItem = new TextView(this);
-                    lapItem.setTextSize(14);
+                    TextSizes.apply(lapItem, R.dimen.fs_body);
                     lapItem.setTextColor(getResources().getColor(R.color.text_primary));
                     lapItem.setPadding(4, 4, 4, 4);
                     lapItem.setGravity(android.view.Gravity.CENTER);
@@ -474,7 +474,7 @@ public class StopwatchActivity extends Activity {
         // 预设列表标题
         TextView presetTitle = new TextView(this);
         presetTitle.setText("常用预设（一键开启）");
-        presetTitle.setTextSize(14);
+        TextSizes.apply(presetTitle, R.dimen.fs_body);
         presetTitle.setTextColor(getResources().getColor(R.color.text_primary));
         presetTitle.setGravity(android.view.Gravity.CENTER);
         presetTitle.setPadding(8, 16, 8, 8);
@@ -549,7 +549,7 @@ public class StopwatchActivity extends Activity {
     private TextView makeCtrlButton(String text, int colorRes) {
         TextView btn = new TextView(this);
         btn.setText(text);
-        btn.setTextSize(14);
+        TextSizes.apply(btn, R.dimen.fs_body);
         btn.setTextColor(getResources().getColor(colorRes));
         btn.setGravity(android.view.Gravity.CENTER);
         btn.setPadding(8, 14, 8, 14);
@@ -574,7 +574,7 @@ public class StopwatchActivity extends Activity {
     /** 构建倒计时大显示里的一段（时/分/秒）：等宽金色数字，各自可单独点击 */
     private TextView makeTimeSeg(String name) {
         TextView num = new TextView(this);
-        num.setTextSize(46);
+        TextSizes.apply(num, R.dimen.fs_cd_digit);
         num.setTypeface(android.graphics.Typeface.MONOSPACE);
         num.setTextColor(getResources().getColor(R.color.time_gold));
         num.setGravity(android.view.Gravity.CENTER);
@@ -592,7 +592,7 @@ public class StopwatchActivity extends Activity {
     private TextView makeColon() {
         TextView c = new TextView(this);
         c.setText(":");
-        c.setTextSize(40);
+        TextSizes.apply(c, R.dimen.fs_cd_colon);
         c.setTypeface(android.graphics.Typeface.MONOSPACE);
         c.setTextColor(getResources().getColor(R.color.text_primary));
         c.setGravity(android.view.Gravity.CENTER);
@@ -636,7 +636,7 @@ public class StopwatchActivity extends Activity {
         String unitName = unit == 0 ? "设置小时" : (unit == 1 ? "设置分钟" : "设置秒");
         TextView title = new TextView(this);
         title.setText(unitName);
-        title.setTextSize(16);
+        TextSizes.apply(title, R.dimen.fs_lead);
         title.setTypeface(android.graphics.Typeface.MONOSPACE);
         title.setTextColor(textPri);
         LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
@@ -646,7 +646,7 @@ public class StopwatchActivity extends Activity {
 
         android.widget.Button neg = new android.widget.Button(this);
         neg.setText("取消");
-        neg.setTextSize(14);
+        TextSizes.apply(neg, R.dimen.fs_body);
         neg.setTypeface(android.graphics.Typeface.MONOSPACE);
         neg.setTextColor(textPri);
         neg.setBackgroundResource(R.drawable.btn_dialog_negative);
@@ -678,7 +678,7 @@ public class StopwatchActivity extends Activity {
             final int val = i;
             TextView cell = new TextView(this);
             cell.setText(String.format("%02d", i));
-            cell.setTextSize(26);
+            TextSizes.apply(cell, R.dimen.fs_picker_cell);
             cell.setGravity(android.view.Gravity.CENTER);
             GridLayout.LayoutParams gp = new GridLayout.LayoutParams();
             gp.width = 0;
@@ -962,7 +962,7 @@ public class StopwatchActivity extends Activity {
         if (presets.isEmpty()) {
             TextView empty = new TextView(this);
             empty.setText("暂无预设，设置时间后点「存为预设」");
-            empty.setTextSize(13);
+            TextSizes.apply(empty, R.dimen.fs_note);
             empty.setTextColor(getResources().getColor(R.color.text_primary));
             empty.setAlpha(0.6f);
             empty.setGravity(android.view.Gravity.CENTER);
@@ -986,7 +986,7 @@ public class StopwatchActivity extends Activity {
 
             TextView name = new TextView(this);
             name.setText(p.label);
-            name.setTextSize(22);
+            TextSizes.apply(name, R.dimen.fs_preset_name);
             name.setTypeface(android.graphics.Typeface.MONOSPACE);
             name.setTextColor(getResources().getColor(R.color.gold));
             LinearLayout.LayoutParams nameLp = new LinearLayout.LayoutParams(
@@ -995,7 +995,7 @@ public class StopwatchActivity extends Activity {
 
             TextView tag = new TextView(this);
             tag.setText("点击开始");
-            tag.setTextSize(12);
+            TextSizes.apply(tag, R.dimen.fs_caption);
             tag.setTextColor(getResources().getColor(R.color.gold_faint));
             tag.setPadding(8, 0, 0, 0);
 

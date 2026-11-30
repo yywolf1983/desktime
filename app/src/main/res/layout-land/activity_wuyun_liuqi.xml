@@ -33,7 +33,7 @@
                     android:layout_height="wrap_content"
                     android:text="五运六气"
                     android:textColor="@color/gold"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/fs_headline"
                     android:textStyle="bold"
                     android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
             </LinearLayout>
@@ -56,7 +56,7 @@
                         android:id="@+id/wuyunYearGanZhi"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="18sp"
+                        android:textSize="@dimen/fs_title"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:fontFamily="sans-serif-light"
@@ -66,7 +66,7 @@
                         android:id="@+id/wuyunJieqi"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/jieqi_orange"
                         android:fontFamily="sans-serif-light"
                         android:paddingStart="12dp"
@@ -81,7 +81,7 @@
                         android:id="@+id/wuyunMonthDay"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/text_primary"
                         android:fontFamily="sans-serif-light"
                         tools:text="丙子月·乙未日" android:lineSpacingExtra="4dp" />
@@ -89,7 +89,7 @@
                         android:id="@+id/wuyunShichen"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/fortune_green"
                         android:fontFamily="sans-serif-light"
                         android:paddingStart="12dp"
@@ -139,7 +139,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="通俗释义"
-                        android:textSize="16sp"
+                        android:textSize="@dimen/fs_lead"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
@@ -156,7 +156,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="综合研判"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
@@ -171,7 +171,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
                         android:lineSpacingExtra="3dp" />
                 </LinearLayout>
@@ -188,7 +188,7 @@
                         android:layout_height="wrap_content"
                         android:text="五运详解"
                         android:textColor="@color/gold"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
                         android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
@@ -201,7 +201,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="2dp" />
                 </LinearLayout>
 
@@ -217,7 +217,7 @@
                         android:layout_height="wrap_content"
                         android:text="六气详解"
                         android:textColor="@color/gold"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
                         android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
@@ -230,7 +230,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="2dp" />
                 </LinearLayout>
 
@@ -246,7 +246,7 @@
                         android:layout_height="wrap_content"
                         android:text="时辰养生宜忌"
                         android:textColor="@color/gold"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
                         android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
@@ -260,7 +260,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="当前时辰"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
@@ -269,7 +269,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="2dp"
                         android:layout_marginBottom="8dp"/>
 
@@ -277,7 +277,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="养生宜忌"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
@@ -286,7 +286,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="2dp"
                         android:layout_marginBottom="8dp"/>
 
@@ -294,7 +294,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="运气与时辰关联"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
@@ -303,7 +303,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="2dp" />
                 </LinearLayout>
 
@@ -318,7 +318,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="专业研判"
-                        android:textSize="16sp"
+                        android:textSize="@dimen/fs_lead"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
@@ -336,7 +336,7 @@
                         android:layout_height="wrap_content"
                         android:text="年度运势综合研判"
                         android:textColor="@color/gold"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
                         android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
@@ -350,7 +350,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="2dp" />
                 </LinearLayout>
 
@@ -366,7 +366,7 @@
                         android:layout_height="wrap_content"
                         android:text="五运六气理论基础"
                         android:textColor="@color/gold"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
                         android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
@@ -380,7 +380,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="2dp" />
                 </LinearLayout>
 
@@ -396,7 +396,7 @@
                         android:layout_height="wrap_content"
                         android:text="六气致病与防治"
                         android:textColor="@color/gold"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
                         android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
@@ -410,7 +410,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="2dp" />
                 </LinearLayout>
             </LinearLayout>

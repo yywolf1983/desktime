@@ -33,7 +33,7 @@
                 android:layout_weight="1"
                 android:text="择日 · 吉日查询"
                 android:textColor="@color/gold"
-                android:textSize="18sp"
+                android:textSize="@dimen/fs_title"
                 android:textStyle="bold"
                 android:letterSpacing="0.06" android:lineSpacingExtra="4dp" />
 
@@ -42,7 +42,7 @@
                 android:layout_width="40dp"
                 android:minHeight="32dp" android:layout_height="wrap_content"
                 android:text="‹"
-                android:textSize="14sp"
+                android:textSize="@dimen/fs_body"
                 android:textColor="@color/gold_faint"
                 android:gravity="center"
                 android:clickable="true"
@@ -56,7 +56,7 @@
             android:id="@+id/rangeText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="13sp"
+            android:textSize="@dimen/fs_note"
             android:textColor="@color/text_accent"
             android:gravity="center"
             android:letterSpacing="0.02"
@@ -84,7 +84,7 @@
                     android:layout_height="wrap_content"
                     android:text="选择事项类别"
                     android:textColor="@color/gold"
-                    android:textSize="12sp"
+                    android:textSize="@dimen/fs_caption"
                     android:textStyle="bold"
                     android:letterSpacing="0.08"
                     android:layout_marginBottom="6dp" />
@@ -121,7 +121,7 @@
                     android:layout_height="wrap_content"
                     android:text="请选择左侧事项以查看吉日"
                     android:textColor="@color/gold"
-                    android:textSize="12sp"
+                    android:textSize="@dimen/fs_body"
                     android:textStyle="bold"
                     android:gravity="center"
                     android:layout_marginBottom="6dp" />

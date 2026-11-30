@@ -31,7 +31,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/app_name"
                 android:textColor="@color/gold"
-                android:textSize="28sp"
+                android:textSize="@dimen/fs_huge"
                 android:textStyle="bold"
                 android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
 
@@ -40,7 +40,7 @@
                 android:layout_height="wrap_content"
                 android:text="中国传统历法"
                 android:textColor="@color/text_primary"
-                android:textSize="14sp"
+                android:textSize="@dimen/fs_body"
                 android:fontFamily="sans-serif-light"
                 android:letterSpacing="0.08"
                 android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />

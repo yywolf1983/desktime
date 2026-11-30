@@ -150,8 +150,9 @@ public class JieqiActivity extends Activity {
         int into = calculateDaysIntoJieqi(cal);
         int hou = into / 5 + 1;
         int houLeft = 5 - into % 5;
-        daysToNext.setText("距下一个节气 " + days + " 天　·　本节气第 " + (into + 1)
-                + " 天（第 " + hou + " 候）　·　本候还剩 " + houLeft + " 天");
+        // 分两行短句，避免居中长句换行时把「·」分隔符甩到行尾形成孤点。
+        daysToNext.setText("距下一节气 " + days + " 天　·　本候还剩 " + houLeft + " 天\n"
+                + "本节气第 " + (into + 1) + " 天（第 " + hou + " 候）");
     }
 
     private void clearTextViews(TextView... views) {
@@ -250,11 +251,11 @@ public class JieqiActivity extends Activity {
 
         TextView boxName = new TextView(this);
         boxName.setText(name);
-        boxName.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 16);
+        TextSizes.apply(boxName, R.dimen.fs_lead);
         boxName.setGravity(android.view.Gravity.CENTER);
         TextView boxDate = new TextView(this);
         boxDate.setText(dateStr);
-        boxDate.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
+        TextSizes.apply(boxDate, R.dimen.fs_section);
         boxDate.setGravity(android.view.Gravity.CENTER);
         boxDate.setPadding(0, (int) (2 * density), 0, 0);
 

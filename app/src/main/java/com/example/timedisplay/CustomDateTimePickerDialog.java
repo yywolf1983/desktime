@@ -279,18 +279,20 @@ public class CustomDateTimePickerDialog extends Dialog {
     }
 
     private ArrayAdapter<String> makeAdapter(List<String> items, int selected) {
-        final int widthDp = getContext().getResources().getConfiguration().screenWidthDp;
-        // 低分辨率(<360dp)整体缩小一格,避免年选择折行;极窄屏(<320dp)进一步压缩
+        final android.content.res.Resources res = getContext().getResources();
+        final int widthDp = res.getConfiguration().screenWidthDp;
+        // 低分辨率(<360dp)整体缩小一格,避免年选择折行;极窄屏(<320dp)进一步压缩。
+        // 三档字号统一取自全项目阶梯：caption(12) / body(14) / lead(16)。
         final int textSizeSp;
         final int padDp;
         if (widthDp < 320) {
-            textSizeSp = 12;
+            textSizeSp = TextSizes.sp(res, R.dimen.fs_caption);
             padDp = 2;
         } else if (widthDp < 360) {
-            textSizeSp = 14;
+            textSizeSp = TextSizes.sp(res, R.dimen.fs_body);
             padDp = 3;
         } else {
-            textSizeSp = 16;
+            textSizeSp = TextSizes.sp(res, R.dimen.fs_lead);
             padDp = 4;
         }
         final float density = getContext().getResources().getDisplayMetrics().density;
@@ -363,7 +365,7 @@ public class CustomDateTimePickerDialog extends Dialog {
             long diffDays = (target.getTimeInMillis() - now.getTimeInMillis()) / (1000L * 60 * 60 * 24);
 
             if (diffDays == 0) {
-                tvDateGap.setText("与今日：即今日（0天）");
+                tvDateGap.setText("与当前日期：即今日（0天）");
                 return;
             }
 
@@ -386,9 +388,9 @@ public class CustomDateTimePickerDialog extends Dialog {
             }
 
             String prefix = future ? "还需" : "已过去";
-            tvDateGap.setText("与今日：" + prefix + " " + yDiff + "年" + mDiff + "个月" + dDiff + "天（" + (future ? "+" : "") + diffDays + "天）");
+            tvDateGap.setText("与当前日期：" + prefix + " " + yDiff + "年" + mDiff + "个月" + dDiff + "天（" + (future ? "+" : "") + diffDays + "天）");
         } catch (Exception e) {
-            tvDateGap.setText("与今日：—");
+            tvDateGap.setText("与当前日期：—");
         }
     }
 

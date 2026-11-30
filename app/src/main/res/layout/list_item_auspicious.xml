@@ -18,7 +18,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:textSize="16sp"
+            android:textSize="@dimen/fs_lead"
             android:textColor="@color/gold"
             android:textStyle="bold"
             android:letterSpacing="0.04" android:lineSpacingExtra="4dp" />
@@ -27,7 +27,7 @@
             android:id="@+id/itemLevel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="12sp"
+            android:textSize="@dimen/fs_caption"
             android:textStyle="bold"
             android:paddingHorizontal="8dp"
             android:paddingVertical="2dp"
@@ -38,7 +38,7 @@
         android:id="@+id/itemPillar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="14sp" android:lineSpacingExtra="4dp"
+        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
         android:textColor="@color/text_accent"
         android:layout_marginBottom="3dp" />
 
@@ -46,7 +46,7 @@
         android:id="@+id/itemYi"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="14sp"
+        android:textSize="@dimen/fs_body"
         android:textColor="@color/text_primary"
         android:lineSpacingExtra="4dp"
         android:layout_marginBottom="2dp" />
@@ -55,7 +55,7 @@
         android:id="@+id/itemJi"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="14sp"
+        android:textSize="@dimen/fs_body"
         android:textColor="@color/text_secondary"
         android:lineSpacingExtra="4dp" />
 

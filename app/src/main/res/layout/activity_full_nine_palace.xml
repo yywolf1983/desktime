@@ -43,7 +43,7 @@
                         android:layout_height="wrap_content"
                         android:text="奇门遁甲排盘"
                         android:textColor="@color/gold"
-                        android:textSize="22sp"
+                        android:textSize="@dimen/fs_display"
                         android:textStyle="bold"
                         android:letterSpacing="0.08" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
@@ -63,7 +63,7 @@
                         android:layout_gravity="center_horizontal"/>
                 </LinearLayout>
 
-                <!-- ① 今日结论：先给判断，再给定盘信息 -->
+                <!-- ① 当前结论：先给判断，再给定盘信息 -->
                 <LinearLayout
                     android:id="@+id/zhkyGroup"
                     android:layout_width="match_parent"
@@ -75,8 +75,8 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="今日结论"
-                        android:textSize="14sp"
+                        android:text="当前结论"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.12"
@@ -91,7 +91,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="正在排盘…"
-                        android:textSize="26sp"
+                        android:textSize="@dimen/fs_hero"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.04" android:lineSpacingExtra="4dp" />
@@ -100,7 +100,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_secondary"
                         android:lineSpacingExtra="3dp"/>
                     <LinearLayout
@@ -118,7 +118,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:layout_marginStart="10dp"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/fs_section"
                                 android:textColor="@color/text_primary"
                                 android:lineSpacingExtra="3dp"/>
                     </LinearLayout>
@@ -127,14 +127,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_secondary"/>
                     <TextView
                         android:id="@+id/expBasic"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:lineSpacingExtra="2dp"/>
                 </LinearLayout>
 
@@ -150,7 +150,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="两条依据"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.12"
@@ -164,7 +164,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="值符 · 值使"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
                         android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
@@ -173,14 +173,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="3dp"
                         android:layout_marginBottom="12dp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="日干 · 时干（我 / 事）"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
                         android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
@@ -189,7 +189,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="3dp"/>
                 </LinearLayout>
 
@@ -205,7 +205,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="怎么办"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.12"
@@ -219,7 +219,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="方位 · 往哪办"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
                         android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
@@ -228,14 +228,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="3dp"
                         android:layout_marginBottom="12dp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="宜忌 · 可办 / 缓办"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
                         android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
@@ -244,14 +244,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="3dp"
                         android:layout_marginBottom="12dp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="时辰 · 身体节律"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
                         android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
@@ -260,7 +260,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="3dp"/>
                 </LinearLayout>
 
@@ -276,7 +276,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="按事分域"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.12"
@@ -289,8 +289,8 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="今日建议"
-                        android:textSize="12sp"
+                        android:text="当前建议"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
                         android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
@@ -299,14 +299,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="3dp"
                         android:layout_marginBottom="12dp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="六个面"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
                         android:letterSpacing="0.08"
                         android:layout_marginBottom="4dp"/>
@@ -315,7 +315,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="3dp"/>
                 </LinearLayout>
 
@@ -331,7 +331,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="细节核对"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.12"
@@ -340,7 +340,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="以下为逐项拆解与古籍原文，核对时再看；日常只读上面四块即可。"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_secondary"
                         android:lineSpacingExtra="2dp"
                         android:layout_marginBottom="10dp"/>
@@ -349,7 +349,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="天盘地盘"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.06"
@@ -358,14 +358,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="天盘主动，随时飞布；地盘主静，定位九宫。天盘加临地盘，吉凶由此见。"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_secondary"
                         android:layout_marginBottom="6dp"/>
                     <TextView
                         android:id="@+id/expTianDiPanDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
                         android:lineSpacingExtra="3dp"
                         android:layout_marginBottom="14dp"/>
@@ -380,7 +380,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="九星"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.06"
@@ -389,7 +389,7 @@
                         android:id="@+id/expNineStarsDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
                         android:lineSpacingExtra="3dp"
                         android:layout_marginBottom="12dp"/>
@@ -398,7 +398,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="八门"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.06"
@@ -407,7 +407,7 @@
                         android:id="@+id/expEightDoorsDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
                         android:lineSpacingExtra="3dp"
                         android:layout_marginBottom="12dp"/>
@@ -416,7 +416,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="八神"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.06"
@@ -425,7 +425,7 @@
                         android:id="@+id/expGodsDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
                         android:lineSpacingExtra="3dp"
                         android:layout_marginBottom="14dp"/>
@@ -440,7 +440,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="各宫详解"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.06"
@@ -449,14 +449,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="逐宫列出天盘加地盘之干，与星、门、神的组合，并给出这一宫的结论。"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_secondary"
                         android:layout_marginBottom="6dp"/>
                     <TextView
                         android:id="@+id/expPalacesDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
                         android:lineSpacingExtra="3dp"
                         android:layout_marginBottom="14dp"/>
@@ -471,7 +471,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="格局克应 · 吉凶诸格"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.06"
@@ -480,14 +480,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="十干克应诸格，并查击刑、门迫、入墓、五不遇等忌例；命中才列。"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_secondary"
                         android:layout_marginBottom="6dp"/>
                     <TextView
                         android:id="@+id/expGejuKeying"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
                         android:lineSpacingExtra="3dp"
                         android:layout_marginBottom="14dp"/>
@@ -502,7 +502,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="排盘依据"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.06"
@@ -511,14 +511,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="列本盘四柱、局数与起局规则，依《烟波钓叟歌》为准，便于核对。"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_secondary"
                         android:layout_marginBottom="6dp"/>
                     <TextView
                         android:id="@+id/expPaipanYiju"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/text_secondary"
                         android:lineSpacingExtra="4dp"/>
                 </LinearLayout>

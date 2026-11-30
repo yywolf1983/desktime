@@ -8,13 +8,14 @@
     <dimen name="home_time_digit_width">72dp</dimen>
     <dimen name="home_time_digit_height">100dp</dimen>
     <dimen name="home_time_colon_size">64sp</dimen>
+    <dimen name="fs_time_colon">64sp</dimen>
     <dimen name="home_time_container_padding">8dp</dimen>
     <dimen name="home_time_container_margin_bottom">10dp</dimen>
 
     <dimen name="home_date_container_padding_v">6dp</dimen>
     <dimen name="home_date_container_margin_bottom">6dp</dimen>
-    <dimen name="home_date_text_size">20sp</dimen>
-    <dimen name="home_weekday_text_size">15sp</dimen>
-    <dimen name="home_jieqi_text_size">15sp</dimen>
+    <dimen name="home_date_text_size">@dimen/fs_headline</dimen>
+    <dimen name="home_weekday_text_size">@dimen/fs_section</dimen>
+    <dimen name="home_jieqi_text_size">@dimen/fs_section</dimen>
     <dimen name="home_small_button_size">34dp</dimen>
 </resources>

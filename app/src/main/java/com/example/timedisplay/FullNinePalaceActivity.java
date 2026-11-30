@@ -546,8 +546,8 @@ public class FullNinePalaceActivity extends Activity {
             // 宫内四行：宫名+干支 / 九星 / 八门 / 八神+旺衰
             palaceData[i][0] = PALACE_NAMES[i] + " " + tianGan + "/" + diGan;
             palaceData[i][1] = star + "星";
-            palaceData[i][2] = (door != null && !door.isEmpty() ? door : " ") + "门";
-            palaceData[i][3] = god + " " + r.wangCui[i];
+            palaceData[i][2] = (i == 4) ? "寄坤" : door + "门";
+            palaceData[i][3] = (i == 4) ? "中宫不评" : god + " " + r.wangCui[i];
 
             luckData[i] = r.luck[i];
         }
@@ -921,7 +921,7 @@ public class FullNinePalaceActivity extends Activity {
     }
 
     /**
-     * 今日结论拆四层：0 等级词 1 一句主因 2 一句动作 3 关键数字 4 等级配色。
+     * 当前结论拆四层：0 等级词 1 一句主因 2 一句动作 3 关键数字 4 等级配色。
      * 排版由布局负责分层，此处只出内容，避免一个 TextView 里靠换行堆叠。
      */
     private String[] buildVerdict(String[] luckData, int zhiFuPalace, int zhiShiPalace,
@@ -1150,7 +1150,7 @@ public class FullNinePalaceActivity extends Activity {
         return sb.toString();
     }
 
-    /** 今日建议：三条可执行动作。 */
+    /** 当前建议：三条可执行动作。 */
     private String buildActionPlan(String star, String door, int zfPalace, int zsPalace,
                                    String luckyDirs, String unluckyDirs, String[] palaceNames) {
         StringBuilder sb = new StringBuilder();

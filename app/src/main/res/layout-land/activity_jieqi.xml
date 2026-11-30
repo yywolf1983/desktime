@@ -39,7 +39,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="←"
-                        android:textSize="22sp"
+                        android:textSize="@dimen/fs_display"
                         android:textColor="@color/gold" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
@@ -48,7 +48,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="二十四节气"
-                    android:textSize="17sp"
+                    android:textSize="@dimen/fs_lead"
                     android:textColor="@color/gold"
                     android:gravity="center"
                     android:textStyle="bold"
@@ -79,7 +79,7 @@
                         android:id="@+id/jieqiName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="38sp"
+                        android:textSize="@dimen/fs_jieqi_name_land"
                         android:textColor="@color/gold"
                         android:textStyle="bold" android:lineSpacingExtra="4dp" />
 
@@ -87,7 +87,7 @@
                         android:id="@+id/jieqiEnglish"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="15sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/text_primary"
                         android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
 
@@ -95,7 +95,7 @@
                         android:id="@+id/jieqiDate"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="15sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/warning"
                         android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
 
@@ -110,7 +110,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="传统习俗"
-                            android:textSize="15sp"
+                            android:textSize="@dimen/fs_section"
                             android:textColor="@color/gold"
                             android:textStyle="bold"
                             android:letterSpacing="0.05"
@@ -125,7 +125,7 @@
                             android:id="@+id/tradition"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textSize="15sp"
+                            android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="3dp"/>
                     </LinearLayout>
@@ -149,7 +149,7 @@
                                 android:id="@+id/prevJieqi"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="14sp"
+                                android:textSize="@dimen/fs_body"
                                 android:textColor="@color/text_accent"
                                 android:fontFamily="sans-serif-light" android:lineSpacingExtra="4dp" />
                         </LinearLayout>
@@ -164,7 +164,7 @@
                             android:id="@+id/jieqiPhenomenon"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="14sp"
+                            android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:fontFamily="sans-serif-light"
                             android:paddingHorizontal="12dp" android:lineSpacingExtra="4dp" />
@@ -187,7 +187,7 @@
                                 android:id="@+id/nextJieqi"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="14sp"
+                                android:textSize="@dimen/fs_body"
                                 android:textColor="@color/text_accent"
                                 android:fontFamily="sans-serif-light" android:lineSpacingExtra="4dp" />
                         </LinearLayout>
@@ -219,13 +219,13 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/fs_body"
                                 android:textColor="@color/gold" android:lineSpacingExtra="4dp" />
                             <TextView
                                 android:id="@+id/hou1Days"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/fs_section"
                                 android:textColor="@color/gold"
                                 android:textStyle="bold"
                                 android:paddingStart="8dp" android:lineSpacingExtra="4dp" />
@@ -234,7 +234,7 @@
                             android:id="@+id/hou1Desc"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textSize="15sp"
+                            android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_secondary"
                             android:paddingTop="3dp"
                             android:paddingStart="4dp" android:lineSpacingExtra="4dp" />
@@ -262,13 +262,13 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/fs_body"
                                 android:textColor="@color/gold" android:lineSpacingExtra="4dp" />
                             <TextView
                                 android:id="@+id/hou2Days"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/fs_section"
                                 android:textColor="@color/gold"
                                 android:textStyle="bold"
                                 android:paddingStart="8dp" android:lineSpacingExtra="4dp" />
@@ -277,7 +277,7 @@
                             android:id="@+id/hou2Desc"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textSize="15sp"
+                            android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_secondary"
                             android:paddingTop="3dp"
                             android:paddingStart="4dp" android:lineSpacingExtra="4dp" />
@@ -304,13 +304,13 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/fs_body"
                                 android:textColor="@color/gold" android:lineSpacingExtra="4dp" />
                             <TextView
                                 android:id="@+id/hou3Days"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/fs_section"
                                 android:textColor="@color/gold"
                                 android:textStyle="bold"
                                 android:paddingStart="8dp" android:lineSpacingExtra="4dp" />
@@ -319,7 +319,7 @@
                             android:id="@+id/hou3Desc"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textSize="15sp"
+                            android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_secondary"
                             android:paddingTop="3dp"
                             android:paddingStart="4dp" android:lineSpacingExtra="4dp" />
@@ -329,7 +329,7 @@
                         android:id="@+id/daysToNext"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="15sp"
+                        android:textSize="@dimen/fs_body"
                         android:textColor="@color/warning"
                         android:fontFamily="sans-serif-light"
                         android:gravity="center"
@@ -362,7 +362,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="全年节气"
-                        android:textSize="15sp"
+                        android:textSize="@dimen/fs_section"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />

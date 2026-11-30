@@ -1060,7 +1060,7 @@ public class DestinyCalculator {
         sb.append("<br/>月干十神：<font color='#3FA34D'><b>").append(monthShen).append("</b></font>，主事业指引，").append(getTenGodExplanation(monthShen)).append("。");
         sb.append("<br/><br/>").append(getCareerDirectionDetail(wuXing, monthShen, isStrong, isWeak));
         sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>");
-        if (isStrong) sb.append("今年优先争取「带团队的项目」，别急着换赛道——身强任事，换赛道反而消耗。");
+        if (isStrong) sb.append("当前阶段优先争取「带团队的项目」，别急着换赛道——身强任事，换赛道反而消耗。");
         else if (isWeak) sb.append("先找能给你背书的人或平台，再谈独立开局面——身弱借力，比硬拼省一半力气。");
         else sb.append("保持现在的节奏，把一件事做深，别同时开三条线。");
         return sb.toString();
@@ -1128,7 +1128,7 @@ public class DestinyCalculator {
         sb.append("<br/><br/>").append(getWealthStyleDetail(wuXing, isStrong, isWeak));
         sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>");
         if (isStrong) sb.append("先把收入结构列出来，只留一条主线加一条副线，砍掉第三条。");
-        else if (isWeak) sb.append("今年不新开投资，先把已有的账收干净；借钱给人一律不借。");
+        else if (isWeak) sb.append("当前阶段不新开投资，先把已有的账收干净；借钱给人一律不借。");
         else sb.append("按比例存：收入三成先存下，剩下的再谈投资。");
         return sb.toString();
     }
@@ -1808,8 +1808,14 @@ public class DestinyCalculator {
             if (zhiArr[i].equals(timeZhi)) timeIdx = i;
         }
         if (monthIdx < 0 || timeIdx < 0) return "未知";
-        // 命宫地支 = (14 - monthIdx + timeIdx) % 12
-        int mgIdx = (14 - monthIdx + timeIdx) % 12;
+        // 命宫速算（三命通会口径）：月数、时数均从寅起算（寅=1、卯=2……子=11、丑=12），
+        // 两数相加，小于 14 用 14 减，不小于 14 用 26 减，得数从寅起数定命宫地支。
+        // 原实现把「月减时加」且固定 14 减、从子起数，与通行算法口径不符。
+        int monthNum = Math.floorMod(monthIdx - 2, 12) + 1;   // 子=0 的下标换算为寅=1 的月数
+        int timeNum = Math.floorMod(timeIdx - 2, 12) + 1;     // 子=0 的下标换算为寅=1 的时数
+        int sum = monthNum + timeNum;
+        int mgNum = sum < 14 ? 14 - sum : 26 - sum;
+        int mgIdx = Math.floorMod(mgNum + 1, 12);             // 寅的下标为 2，从寅顺数第 mgNum 位
         String mgZhi = zhiArr[mgIdx];
         // 命宫天干用五虎遁（年干起月法）
         String[] ganArr = {"甲","乙","丙","丁","戊","己","庚","辛","壬","癸"};

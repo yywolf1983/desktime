@@ -1069,7 +1069,7 @@ public class MainActivity extends Activity {
 
         batteryPercentTextView = new TextView(this);
         batteryPercentTextView.setText("--%");
-        batteryPercentTextView.setTextSize(11);
+        TextSizes.apply(batteryPercentTextView, R.dimen.fs_caption);
         batteryPercentTextView.setTextColor(0xFFFFD27F);   // 金色调，与首页整体风格一致
         batteryPercentTextView.setIncludeFontPadding(false);
         batteryPercentTextView.setTypeface(android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL));
@@ -1219,7 +1219,7 @@ public class MainActivity extends Activity {
         countdownEntryContainer.setLayoutParams(lp);
 
         countdownEntryText = new TextView(this);
-        countdownEntryText.setTextSize(11);
+        TextSizes.apply(countdownEntryText, R.dimen.fs_caption);
         countdownEntryText.setTextColor(0xFFFFD27F);
         countdownEntryText.setIncludeFontPadding(false);
         countdownEntryText.setTypeface(android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL));
@@ -1325,7 +1325,7 @@ public class MainActivity extends Activity {
             // 已结束：仅文字闪烁红色（背景容器不闪），便于点击停止
             countdownEntryContainer.setVisibility(View.VISIBLE);
             countdownEntryText.setText("倒计时结束");
-            countdownEntryText.setTextSize(12);
+            TextSizes.apply(countdownEntryText, R.dimen.fs_caption);
             countdownEntryText.setTextColor(warn);
             AlphaAnimation blink = new AlphaAnimation(1.0f, 0.2f);
             blink.setDuration(500);
@@ -1345,7 +1345,7 @@ public class MainActivity extends Activity {
             }
             countdownEntryContainer.setVisibility(View.VISIBLE);
             countdownEntryText.setText(text);
-            countdownEntryText.setTextSize(14);
+            TextSizes.apply(countdownEntryText, R.dimen.fs_body);
             countdownEntryText.setTextColor(eyeCatching);
         } else if (total > 0) {
             // 有历史但未运行：显示总时长图标
@@ -1361,13 +1361,13 @@ public class MainActivity extends Activity {
             }
             countdownEntryContainer.setVisibility(View.VISIBLE);
             countdownEntryText.setText(text);
-            countdownEntryText.setTextSize(12);
+            TextSizes.apply(countdownEntryText, R.dimen.fs_caption);
             countdownEntryText.setTextColor(dim);
         } else {
             // 完全无倒计时：显示入口图标（点击可设置）
             countdownEntryContainer.setVisibility(View.VISIBLE);
             countdownEntryText.setText("");
-            countdownEntryText.setTextSize(12);
+            TextSizes.apply(countdownEntryText, R.dimen.fs_caption);
             countdownEntryText.setTextColor(dim);
         }
     }
@@ -1403,18 +1403,18 @@ public class MainActivity extends Activity {
     private String getTimeFortune(String timeZhi) {
         if (timeZhi == null) return "时辰平吉";
         switch (timeZhi) {
-            case "子": return "23–1 点宜睡觉，别熬夜";
-            case "丑": return "1–3 点宜熟睡，别饮酒";
-            case "寅": return "寅时(三至五) 肺经司令 · 宜酣眠润肺，戒妄作劳";
-            case "卯": return "卯时(五至七) 大肠司令 · 宜晨起更衣，温汤徐饮";
-            case "辰": return "辰时(七至九) 胃经司令 · 宜进朝膳，纳谷最良";
-            case "巳": return "巳时(九至十一) 脾经司令 · 宜勤事研习，神气最旺";
-            case "午": return "午时(十一至十三) 心经司令 · 宜小憩养心，戒过劳形";
-            case "未": return "未时(十三至十五) 小肠司令 · 宜午憩稍安，舒体养元";
-            case "申": return "申时(十五至十七) 膀胱司令 · 宜运动饮水，排毒良机";
-            case "酉": return "酉时(十七至十九) 肾经司令 · 宜静养藏精，戒过劳损";
-            case "戌": return "戌时(十九至廿一) 心包司令 · 宜怡情悦性，戒忧思结";
-            case "亥": return "亥时(廿一至廿三) 三焦司令 · 宜濯足安眠，百脉乃通";
+            case "子": return "23–1 点 · 胆经当令，宜入睡，别熬夜";
+            case "丑": return "1–3 点 · 肝经当令，宜熟睡，别饮酒";
+            case "寅": return "3–5 点 · 肺经当令，宜安睡养肺，避免劳累";
+            case "卯": return "5–7 点 · 大肠经当令，宜起床排便，喝杯温水";
+            case "辰": return "7–9 点 · 胃经当令，宜吃好早餐，别空腹";
+            case "巳": return "9–11 点 · 脾经当令，宜专注工作，精力最足";
+            case "午": return "11–13 点 · 心经当令，宜小憩养心，别过劳";
+            case "未": return "13–15 点 · 小肠经当令，宜稍作休息，放松身体";
+            case "申": return "15–17 点 · 膀胱经当令，宜运动多喝水";
+            case "酉": return "17–19 点 · 肾经当令，宜静养休息，别过劳";
+            case "戌": return "19–21 点 · 心包经当令，宜放松心情，少忧思";
+            case "亥": return "21–23 点 · 三焦经当令，宜泡脚安眠，早休息";
             default: return "时辰平吉";
         }
     }

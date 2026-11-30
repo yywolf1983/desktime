@@ -132,7 +132,8 @@ public class AuspiciousDayActivity extends Activity {
     private void updateRangeText() {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy年MM月dd日", Locale.CHINA);
         Calendar end = (Calendar) baseCal.clone();
-        end.add(Calendar.DAY_OF_MONTH, RANGE_DAYS);
+        // 基准日算第 1 天，故末日为 base + (RANGE_DAYS - 1)，与原先序遍历的 181 天口径对齐为 180 天。
+        end.add(Calendar.DAY_OF_MONTH, RANGE_DAYS - 1);
         String base = sdf.format(baseCal.getTime());
         String endStr = sdf.format(end.getTime());
         rangeText.setText("自 " + base + " 起 " + RANGE_DAYS + " 天内（至 " + endStr + "）");
@@ -160,7 +161,7 @@ public class AuspiciousDayActivity extends Activity {
             if (i % columns != 0) lp.leftMargin = margin;
             btn.setLayoutParams(lp);
             btn.setText(cat.name);
-            btn.setTextSize(13);
+            TextSizes.apply(btn, R.dimen.fs_note);
             btn.setTextColor(getResources().getColor(R.color.gold_faint));
             btn.setGravity(Gravity.CENTER);
             btn.setPadding(dpToPx(6), dpToPx(10), dpToPx(6), dpToPx(10));
@@ -231,7 +232,7 @@ public class AuspiciousDayActivity extends Activity {
         SimpleDateFormat wdf = new SimpleDateFormat("EEEE", Locale.CHINA);
         Calendar cal = (Calendar) baseCal.clone();
 
-        for (int i = 0; i <= RANGE_DAYS; i++) {
+        for (int i = 0; i < RANGE_DAYS; i++) {
             int y = cal.get(Calendar.YEAR);
             int m = cal.get(Calendar.MONTH) + 1;
             int d = cal.get(Calendar.DAY_OF_MONTH);

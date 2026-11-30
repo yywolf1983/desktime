@@ -328,15 +328,16 @@ public class NinePalacePanel extends View {
     }
 
     // 吉凶等级 -> 颜色（与底部解释文案同源，保证一致）
+    // 提亮暗色档（大吉/大凶/平凶）以改善深色底上的可读性；语义不变：绿=吉、红=凶。
     public static int getLuckColorByLabel(String label) {
         switch (label) {
-            case "大吉": return 0xFF2E9E5B;
-            case "吉":   return 0xFF3FA34D;
-            case "平吉": return 0xFF7CA86A;
+            case "大吉": return 0xFF4FD47E;
+            case "吉":   return 0xFF5FC463;
+            case "平吉": return 0xFF96C288;
             case "平":   return 0xFFE6C46A;
-            case "平凶": return 0xFFC9873F;
-            case "凶":   return 0xFFE0593B;
-            case "大凶": return 0xFFC0392B;
+            case "平凶": return 0xFFE8A854;
+            case "凶":   return 0xFFF07A5E;
+            case "大凶": return 0xFFE8563F;
             default:     return 0xFFE6C46A;
         }
     }
@@ -360,7 +361,9 @@ public class NinePalacePanel extends View {
         Paint.Align oldAlign = textPaint.getTextAlign();
         textPaint.setTextAlign(Paint.Align.LEFT);
 
-        float spaceWidth = textPaint.measureText(" ");
+        // 中文楷体下 measureText(" ") 很窄，会把「门 吉凶 旺衰」挤在一起；
+        // 改用固定分段间距（字高约 0.3 倍），三段视觉上清晰分离。
+        float spaceWidth = Math.max(textPaint.measureText(" "), textPaint.getTextSize() * 0.3f);
         float totalWidth = 0f;
         for (int k = 0; k < segs.length; k++) {
             totalWidth += textPaint.measureText(segs[k]);
@@ -625,15 +628,20 @@ public class NinePalacePanel extends View {
             String guaSymbol = getGuaSymbol(i);
 
             data[i][0] = palaceName;
-            data[i][1] = god + " " + star + "\n" + tianGan + "/" + diGan + "\n" + (door != null && !door.isEmpty() ? door : "") + " " + luck + " " + wangCuiValue;
+            if (i == 4) {
+                // 中宫无门无神，天禽寄坤，仅作标注；不写「门 / 吉凶 / 旺衰」避免误读。
+                data[i][1] = star + "\n" + tianGan + "/" + diGan + "\n寄坤";
+            } else {
+                data[i][1] = god + " " + star + "\n" + tianGan + "/" + diGan + "\n" + door + " " + luck + " " + wangCuiValue;
+            }
 
-            copyPalaceData[i][0] = god;
+            copyPalaceData[i][0] = (i == 4) ? "" : god;
             copyPalaceData[i][1] = star;
-            copyPalaceData[i][2] = door;
+            copyPalaceData[i][2] = (i == 4) ? "" : door;
             copyPalaceData[i][3] = tianGan;
             copyPalaceData[i][4] = diGan;
-            copyPalaceData[i][5] = luck;
-            copyPalaceData[i][6] = wangCuiValue;
+            copyPalaceData[i][5] = (i == 4) ? "" : luck;
+            copyPalaceData[i][6] = (i == 4) ? "" : wangCuiValue;
         }
 
         setPalaceData(data);

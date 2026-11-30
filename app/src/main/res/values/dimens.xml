@@ -1,5 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- ═══════════════════════════════════════════════════════════
+         全项目统一字号阶梯（唯一真源）
+         所有页面的 textSize 一律引用这里的语义档位，禁止再直接写 sp 数值。
+         10 档：caption < note < body < section < lead < title < headline
+                < display < hero < huge
+         归并原则：吸收历史孤例 11/17/19/26sp，按最接近的语义档就近归位。
+         ═══════════════════════════════════════════════════════════ -->
+    <dimen name="fs_caption">12sp</dimen>   <!-- 脚注、角标、微标签（吸收旧 11sp） -->
+    <dimen name="fs_note">13sp</dimen>      <!-- 次要说明、辅助文字 -->
+    <dimen name="fs_body">14sp</dimen>      <!-- 标准正文（使用最广） -->
+    <dimen name="fs_section">15sp</dimen>   <!-- 区块标题、卡片小标题 -->
+    <dimen name="fs_lead">16sp</dimen>      <!-- 强调正文、次级标题（吸收旧 17sp） -->
+    <dimen name="fs_title">18sp</dimen>     <!-- 页面/卡片主标题 -->
+    <dimen name="fs_headline">20sp</dimen>  <!-- 大标题、摘要数字（吸收旧 19sp） -->
+    <dimen name="fs_display">22sp</dimen>   <!-- 数据大字、方位标签 -->
+    <dimen name="fs_hero">24sp</dimen>      <!-- 强调数据（吸收旧 26sp） -->
+    <dimen name="fs_huge">28sp</dimen>      <!-- 特大展示字 -->
+
+    <!-- 展示型大字：按控件语义单独命名，独立于正文阶梯，便于集中管理 -->
+    <dimen name="fs_time_colon">50sp</dimen>          <!-- 首页竖屏时间冒号（values-h700dp 覆盖为 64sp） -->
+    <dimen name="fs_time_colon_land">60sp</dimen>     <!-- 首页横屏时间冒号（横屏留白更宽，故略大） -->
+    <dimen name="fs_jieqi_name">42sp</dimen>          <!-- 节气名竖屏 -->
+    <dimen name="fs_jieqi_name_land">38sp</dimen>     <!-- 节气名横屏 -->
+    <dimen name="fs_cd_digit">46sp</dimen>            <!-- 倒计时 时/分/秒 数字段 -->
+    <dimen name="fs_cd_colon">40sp</dimen>            <!-- 倒计时 冒号 -->
+    <dimen name="fs_preset_name">22sp</dimen>         <!-- 秒表预设方案名 -->
+    <dimen name="fs_picker_cell">26sp</dimen>         <!-- 数值选择弹窗单元格 -->
+
     <!-- 首页顶部尺寸（默认 = 小屏/紧凑排版，屏幕高 < 700dp 时生效） -->
     <!-- 图标栏已改为正常布局行（非覆盖层），内容无需避让，仅留微距 -->
     <dimen name="home_content_padding_top">2dp</dimen>
@@ -8,15 +36,15 @@
     <!-- 大号时间 -->
     <dimen name="home_time_digit_width">58dp</dimen>
     <dimen name="home_time_digit_height">78dp</dimen>
-    <dimen name="home_time_colon_size">50sp</dimen>
+    <dimen name="home_time_colon_size">@dimen/fs_time_colon</dimen>
     <dimen name="home_time_container_padding">5dp</dimen>
     <dimen name="home_time_container_margin_bottom">5dp</dimen>
 
     <!-- 日期 / 星期 / 节气 板块 -->
     <dimen name="home_date_container_padding_v">4dp</dimen>
     <dimen name="home_date_container_margin_bottom">4dp</dimen>
-    <dimen name="home_date_text_size">17sp</dimen>
-    <dimen name="home_weekday_text_size">13sp</dimen>
-    <dimen name="home_jieqi_text_size">13sp</dimen>
+    <dimen name="home_date_text_size">@dimen/fs_lead</dimen>
+    <dimen name="home_weekday_text_size">@dimen/fs_note</dimen>
+    <dimen name="home_jieqi_text_size">@dimen/fs_note</dimen>
     <dimen name="home_small_button_size">28dp</dimen>
 </resources>

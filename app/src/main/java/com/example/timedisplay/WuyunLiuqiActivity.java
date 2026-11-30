@@ -356,8 +356,10 @@ public class WuyunLiuqiActivity extends Activity {
         info.append("<font color='#FFA500'>五行 ").append(WUXING_ZODIAC[index])
             .append("　<font color='" + COLOR_JI + "'>经络 ").append(SHICHEN_ZANGFU[index]).append("经</font>")
             .append("　<font color='#DDA0DD'>方位 ").append(SHICHEN_FANGWEI[index]).append("</font></font><br/>");
-        info.append("<font color='#F3BA66'>纳音 ").append(WUXING_SHEJI[index])
-            .append("　<font color='#FFB84D'>物候 ").append(SHICHEN_WUYIN[index]).append("</font></font>");
+        // WUXING_SHEJI 存的是五行配五常（智/信/仁/礼/义），SHICHEN_WUYIN 存的是五音（宫/商/角/徵/羽），
+        // 旧标签误写为「纳音 / 物候」，与内容不符，按实际口径改为「五常 / 五音」。
+        info.append("<font color='#F3BA66'>五常 ").append(WUXING_SHEJI[index])
+            .append("　<font color='#FFB84D'>五音 ").append(SHICHEN_WUYIN[index]).append("</font></font>");
         if (currentShichenInfo != null) {
             currentShichenInfo.setText(android.text.Html.fromHtml(info.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         }
@@ -482,7 +484,7 @@ public class WuyunLiuqiActivity extends Activity {
         relation.append("<font color='" + COLOR_LIGHT_BLUE + "'><b>运气与时辰关系：</b></font><br/>");
         
         String[][] yunqiShichen = {
-            {"木运", "厥阴风木", "厥阴风木（丑、戌时）：丑时肝经排毒，戌时心包护心", COLOR_JI},
+            {"木运", "厥阴风木", "厥阴风木（丑、戌时）：丑时肝经主疏泄，戌时心包护心", COLOR_JI},
             {"火运", "少阴君火", "少阴君火（午、酉时）：午时心经宜午休，酉时肾经宜静养", COLOR_XIONG},
             {"火运", "少阳相火", "少阳相火（子、亥时）：子时胆经主决断，亥时三焦通百脉宜眠", "#F3BA66"},
             {"土运", "太阴湿土", "太阴湿土（寅、巳时）：寅时肺经宜呼吸，巳时脾经主运化", COLOR_EARTH},
@@ -589,7 +591,7 @@ public class WuyunLiuqiActivity extends Activity {
         detail.append(STATIC_TEACHING);
 
         String zaiQuanName = LIUYI_NAMES[ZAI_QUAN_INDEX[siTianIndex]];
-        detail.append("<font color='" + COLOR_GOLD + "'><b>").append(yearGanZhi).append("年：今年是怎么个气候</b></font><br/>");
+        detail.append("<font color='" + COLOR_GOLD + "'><b>").append(yearGanZhi).append("年：这一年的气候基调</b></font><br/>");
         detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>中运 ").append(zhongYun).append("</font>　定全年基调<br/>");
         detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>司天 ").append(LIUYI_NAMES[siTianIndex]).append("</font>　管上半年<br/>");
         detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>在泉 ").append(zaiQuanName).append("</font>　管下半年<br/>");
@@ -800,9 +802,9 @@ public class WuyunLiuqiActivity extends Activity {
             case "水": color = COLOR_WATER; base = "水运属寒，主封藏润下，应于肾膀胱。"; break;
             default:  color = COLOR_GOLD;   base = "运气不详。"; break;
         }
-        String tendency = taiGuo ? "今年这股气偏<font color='" + COLOR_GOLD + "'>过盛</font>：容易压过别的气，先注意本脏，再注意它克的那一脏。"
-                        : buJi ? "今年这股气偏<font color='" + COLOR_GOLD + "'>不足</font>：容易被别的气压住，同样容易出问题。"
-                        : "今年这股气不偏不倚，气候相对平和。";
+        String tendency = taiGuo ? "这一年这股气偏<font color='" + COLOR_GOLD + "'>过盛</font>：容易压过别的气，先注意本脏，再注意它克的那一脏。"
+                        : buJi ? "这一年这股气偏<font color='" + COLOR_GOLD + "'>不足</font>：容易被别的气压住，同样容易出问题。"
+                        : "这一年这股气不偏不倚，气候相对平和。";
         return "<font color='" + color + "'>" + base + "<br/>" + tendency + "</font>";
     }
     

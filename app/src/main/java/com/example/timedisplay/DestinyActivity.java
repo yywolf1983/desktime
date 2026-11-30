@@ -247,9 +247,11 @@ public class DestinyActivity extends android.app.Activity {
     }
 
     private void populateZodiac() {
-        // 生肖
-        setText(zodiacLabel, "八字属" + zodiac);
-        setText(zodiacYearLabel, "年支 " + yearZhi + "（立春界，可能与农历生肖不同）");
+        // 生肖：三卡结构对齐（大字只放属相一字，小标签放年支，emoji 收尾），
+        // 旧版大字写「八字属马」四字 + 长括号说明，导致该卡高度远超另两卡、排版不一致。
+        setText(zodiacLabel, zodiac);
+        // 与另两卡小标签保持等长单行（「戊 · 土」/「猴」均 3 字内），避免换行破坏三卡对齐。
+        setText(zodiacYearLabel, "年支 " + yearZhi);
         if (zodiacIcon != null) zodiacIcon.setText(zodiacEmoji);
     }
 
