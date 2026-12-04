@@ -358,9 +358,11 @@
         const zhiIndex = DIZHI.indexOf(timeZhi);
         const shouZhiIndex = DIZHI.indexOf(xunShou.charAt(1));
         const steps = (zhiIndex - shouZhiIndex + 12) % 12;
+        // 中宫无门：旬首落中宫时先寄坤二，再从坤二起数（否则会多/少走一宫）
+        const start = xunShouPalace === 4 ? 1 : xunShouPalace;
         const target = isYangDun
-            ? (xunShouPalace + steps) % 9
-            : ((xunShouPalace - steps) % 9 + 9) % 9;
+            ? (start + steps) % 9
+            : ((start - steps) % 9 + 9) % 9;
         return target === 4 ? 1 : target;
     }
 
@@ -435,8 +437,15 @@
     function arrangeTianPanTianGanStandard(diPan, xunShouGan, zhiFuPalace, isYangDun) {
         const ring = [0, 7, 2, 3, 8, 1, 6, 5]; // 坎 艮 震 巽 离 坤 兑 乾
         const diRing = ring.map(k => diPan[k]); // 地盘在八卦环序中的 8 个干
-        let ganPos = 5; // 默认坤（若旬首六仪在中宫）
-        for (let k = 0; k < 8; k++) if (diRing[k] === xunShouGan) { ganPos = k; break; }
+        let centerGan = diPan[4]; // 中宫干默认不随盘转
+        let ganPos = diRing.indexOf(xunShouGan);
+        if (ganPos < 0) {
+            // 旬首六仪在中宫：按「禽寄坤」处理——与坤二宫的干互换后参与旋转，
+            // 坤二原干退回中宫，保证「值符宫天盘干 = 旬首干」恒成立。
+            ganPos = ring.indexOf(1);
+            centerGan = diPan[1];
+            diRing[ganPos] = xunShouGan;
+        }
         const ringPosOf = (palace) => {
             const seat = palace === 4 ? 1 : palace;
             for (let k = 0; k < 8; k++) if (ring[k] === seat) return k;
@@ -445,7 +454,7 @@
         const offset = (ringPosOf(zhiFuPalace) - ganPos + 8) % 8;
         const result = new Array(9);
         for (let k = 0; k < 8; k++) result[ring[k]] = diRing[(k - offset + 8) % 8];
-        result[4] = diPan[4]; // 中宫干不旋转
+        result[4] = centerGan;
         return result;
     }
 
@@ -844,7 +853,9 @@
 
         // 值符随时干：时干为六甲(甲)时不入地盘，取其遁首六仪(旬首六仪)所在宫
         const zhiFuGan = (timeGan === '甲') ? xunShouGan : timeGan;
-        const zhiFuPalace = getShiGanPosition(diPan, zhiFuGan);
+        const zhiFuPalaceRaw = getShiGanPosition(diPan, zhiFuGan);
+        // 时干落中宫：中宫无星门神，值符宫一律寄坤二，出口即转换，下游不再各转一次
+        const zhiFuPalace = zhiFuPalaceRaw === 4 ? 1 : zhiFuPalaceRaw;
         const zhiShiPalace = getZhiShiPalace(xunShouPalace, xunShou, timeZhi, isYangDun);
 
         const nineStars = arrangeNineStarsStandard(zhiFuStar, zhiFuPalace, isYangDun);

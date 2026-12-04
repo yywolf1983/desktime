@@ -124,7 +124,9 @@ public final class QiMenCalculator {
 
         // 值符随时干：时干为六甲(甲)时不入地盘，取其遁首六仪(旬首六仪)所在宫，即局数宫
         String zhiFuGan = "甲".equals(timeGan) ? r.xunShouGan : timeGan;
-        r.zhiFuPalace = getShiGanPosition(r.diPanTianGan, zhiFuGan);
+        // 时干落中宫：中宫无星门神，值符宫一律寄坤二（出口即转，下游不再各转一次）
+        int zhiFuPalaceRaw = getShiGanPosition(r.diPanTianGan, zhiFuGan);
+        r.zhiFuPalace = (zhiFuPalaceRaw == 4) ? 1 : zhiFuPalaceRaw;
         r.zhiShiPalace = getZhiShiPalace(xunShouPalace, r.xunShou, timeZhi, r.isYangDun);
 
         r.nineStars = arrangeNineStarsStandard(r.zhiFuStar, r.zhiFuPalace, r.isYangDun);
@@ -315,9 +317,11 @@ public final class QiMenCalculator {
         int steps = (zhiIndex - shouZhiIndex + 12) % 12; // 与旬首地支的顺逆差值（0..9）
 
         // 九宫数序：本类宫序即 0..8 对应洛书 1..9，顺数 +、逆数 −，按 9 取模
+        // 中宫无门：旬首落中宫时先寄坤二，再从坤二起数
+        int start = (xunShouPalace == 4) ? 1 : xunShouPalace;
         int target = isYangDun
-                ? (xunShouPalace + steps) % 9
-                : ((xunShouPalace - steps) % 9 + 9) % 9;
+                ? (start + steps) % 9
+                : ((start - steps) % 9 + 9) % 9;
         // 中宫无门，寄坤二
         return target == 4 ? 1 : target;
     }
@@ -430,16 +434,24 @@ public final class QiMenCalculator {
             diRing[k] = diPan[ring[k]];
         }
 
-        int ganPos = 5; // 旬首六仪若在中宫，寄坤二宫
+        // 旬首六仪在中宫：按「禽寄坤」与坤二宫的干互换后参与旋转，坤二原干退回中宫，
+        // 保证「值符宫天盘干 = 旬首干」恒成立（旧实现默认 ganPos=5 并用坤位干顶替，天盘干错位）
+        String centerGan = diPan[4];
+        int ganPos = -1;
         for (int k = 0; k < 8; k++) {
             if (diRing[k].equals(xunShouGan)) { ganPos = k; break; }
+        }
+        if (ganPos < 0) {
+            ganPos = ringPositionOf(1, ring);
+            centerGan = diPan[1];
+            diRing[ganPos] = xunShouGan;
         }
 
         int offset = (ringPositionOf(zhiFuPalace, ring) - ganPos + 8) % 8;
         for (int k = 0; k < 8; k++) {
             tianPan[ring[k]] = diRing[(k - offset + 8) % 8];
         }
-        tianPan[4] = diPan[4];
+        tianPan[4] = centerGan;
         return tianPan;
     }
 
