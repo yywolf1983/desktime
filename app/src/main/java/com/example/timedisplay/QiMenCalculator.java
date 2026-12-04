@@ -12,10 +12,11 @@ import java.util.HashMap;
  *
  * 算法要点（统一定义）：
  *  - 用局：按节气 + 节气内第几天（三元上/中/下元）查表。
- *  - 地盘：阳遁自局数宫顺排戊己庚辛壬癸丁丙乙；阴遁自局数宫逆排戊乙丙丁癸壬辛庚己。
+ *  - 地盘：九干固定次序戊己庚辛壬癸丁丙乙，自局数宫起，阳遁顺行(+1)、阴遁逆行(−1)。
  *  - 旬首：时辰干支落于六十甲子哪一旬，其值符星/值使门 = 地盘该旬首宫的固定九星/八门（中宫寄坤）。
  *  - 天盘：随值符旋转，使「旬首六仪」（值符星携带之干）落值符宫。
- *  - 旺衰：以「宫五行」为用神、「节气月令五行」为时令判定旺相休囚死。
+ *  - 旺衰：以「宫五行」为用神、「节气月令五行」为时令，按「当令者旺、令生者相、
+ *          生令者休、克令者囚、令克者死」判定旺相休囚死（囚/死方向不可对调）。
  *  - 吉凶：综合星、门、神、旺衰打分得到 大吉/吉/平吉/平/平凶/凶/大凶。
  */
 public final class QiMenCalculator {
@@ -240,22 +241,22 @@ public final class QiMenCalculator {
 
     // ===================== 地盘 / 天盘 =====================
 
-    /** 排地盘三奇六仪（标准算法）。 */
+    /**
+     * 排地盘三奇六仪。九干固定次序「戊己庚辛壬癸丁丙乙」（六仪在前、三奇倒序在后），
+     * 自「局数宫」起布：阳遁按九宫数序顺行(+1)，阴遁逆行(−1)。
+     *
+     * 阴遁的「逆布六仪、顺布三奇」等价于【整条序列逆行】，不能再把序列本身也反转，
+     * 否则方向被抵消两次：阴一局会与阳一局完全相同，夏至→大雪半年内地盘全错。
+     * 校验：阳一局 坎戊·坤己·震庚·巽辛·中壬·乾癸·兑丁·艮丙·离乙；
+     *       阴九局 坎乙·坤丙·震丁·巽癸·中壬·乾辛·兑庚·艮己·离戊。
+     */
     public static String[] arrangeDiPanTianGanStandard(int ju) {
         String[] result = new String[9];
-        String[] yangOrder = {"戊", "己", "庚", "辛", "壬", "癸", "丁", "丙", "乙"};
-        String[] yinOrder  = {"戊", "乙", "丙", "丁", "癸", "壬", "辛", "庚", "己"};
-
-        if (ju > 0) {
-            int startPos = ju - 1;
-            for (int i = 0; i < 9; i++) {
-                result[(startPos + i) % 9] = yangOrder[i];
-            }
-        } else {
-            int startPos = (-ju) - 1;
-            for (int i = 0; i < 9; i++) {
-                result[(startPos - i + 9) % 9] = yinOrder[i];
-            }
+        String[] order = {"戊", "己", "庚", "辛", "壬", "癸", "丁", "丙", "乙"};
+        int startPos = Math.abs(ju) - 1;
+        for (int i = 0; i < 9; i++) {
+            int pos = ju > 0 ? (startPos + i) % 9 : (startPos - i + 9) % 9;
+            result[pos] = order[i];
         }
         return result;
     }
@@ -292,25 +293,33 @@ public final class QiMenCalculator {
     }
 
     /**
-     * 值使门落宫：从旬首本宫（地盘旬首六仪宫）起，按「时支与旬首地支的差值」顺（阳）/逆（阴）移动。
-     * 注意：步数必须用「时支序数 − 旬首地支序数」(0..11)，而不能用「时支绝对序数 − 1」，
-     * 否则只对甲子旬正确，甲戌/甲申/甲午/甲辰/甲寅旬（含其甲X时）会整体错位。
-     * 例：甲戌时（甲戌旬，旬首地支=戌）→ 时支戌与旬首戌差 0 → 值使仍落旬首宫。
+     * 值使门落宫（转盘口径）：从旬首本宫（地盘旬首六仪宫）起，按「时支与旬首地支的差值」
+     * 沿【九宫数序】顺（阳）/逆（阴）数步，中宫寄坤二。
+     *
+     * 关键：值使「推数」走的是九宫数字序（坎1→坤2→震3→巽4→中5→乾6→兑7→艮8→离9→坎1），
+     * 不是后天八卦外围环序（坎→艮→震→巽→离→坤→兑→乾）。后者只用于星/门/神「排布」时的整体旋转。
+     * 两者混用会让值使落宫错位（如阳遁一局甲子旬己巳时应落乾六，误用环序则落坤二）。
+     *
+     * 步数必须用「时支序数 − 旬首地支序数」(0..9)，才对甲戌/甲申/甲午/甲辰/甲寅各旬均正确。
+     * 落中宫（宫序4）时因中宫无门，寄坤二（宫序1）。
+     *
+     * 算例校验：
+     *  - 阳遁一局甲子旬己巳时：坎一(0)+5=乾六(5) ✓
+     *  - 阳遁三局甲子旬己巳时：震三(2)+5=艮八(7) ✓
+     *  - 阴遁六局甲寅旬戊午时：坎一(0)−4=乾六(5) ✓
+     *  - 阴遁六局甲寅旬癸亥时：坎一(0)−9=坎一(0)（伏吟）✓
      */
     public static int getZhiShiPalace(int xunShouPalace, String xunShou, String timeZhi, boolean isYangDun) {
         int zhiIndex = Arrays.asList(DIZHI).indexOf(timeZhi);
         int shouZhiIndex = Arrays.asList(DIZHI).indexOf(xunShou.substring(1)); // 旬首地支
-        int steps = (zhiIndex - shouZhiIndex + 12) % 12; // 与旬首地支的顺逆差值（0..11）
+        int steps = (zhiIndex - shouZhiIndex + 12) % 12; // 与旬首地支的顺逆差值（0..9）
 
-        // 八门只占八宫（中宫无门，旬首落中宫时寄坤二宫），须按后天八卦环序移动，不能按 9 取模
-        int[] ring = {0, 7, 2, 3, 8, 1, 6, 5}; // 坎→艮→震→巽→离→坤→兑→乾（本类宫序：坎0 坤1 震2 巽3 中4 乾5 兑6 艮7 离8）
-        int seat = (xunShouPalace == 4) ? 1 : xunShouPalace;
-        int pos = 0;
-        for (int k = 0; k < 8; k++) {
-            if (ring[k] == seat) { pos = k; break; }
-        }
-        int target = isYangDun ? (pos + steps) % 8 : ((pos - steps) % 8 + 8) % 8;
-        return ring[target];
+        // 九宫数序：本类宫序即 0..8 对应洛书 1..9，顺数 +、逆数 −，按 9 取模
+        int target = isYangDun
+                ? (xunShouPalace + steps) % 9
+                : ((xunShouPalace - steps) % 9 + 9) % 9;
+        // 中宫无门，寄坤二
+        return target == 4 ? 1 : target;
     }
 
     /**
@@ -453,14 +462,16 @@ public final class QiMenCalculator {
         return eightGods;
     }
 
+    /**
+     * 取日柱所属旬的空亡。日柱可以是六十甲子中任意一个（不一定是旬首），
+     * 故必须按其在六十甲子中的序号整除 10 定旬；旧实现只匹配六个旬首日柱，
+     * 导致其余 54 个日柱一律返回空串、空亡扣分几乎从不生效。
+     */
     private static String kongWangOfDay(String dayPillar) {
         if (dayPillar == null || dayPillar.length() < 2) return "";
-        for (int i = 0; i < LIUJIAZI.length; i += 10) {
-            if (LIUJIAZI[i].equals(dayPillar)) {
-                return new String[]{"戌亥", "申酉", "午未", "辰巳", "寅卯", "子丑"}[i / 10];
-            }
-        }
-        return "";
+        int idx = Arrays.asList(LIUJIAZI).indexOf(dayPillar);
+        if (idx < 0) return "";
+        return new String[]{"戌亥", "申酉", "午未", "辰巳", "寅卯", "子丑"}[idx / 10];
     }
 
     private static boolean isPalaceInKongWang(int palace, String kongWang) {
@@ -476,7 +487,11 @@ public final class QiMenCalculator {
 
     /**
      * 计算各宫旺相休囚死：以「宫五行」为用神，「节气月令五行」为时令。
-     * 用神=时令→旺；时令生用神→相；用神生时令→休；时令克用神→囚；用神克时令→死。
+     * 标准口诀「当令者旺、令生者相、生令者休、克令者囚、令克者死」：
+     * 用神=时令→旺；时令生用神→相；用神生时令→休；用神克时令→囚；时令克用神→死。
+     * 校验（春月木当令）：木旺、火相、水休、金囚、土死。
+     * 注意「囚/死」方向极易混淆：克令者（用神克时令）被当令之气反制，为「囚」；
+     * 令克者（时令克用神）气绝无力，为「死」。二者不可对调。
      */
     public static String[] calculateWangCui(String jieqi) {
         String[] wangCui = new String[9];
@@ -490,10 +505,10 @@ public final class QiMenCalculator {
                 wangCui[i] = "相";
             } else if (isSheng(yongWuXing, lingWuXing)) {
                 wangCui[i] = "休";
-            } else if (isKe(lingWuXing, yongWuXing)) {
-                wangCui[i] = "囚";
+            } else if (isKe(yongWuXing, lingWuXing)) {
+                wangCui[i] = "囚";   // 克令者囚：用神克时令
             } else {
-                wangCui[i] = "死";
+                wangCui[i] = "死";   // 令克者死：时令克用神
             }
         }
         return wangCui;

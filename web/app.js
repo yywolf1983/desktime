@@ -815,8 +815,8 @@ function renderNinePalace(palaceData) {
                     <span class="di-gan">${data.diGan}</span>
                 </div>
                 <div class="palace-footer">
-                    <span class="palace-wangcui">${data.wangCui}</span>
-                    <span class="palace-luck ${data.luck.toLowerCase()}">${data.luck}</span>
+                    <span class="palace-wangcui">${index === 4 ? '' : data.wangCui}</span>
+                    <span class="palace-luck ${data.luck.toLowerCase()}">${index === 4 ? '' : data.luck}</span>
                 </div>
             </div>
         `;
@@ -862,7 +862,8 @@ function copyPaiPan(palaceData) {
         text += ' ' + data.star;
         if (data.door) text += ' ' + data.door;
         text += ' ' + data.tianGan + '/' + data.diGan;
-        text += ' ' + data.luck + ' ' + data.wangCui + '\n';
+        if (i !== 4) text += ' ' + data.luck + ' ' + data.wangCui;
+        text += '\n';
     }
 
     navigator.clipboard.writeText(text).then(() => {

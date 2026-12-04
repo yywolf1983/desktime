@@ -705,20 +705,28 @@ public class MainActivity extends Activity {
         String fourPillars = yearPillar + " " + monthPillar + " " + dayPillar + " " + timePillar;
         fourPillarsTextView.setText(fourPillars);
 
-        // 更新时辰运势：上行：时辰+当令，下行：宜xxx（两行分别显示，避免低分辨率挤在一行）
-        String timeZhi = timePillar.length() >= 2 ? timePillar.substring(1, 2) : "子";
-        String fortune = getTimeFortune(timeZhi);
-        if (fortune != null) {
-            fortune = fortune.replace(" · ", "\n");
-        }
-        timeFortuneTextView.setText(fortune);
-
         // 获取当前节气与节气内第几天（三元），统一使用 JieqiData，与奇门遁甲页保持一致
         String jieqi = JieqiData.getCurrentJieqi(calendar);
         int dayInJieqi = JieqiData.getDaysIntoJieqi(calendar, jieqi) + 1; // 转 1 基（1..15）
 
         // 更新奇门排盘（统一调用 QiMenCalculator 单一算法）
         ninePalacePanel.calculateQiMenPanel(yearPillar, monthPillar, dayPillar, timePillar, jieqi, dayInJieqi);
+
+        // 第一行：当前经络信息；第二行：九宫当前汇总（趋势 + 值使门建议），均不超过一行
+        String timeZhi = timePillar.length() >= 2 ? timePillar.substring(1, 2) : "子";
+        String fortune = getTimeFortune(timeZhi);
+        String meridian = "经气当令";
+        String meridianDetail = "";
+        if (fortune != null && fortune.contains(" · ")) {
+            String rest = fortune.split(" · ", 2)[1];
+            String[] parts = rest.split("，", 2);
+            meridian = parts.length > 0 ? parts[0] : "经气当令";
+            if (parts.length > 1) {
+                meridianDetail = parts[1].replaceFirst("^宜", "");
+            }
+        }
+        String qimenHint = buildQimenHint(ninePalacePanel.getCopyZhiShi());
+        timeFortuneTextView.setText(meridian + " · " + meridianDetail + "\n" + qimenHint);
 
         // 更新九宫格解释
         updateNinePalaceExplanation(yearPillar, monthPillar, dayPillar, timePillar);
@@ -835,11 +843,13 @@ public class MainActivity extends Activity {
             String[] stars = ninePalacePanel.getCopyStars();
             String dGan = (dayPillar != null && dayPillar.length() >= 1) ? dayPillar.substring(0, 1) : null;
             String tGan = (timePillar != null && timePillar.length() >= 1) ? timePillar.substring(0, 1) : null;
-            panGejuTextView.setText(android.text.Html.fromHtml(
-                QiMenGeJu.buildBriefGeJu(tianPan, diPan, doors, gods, stars, dGan, tGan, timePillar,
-                                         ninePalacePanel.getCopyZhiShiPalace(),
-                                         ninePalacePanel.getCopyXunShou()),
-                android.text.Html.FROM_HTML_MODE_LEGACY));
+            String geju = QiMenGeJu.buildBriefGeJu(tianPan, diPan, doors, gods, stars, dGan, tGan, timePillar,
+                                                   ninePalacePanel.getCopyZhiShiPalace(),
+                                                   ninePalacePanel.getCopyXunShou());
+            if (geju == null || geju.trim().isEmpty()) {
+                geju = buildLuckSummary(ninePalacePanel.getCopyLucks());
+            }
+            panGejuTextView.setText(android.text.Html.fromHtml(geju, android.text.Html.FROM_HTML_MODE_LEGACY));
         }
     }
     
@@ -1400,6 +1410,49 @@ public class MainActivity extends Activity {
 
 
     
+    /** 无特定格局时列出吉宫与凶宫，保证下方吉凶始终可见。 */
+    private String buildLuckSummary(String[] lucks) {
+        if (lucks == null || lucks.length < 9) return "吉｜—　凶｜—";
+        String[] names = {"坎一", "坤二", "震三", "巽四", "乾六", "兑七", "艮八", "离九"};
+        StringBuilder ji = new StringBuilder(), xiong = new StringBuilder();
+        for (int i = 0; i < 9; i++) {
+            if (i == 4) continue;
+            String luck = lucks[i] == null ? "" : lucks[i];
+            String name = names[i > 4 ? i - 1 : i];
+            if (luck.contains("吉")) {
+                if (ji.length() > 0) ji.append("、");
+                ji.append(name);
+            } else if (luck.contains("凶")) {
+                if (xiong.length() > 0) xiong.append("、");
+                xiong.append(name);
+            }
+        }
+        return "吉｜" + (ji.length() == 0 ? "无明显吉宫" : ji)
+                + "<br>凶｜" + (xiong.length() == 0 ? "无明显凶宫" : xiong);
+    }
+
+    /** 九宫当前汇总：只给出口语化的值使门提示。 */
+    private String buildQimenHint(String zhiShi) {
+        String door = zhiShi == null || zhiShi.isEmpty() ? "门"
+                : (zhiShi.endsWith("门") ? zhiShi : zhiShi + "门");
+        return "值使" + door + "，" + doorHint(zhiShi) + "。";
+    }
+
+    private String doorHint(String zhiShi) {
+        String door = zhiShi == null ? "" : zhiShi.replace("门", "");
+        switch (door) {
+            case "休": return "主休整沟通";
+            case "生": return "主推进合作";
+            case "伤": return "主竞争损耗";
+            case "杜": return "主蓄力谋划";
+            case "景": return "主沟通展示";
+            case "死": return "主收尾守成";
+            case "惊": return "主口舌扰动";
+            case "开": return "主开创通达";
+            default: return "按节奏推进";
+        }
+    }
+
     private String getTimeFortune(String timeZhi) {
         if (timeZhi == null) return "时辰平吉";
         switch (timeZhi) {

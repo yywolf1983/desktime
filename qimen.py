@@ -296,24 +296,21 @@ class QiMenDunJia:
         return 1
     
     def pai_dipan(self, ju, yinyang):
-        """排地盘三奇六仪（标准算法，移植自Java版 arrangeDiPanTianGanStandard）
-        阳遁：从局数宫开始，顺排 戊己庚辛壬癸丁丙乙
-        阴遁：从局数宫开始，逆排 戊乙丙丁癸壬辛庚己
+        """排地盘三奇六仪（与 App QiMenCalculator / web/qimen.js 同口径）
+        九干固定次序「戊己庚辛壬癸丁丙乙」，自局数宫起布：
+        阳遁按九宫数序顺行(+1)，阴遁逆行(−1)。
+        阴遁「逆布六仪、顺布三奇」等价于整条序列逆行，不可再反转序列本身，
+        否则方向被抵消两次（阴一局会与阳一局完全相同）。
+        校验：阳一局 坎戊·坤己·震庚·巽辛·中壬·乾癸·兑丁·艮丙·离乙；
+              阴九局 坎乙·坤丙·震丁·巽癸·中壬·乾辛·兑庚·艮己·离戊。
         宫位0-8对应：坎一、坤二、震三、巽四、中五、乾六、兑七、艮八、离九
         """
-        yang_order = ["戊", "己", "庚", "辛", "壬", "癸", "丁", "丙", "乙"]
-        yin_order  = ["戊", "乙", "丙", "丁", "癸", "壬", "辛", "庚", "己"]
+        order = ["戊", "己", "庚", "辛", "壬", "癸", "丁", "丙", "乙"]
         result = [""] * 9
-
-        if yinyang == '阳':
-            start_pos = ju - 1
-            for i in range(9):
-                result[(start_pos + i) % 9] = yang_order[i]
-        else:
-            start_pos = ju - 1
-            for i in range(9):
-                result[(start_pos - i + 9) % 9] = yin_order[i]
-
+        start_pos = ju - 1
+        for i in range(9):
+            pos = (start_pos + i) % 9 if yinyang == '阳' else (start_pos - i + 9) % 9
+            result[pos] = order[i]
         return result
 
     def get_xunshou_simple(self, shi_gan, shi_zhi):
@@ -576,9 +573,11 @@ class QiMenDunJia:
         return bashen
 
     def get_wangshuai(self, jieqi=None):
-        """判断旺衰（移植自Java版 calculateWangCui）
+        """判断旺衰（与 App QiMenCalculator / web/qimen.js 同口径）
         以节气月令五行为时令，宫位五行为用神。
-        旺=宫同月令、相=月令生宫、休=宫生月令、囚=月令克宫、死=宫克月令
+        标准口诀「当令者旺、令生者相、生令者休、克令者囚、令克者死」：
+        旺=宫同月令、相=月令生宫、休=宫生月令、囚=宫克月令、死=月令克宫
+        校验（春月木当令）：木旺、火相、水休、金囚、土死。
         """
         def get_yue_ling_wuxing(jq):
             if jq is None: return "木"
@@ -615,15 +614,15 @@ class QiMenDunJia:
 
         for gong_wx in gong_wuxing:
             if gong_wx == ling_wuxing:
-                status = "旺"      # 同者旺
+                status = "旺"      # 当令者旺
             elif is_sheng(ling_wuxing, gong_wx):
-                status = "相"      # 时令生用神
+                status = "相"      # 令生者相：时令生用神
             elif is_sheng(gong_wx, ling_wuxing):
-                status = "休"      # 用神生育令
-            elif is_ke(ling_wuxing, gong_wx):
-                status = "囚"      # 时令克用神
+                status = "休"      # 生令者休：用神生时令
+            elif is_ke(gong_wx, ling_wuxing):
+                status = "囚"      # 克令者囚：用神克时令
             else:
-                status = "死"      # 用神克时令
+                status = "死"      # 令克者死：时令克用神
             wangshuai.append(status)
 
         return wangshuai
@@ -676,25 +675,18 @@ class QiMenDunJia:
         except ValueError:
             self.zhifu_pos = 0
 
-        # 5. 值使落宫：用八卦八宫环序（跳过中宫）移动，非九宫数序
-        #    环序 = {坎0, 艮7, 震2, 巽3, 离8, 坤1, 兑6, 乾5}
-        #    中宫寄坤二：旬首落中宫时 seat = 坤二(1)
+        # 5. 值使落宫：从旬首本宫起，按「时支与旬首地支的差值」沿【九宫数序】
+        #    顺（阳）/逆（阴）数步，中宫寄坤二。与 App QiMenCalculator / web/qimen.js 同口径。
+        #    注意：八卦外围环序只用于星/门/神「排布」的整体旋转，不能用于此处「推数」。
         xunshou_zhi = xunshou[1]  # 旬首地支
         zhi_idx = self.dizhi.index(shi_zhi)
         shou_zhi_idx = self.dizhi.index(xunshou_zhi)
-        steps = (zhi_idx - shou_zhi_idx + 12) % 12  # 0..11
-        ring = [0, 7, 2, 3, 8, 1, 6, 5]
-        seat = 1 if xunshou_palace == 4 else xunshou_palace
-        pos = 0
-        for k in range(8):
-            if ring[k] == seat:
-                pos = k
-                break
+        steps = (zhi_idx - shou_zhi_idx + 12) % 12  # 0..9
         if self.yinyang == '阳':
-            target = (pos + steps) % 8
+            target = (xunshou_palace + steps) % 9
         else:
-            target = ((pos - steps) % 8 + 8) % 8
-        self.zhishi_pos = ring[target]
+            target = ((xunshou_palace - steps) % 9 + 9) % 9
+        self.zhishi_pos = 1 if target == 4 else target  # 中宫无门，寄坤二
     
     def print_jiugong_layout(self):
         """修正九宫打印顺序（洛书标准顺序：坎1、坤2、震3、巽4、中5、乾6、兑7、艮8、离9）"""

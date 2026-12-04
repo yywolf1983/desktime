@@ -472,6 +472,7 @@ public class NinePalacePanel extends View {
     public String[] getCopyTianPan() { return columnOf(copyPalaceData, 3); }
     public String[] getCopyDiPan() { return columnOf(copyPalaceData, 4); }
     public String[] getCopyStars() { return columnOf(copyPalaceData, 1); }
+    public String[] getCopyLucks() { return columnOf(copyPalaceData, 5); }
 
     private static String[] columnOf(String[][] src, int col) {
         if (src == null) return null;

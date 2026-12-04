@@ -331,10 +331,10 @@ function renderAnalysisGrid(palaceData) {
         if (d.star) tags.push(`星 ${d.star}`);
         if (d.door) tags.push(`门 ${d.door}`);
         tags.push(`干 ${d.tianGan}/${d.diGan}`);
-        tags.push(`旺衰 ${d.wangCui}`);
+        if (d.wangCui) tags.push(`旺衰 ${d.wangCui}`);
         return `
             <div class="palace-detail ${cls}">
-                <div class="pd-head"><span class="pd-name">${name} · ${d.direction}</span><span class="pd-luck">${d.luck}</span></div>
+                <div class="pd-head"><span class="pd-name">${name} · ${d.direction}</span><span class="pd-luck">${i === 4 ? '' : d.luck}</span></div>
                 <p class="pd-tags">${tags.join(' · ')}</p>
                 <p class="pd-why">${palaceSummary(d)}</p>
                 <p class="pd-act">用法：${d.door && DOOR_TABLE[d.door] ? DOOR_TABLE[d.door].act : '中宫不排门，宜守'}</p>

@@ -3,10 +3,11 @@
  *
  * 算法移植自 Java 端 QiMenCalculator / JieqiData（已与标准奇门规则核对）：
  *  - 用局：节气 + 日柱符头（拆补法定三元：上/中/下元）查表
- *  - 地盘：阳遁自局数宫顺排戊己庚辛壬癸丁丙乙；阴遁自局数宫逆排戊乙丙丁癸壬辛庚己
+ *  - 地盘：九干固定次序戊己庚辛壬癸丁丙乙，自局数宫起，阳遁顺行(+1)、阴遁逆行(−1)
  *  - 旬首：时辰干支落于六十甲子哪一旬，值符星/值使门 = 地盘该旬首宫固定九星/八门（中宫寄坤）
  *  - 天盘：随值符旋转，使「旬首六仪」落值符宫（值符随时干）
- *  - 旺衰：以宫五行为用神、节气月令五行为时令，定旺相休囚死
+ *  - 旺衰：以宫五行为用神、节气月令五行为时令，按「当令者旺、令生者相、生令者休、
+ *          克令者囚、令克者死」定旺相休囚死（囚/死方向不可对调）
  *  - 吉凶：综合星、门、神、旺衰打分（大吉/吉/平吉/平/平凶/凶/大凶）
  *
  * 对外暴露 window.QiMenCalc.calculate(date) -> 完整排盘结果。
@@ -315,16 +316,21 @@
     }
 
     /* ===================== 地盘 / 天盘 ===================== */
+    /**
+     * 排地盘三奇六仪。九干固定次序「戊己庚辛壬癸丁丙乙」，自局数宫起布：
+     * 阳遁按九宫数序顺行(+1)，阴遁逆行(−1)。
+     * 阴遁「逆布六仪、顺布三奇」= 整条序列逆行，不可再反转序列本身（双重反转会
+     * 让阴一局与阳一局完全相同）。与 App QiMenCalculator 同一口径。
+     * 校验：阳一局 坎戊·坤己·震庚·巽辛·中壬·乾癸·兑丁·艮丙·离乙；
+     *       阴九局 坎乙·坤丙·震丁·巽癸·中壬·乾辛·兑庚·艮己·离戊。
+     */
     function arrangeDiPanTianGanStandard(ju) {
         const result = new Array(9);
-        const yangOrder = ['戊', '己', '庚', '辛', '壬', '癸', '丁', '丙', '乙'];
-        const yinOrder = ['戊', '乙', '丙', '丁', '癸', '壬', '辛', '庚', '己'];
-        if (ju > 0) {
-            const startPos = ju - 1;
-            for (let i = 0; i < 9; i++) result[(startPos + i) % 9] = yangOrder[i];
-        } else {
-            const startPos = (-ju) - 1;
-            for (let i = 0; i < 9; i++) result[(startPos - i + 9) % 9] = yinOrder[i];
+        const order = ['戊', '己', '庚', '辛', '壬', '癸', '丁', '丙', '乙'];
+        const startPos = Math.abs(ju) - 1;
+        for (let i = 0; i < 9; i++) {
+            const pos = ju > 0 ? (startPos + i) % 9 : (startPos - i + 9) % 9;
+            result[pos] = order[i];
         }
         return result;
     }
@@ -344,20 +350,18 @@
     }
 
     /**
-     * 值使门落宫（转盘口径）：从旬首宫起，按八卦八宫环序移动。
-     * 八卦环序 = {坎0, 艮7, 震2, 巽3, 离8, 坤1, 兑6, 乾5}，跳过中宫。
-     * 步数 = (时支 − 旬首地支 + 12) % 12；中宫寄坤二。
+     * 值使门落宫：从旬首本宫起，按「时支与旬首地支的差值」沿【九宫数序】
+     * 顺（阳）/逆（阴）数步，中宫寄坤二。与 App QiMenCalculator 同一口径。
+     * 注意：八卦外围环序只用于星/门/神「排布」时的整体旋转，不能用于此处「推数」。
      */
     function getZhiShiPalace(xunShouPalace, xunShou, timeZhi, isYangDun) {
         const zhiIndex = DIZHI.indexOf(timeZhi);
         const shouZhiIndex = DIZHI.indexOf(xunShou.charAt(1));
         const steps = (zhiIndex - shouZhiIndex + 12) % 12;
-        const ring = [0, 7, 2, 3, 8, 1, 6, 5]; // 八卦八宫环序
-        const seat = xunShouPalace === 4 ? 1 : xunShouPalace; // 中宫寄坤二
-        let pos = 0;
-        for (let k = 0; k < 8; k++) if (ring[k] === seat) { pos = k; break; }
-        const target = isYangDun ? (pos + steps) % 8 : ((pos - steps) % 8 + 8) % 8;
-        return ring[target];
+        const target = isYangDun
+            ? (xunShouPalace + steps) % 9
+            : ((xunShouPalace - steps) % 9 + 9) % 9;
+        return target === 4 ? 1 : target;
     }
 
     /**
@@ -725,6 +729,9 @@
     }
 
     // 各宫旺相休囚死：用神=宫五行，时令=月令五行
+    // 标准口诀「当令者旺、令生者相、生令者休、克令者囚、令克者死」。
+    // 校验（春月木当令）：木旺、火相、水休、金囚、土死。
+    // 「囚/死」方向：克令者（用神克时令）为囚；令克者（时令克用神）为死，不可对调。
     function calculateWangCui(jieqi) {
         const ling = getYueLingWuXing(jieqi);
         const wc = new Array(9);
@@ -733,8 +740,8 @@
             if (yong === ling) wc[i] = '旺';
             else if (isSheng(ling, yong)) wc[i] = '相';
             else if (isSheng(yong, ling)) wc[i] = '休';
-            else if (isKe(ling, yong)) wc[i] = '囚';
-            else wc[i] = '死';
+            else if (isKe(yong, ling)) wc[i] = '囚';   // 克令者囚
+            else wc[i] = '死';                         // 令克者死
         }
         return wc;
     }
@@ -863,8 +870,13 @@
                                  dayGan, timeGan, sizhu.timePillar, zhiShiPalace, xunShou);
         const luck = new Array(9);
         for (let i = 0; i < 9; i++) {
-            // 中宫天禽寄坤，不参与评级；日空之宫力量打折，与 Android 端一致。
-            let score = luckScore(i === 4 ? '' : nineStars[i], eightDoors[i], eightGods[i], wangCui[i])
+            // 中宫天禽寄坤，不参与评级、格局、空亡与吉宫计数；旺衰同样留空，与 Android 端一致。
+            if (i === 4) {
+                luck[i] = '平';
+                wangCui[i] = '';
+                continue;
+            }
+            let score = luckScore(nineStars[i], eightDoors[i], eightGods[i], wangCui[i])
                       + gj[i][0] + boardBias;
             if (i !== 4 && isPalaceInKongWang(i, kongWangOfDay(sizhu.dayPillar))) score -= 1;
             if (gj[i][1] === 1 && score > 1) score = 1;   // 大凶格局封顶「平吉」
