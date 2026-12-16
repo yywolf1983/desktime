@@ -186,7 +186,7 @@ public class CountdownService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent != null) {
             String action = intent.getAction();
-            if (action == null) return START_STICKY;
+            if (action == null) return START_NOT_STICKY;
             switch (action) {
                 case ACTION_CD_START:
                     startCountdown(intent.getLongExtra(EXTRA_DURATION, 0L));
@@ -205,7 +205,8 @@ public class CountdownService extends Service {
                     break;
             }
         }
-        return START_STICKY;
+        // START_NOT_STICKY：被系统低内存杀掉时不自动重启，避免僵尸 Service
+        return START_NOT_STICKY;
     }
 
     @Override

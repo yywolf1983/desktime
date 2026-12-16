@@ -1481,10 +1481,10 @@ public class MainActivity extends Activity {
 
     private void saveRotationLockState() {
         SharedPreferences.Editor editor = getSharedPreferences("Settings", MODE_PRIVATE).edit();
-        // 同步 commit() 落盘：旋转后若立刻跳转子页面或系统重建 Activity，
-        // 新页面读取时已生效，不会回退到跟随系统方向。
+        // 异步 apply() 落盘：SharedPreferences 内存缓存保证 apply() 后新值立即可读，
+        // 旋转后立刻跳转子页面或系统重建 Activity 时新值已生效，且不会阻塞主线程 ANR。
         editor.putInt("lockedOrientation", lockedOrientation);
-        editor.commit();
+        editor.apply();
     }
 
     // 旋转按钮：在横屏/竖屏之间切换并固定；旋转后锁死当前方向，只有再次点击才会旋转

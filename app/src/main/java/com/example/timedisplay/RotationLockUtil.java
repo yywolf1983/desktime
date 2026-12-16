@@ -39,6 +39,6 @@ public final class RotationLockUtil {
     }
 
     public static void save(Context c, int orientation) {
-        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY, orientation).commit();
+        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY, orientation).apply();
     }
 }

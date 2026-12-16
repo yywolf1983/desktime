@@ -15,6 +15,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <!-- Android 14(API 34)+：specialUse 前台服务必须声明此权限，否则 startForeground 抛 SecurityException -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Android 13(API 33)+：前台 Service 显示通知必须声明此权限，否则前台通知崩溃 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- 注册库：扫描激活码二维码所需权限/特性 -->
     <uses-permission android:name="android.permission.CAMERA" />
