@@ -638,7 +638,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="专业参考"
+                        android:text="专业研判"
                         android:textSize="@dimen/fs_lead"
                         android:textColor="@color/gold_light"
                         android:textStyle="bold"
@@ -660,7 +660,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="八宅吉凶研判"
+                        android:text="八宅吉凶"
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold_light"
                         android:layout_marginBottom="4dp"
@@ -692,7 +692,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="九星飞宫研判"
+                        android:text="九星飞宫"
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold_light"
                         android:layout_marginBottom="4dp"
@@ -724,7 +724,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="八门遁法研判"
+                        android:text="八门吉凶"
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold_light"
                         android:layout_marginBottom="4dp"

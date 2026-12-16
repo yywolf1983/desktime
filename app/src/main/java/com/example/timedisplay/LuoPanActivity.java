@@ -161,8 +161,7 @@ public class LuoPanActivity extends android.app.Activity {
 
     // 八宅吉凶方释义口诀
     private static final String BAZHAI_KOUJUE =
-            "<font color='#7C8C9C'>用法：先看自家大门朝哪一方，再对下表——吉方做主卧、大门，凶方做厕所、储物间这类不常待的地方；不必逐条背。</font><br/>"
-            + "八宅方位吉凶：<br/>"
+            "八宅方位吉凶：<br/>"
             + "• <font color='#3FA34D'><b>生气方</b></font>（大吉）：主丁财两旺，宜主卧、大门；<br/>"
             + "• <font color='#3FA34D'><b>天医方</b></font>（吉）：主祛病延年，宜卧室、静养；<br/>"
             + "• <font color='#3FA34D'><b>延年方</b></font>（吉）：主婚姻和睦，宜卧室、客厅、婚房；<br/>"
@@ -181,13 +180,13 @@ public class LuoPanActivity extends android.app.Activity {
             + "• <font color='#3FA34D'><b>四绿</b></font>（木）→ 文曲，利读书创作；<br/>"
             + "• <font color='#E0593B'><b>五黄</b></font>（土）→ 大煞，主灾祸破财；<br/>"
             + "• <font color='#3FA34D'><b>六白</b></font>（金）→ 武曲，利升职；<br/>"
-            + "• <font color='#E0593B'><b>七赤</b></font>（金）→ 破军，主贼盗官非；<br/>"
+            + "• <font color='#E0593B'><b>七赤</b></font>（金）→ 破军，主盗贼官非；<br/>"
             + "• <font color='#3FA34D'><b>八白</b></font>（土）→ 旺财，利置业投资；<br/>"
             + "• <font color='#3FA34D'><b>九紫</b></font>（火）→ 喜庆，利婚嫁添丁。<br/><br/>";
 
     // 八门性格与用途口诀
     private static final String BAMEN_KOUJUE =
-            "八门吉凶与用途：<br/>"
+            "八门吉凶：<br/>"
             + "• <font color='#3FA34D'><b>开门</b></font>（吉）：通达顺利，宜开业、求职、谈判；<br/>"
             + "• <font color='#3FA34D'><b>休门</b></font>（吉）：百事皆宜，宜婚嫁、求财、休养；<br/>"
             + "• <font color='#3FA34D'><b>生门</b></font>（吉）：财源广进，宜求财、交易、建造；<br/>"
@@ -310,21 +309,21 @@ public class LuoPanActivity extends android.app.Activity {
         String dizhi = MOUNTAIN_DIZHI[mountainIndex];
 
         if (directionInfo != null) directionInfo.setText(bagua + "(" + getDirectionString(normalizedAzimuth) + ")");
-        if (mountainInfo != null) mountainInfo.setText("坐山: " + mountain);
-        if (wuxingInfo != null) wuxingInfo.setText("五行: " + wuxing);
+        if (mountainInfo != null) mountainInfo.setText("坐山：" + mountain);
+        if (wuxingInfo != null) wuxingInfo.setText("五行：" + wuxing);
         if (shierZhixingInfo != null) {
-            shierZhixingInfo.setText(dizhi.isEmpty() ? "地支: —" : "地支: " + dizhi);
+            shierZhixingInfo.setText(dizhi.isEmpty() ? "地支：—" : "地支：" + dizhi);
         }
         if (tianganInfo != null) {
-            tianganInfo.setText(tiangan.isEmpty() ? "天干: —" : "天干: " + tiangan);
+            tianganInfo.setText(tiangan.isEmpty() ? "天干：—" : "天干：" + tiangan);
         }
-        if (baguaInfo != null) baguaInfo.setText("八卦: " + bagua);
-        if (chaoXiangInfo != null) chaoXiangInfo.setText("朝向: " + chaoXiang);
+        if (baguaInfo != null) baguaInfo.setText("八卦：" + bagua);
+        if (chaoXiangInfo != null) chaoXiangInfo.setText("朝向：" + chaoXiang);
         // 纳音依六十甲子（随日柱），神煞依建除十二神（随月建与日支），均非按坐山固定
-        if (nayinInfo != null) nayinInfo.setText("纳音: " + getDayNayin());
-        if (shenshaInfo != null) shenshaInfo.setText("神煞: " + getJianChuShen());
-        if (jixiongInfo != null) jixiongInfo.setText("旺衰: " + getWangShuai(mountain, wuxing));
-        if (diguiInfo != null) diguiInfo.setText("归藏: " + getGuiZang(wuxing));
+        if (nayinInfo != null) nayinInfo.setText("纳音：" + getDayNayin());
+        if (shenshaInfo != null) shenshaInfo.setText("神煞：" + getJianChuShen());
+        if (jixiongInfo != null) jixiongInfo.setText("旺衰：" + getWangShuai(mountain, wuxing));
+        if (diguiInfo != null) diguiInfo.setText("归藏：" + getGuiZang(wuxing));
 
         updateBafangInfo(mountain, chaoXiang, wuxing, bagua, baguaDirIndex);
 
@@ -630,18 +629,19 @@ public class LuoPanActivity extends android.app.Activity {
         String[] bazhaiNames = YOUNIAN_NAMES;
         String[] bazhaiLuck = YOUNIAN_LEVEL;
         String[] bazhaiMeaning = {
-            "平守敦安，宜静不宜动",
-            "丁财俱旺，生气方隆",
-            "康宁攸永，琴瑟和鸣",
-            "疴疾得瘳，贵人相携",
-            "口舌纷然，家室不宁",
-            "桃夭致讼，情好见困",
-            "官灾频仍，破财伤身",
+            "平稳守成，宜静不宜动",
+            "丁财两旺，生气方隆",
+            "婚姻和合，家道兴隆",
+            "祛病延年，贵人扶持",
+            "口舌是非，家宅不宁",
+            "感情纠纷，易生是非",
+            "官非火险，破财伤身",
             "至凶之方，百事俱忌"
         };
         
         StringBuilder sb = new StringBuilder();
         sb.append("<b>八宅（").append(bagua).append("宅）：</b><br/>");
+        sb.append("<font color='#7C8C9C'>吉方宜卧、门，凶方宜厕、储</font><br/><br/>");
 
         // baguaIndex 取自 baguaList（含中宫索引4），故上界为 9；坐山卦不会是中宫
         if (baguaIndex >= 0 && baguaIndex < 9 && baguaIndex != 4) {

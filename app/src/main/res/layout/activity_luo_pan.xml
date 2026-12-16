@@ -290,7 +290,7 @@
                             android:id="@+id/eastZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="方位 · 星【等级】"
+                            android:text="坐向·星【等级】"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -298,7 +298,7 @@
                             android:id="@+id/eastShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="可作 ／ 忌"
+                            android:text="宜 ／ 忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -306,7 +306,7 @@
                             android:id="@+id/eastLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="形势"
+                            android:text="形势宜忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -329,7 +329,7 @@
                             android:id="@+id/southZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="方位 · 星【等级】"
+                            android:text="坐向·星【等级】"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -337,7 +337,7 @@
                             android:id="@+id/southShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="可作 ／ 忌"
+                            android:text="宜 ／ 忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -345,7 +345,7 @@
                             android:id="@+id/southLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="形势"
+                            android:text="形势宜忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -369,7 +369,7 @@
                             android:id="@+id/westZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="方位 · 星【等级】"
+                            android:text="坐向·星【等级】"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -377,7 +377,7 @@
                             android:id="@+id/westShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="可作 ／ 忌"
+                            android:text="宜 ／ 忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -385,7 +385,7 @@
                             android:id="@+id/westLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="形势"
+                            android:text="形势宜忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -409,7 +409,7 @@
                             android:id="@+id/northZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="方位 · 星【等级】"
+                            android:text="坐向·星【等级】"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -417,7 +417,7 @@
                             android:id="@+id/northShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="可作 ／ 忌"
+                            android:text="宜 ／ 忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -425,7 +425,7 @@
                             android:id="@+id/northLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="形势"
+                            android:text="形势宜忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -449,7 +449,7 @@
                             android:id="@+id/southeastZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="方位 · 星【等级】"
+                            android:text="坐向·星【等级】"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -457,7 +457,7 @@
                             android:id="@+id/southeastShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="可作 ／ 忌"
+                            android:text="宜 ／ 忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -465,7 +465,7 @@
                             android:id="@+id/southeastLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="形势"
+                            android:text="形势宜忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -489,7 +489,7 @@
                             android:id="@+id/southwestZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="方位 · 星【等级】"
+                            android:text="坐向·星【等级】"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -497,7 +497,7 @@
                             android:id="@+id/southwestShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="可作 ／ 忌"
+                            android:text="宜 ／ 忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -505,7 +505,7 @@
                             android:id="@+id/southwestLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="形势"
+                            android:text="形势宜忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -529,7 +529,7 @@
                             android:id="@+id/northwestZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="方位 · 星【等级】"
+                            android:text="坐向·星【等级】"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -537,7 +537,7 @@
                             android:id="@+id/northwestShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="可作 ／ 忌"
+                            android:text="宜 ／ 忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -545,7 +545,7 @@
                             android:id="@+id/northwestLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="形势"
+                            android:text="形势宜忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -568,7 +568,7 @@
                             android:id="@+id/northeastZhaoxiang"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="方位 · 星【等级】"
+                            android:text="坐向·星【等级】"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -576,7 +576,7 @@
                             android:id="@+id/northeastShuisha"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="可作 ／ 忌"
+                            android:text="宜 ／ 忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -584,7 +584,7 @@
                             android:id="@+id/northeastLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="形势"
+                            android:text="形势宜忌"
                             android:textSize="@dimen/fs_body"
                             android:textColor="@color/text_primary"
                             android:lineSpacingExtra="4dp"/>
@@ -601,7 +601,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="山水形势"
+                        android:text="山水风水"
                         android:textSize="@dimen/fs_section"
                         android:textColor="@color/gold_light"
                         android:textStyle="bold"

@@ -718,7 +718,7 @@ public class FullNinePalaceActivity extends Activity {
         sbZhifuZhishi.append("<font color='").append(zhiShiColor).append("'><b>值使 ").append(zhiShiDoor).append("门</b></font>")
           .append("（").append(getDoorGrade(zhiShiDoor)).append("）落").append(PALACE_NAMES[zhiShiPalace])
           .append("　<font color='#7C8C9C'>").append(getDoorOneLine(zhiShiDoor)).append("</font><br/>");
-        sbZhifuZhishi.append("<font color='#7C8C9C'>　属性：").append(getDoorOneLine(zhiShiDoor)).append("（依据项，具体动作见下方建议）</font>");
+        sbZhifuZhishi.append("<font color='#7C8C9C'>　动作：").append(getDoorAction(zhiShiDoor)).append("</font>");
         expZhifuZhishi.setText(android.text.Html.fromHtml(sbZhifuZhishi.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         StringBuilder sbGan = new StringBuilder();
@@ -784,17 +784,17 @@ public class FullNinePalaceActivity extends Activity {
         // 方位：只讲「往哪办 / 避什么」，引文与口诀在细节区。
         if (luckyDirections.length() > 0) {
             sbDirection.append("<font color='#3FA34D'><b>吉门方</b></font>　").append(luckyDirections).append("（开休生）<br/>");
-            sbDirection.append("<font color='#7C8C9C'>　办正事往这几个方向：见人、递交、谈条件。</font><br/>");
+            sbDirection.append("<font color='#7C8C9C'>　人话：办正事往这几个方向——见人、递交、谈条件。</font><br/>");
         } else {
             sbDirection.append("吉门方：本局三吉门未落明面，按平宫办。<br/>");
         }
         if (unluckyDirections.length() > 0) {
             sbDirection.append("<font color='#E0593B'><b>凶门方</b></font>　").append(unluckyDirections).append("（死惊伤）<br/>");
-            sbDirection.append("<font color='#7C8C9C'>　能不往就不往；必须去就少停留、别单独去。</font><br/>");
+            sbDirection.append("<font color='#7C8C9C'>　人话：能不往就不往；必须去就少停留、别单独去。</font><br/>");
         }
         if (neutralDirections.length() > 0) {
             sbDirection.append("<font color='#E6C46A'>平门方</font>　").append(neutralDirections).append("（杜景）<br/>");
-            sbDirection.append("<font color='#7C8C9C'>　可去，但别指望有加成。</font><br/>");
+            sbDirection.append("<font color='#7C8C9C'>　人话：可去，但别指望有额外增益。</font><br/>");
         }
         sbDirection.append("<br/><b>旺衰分布</b><br/>");
         if (wangPositions.length() > 0) sbDirection.append("<font color='#3FA34D'>旺</font>：").append(wangPositions).append("（当令有力）<br/>");
@@ -849,7 +849,7 @@ public class FullNinePalaceActivity extends Activity {
                 sbYiJi.append("　· ").append(jiItems[i]).append(i == 2 ? "" : "\n");
             }
         } else {
-            sbYiJi.append("（本局无三凶门）\n　· 本局无明确忌项，按常理办");
+            sbYiJi.append("（本局无死惊伤三凶门）\n　· 本局无明确忌项，按常规行事");
         }
         expYiJi.setText(android.text.Html.fromHtml(sbYiJi.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
@@ -944,7 +944,7 @@ public class FullNinePalaceActivity extends Activity {
 
         String[] grades = {"大吉", "小吉", "平稳", "宜慎"};
         String[] colors = {"#3FA34D", "#9CCB9C", "#E6C46A", "#E0593B"};
-        String[] usable = {"可用", "可用", "平常", "宜缓"};
+        String[] usable = {"可用", "可用", "中平", "宜缓"};
 
         StringBuilder reason = new StringBuilder();
         reason.append(usable[idx]).append("　吉宫 ").append(lucky).append("、凶宫 ").append(unlucky)
@@ -1005,7 +1005,7 @@ public class FullNinePalaceActivity extends Activity {
 
     /** 九星姿态动作。 */
     private String getStarAction(String star) {
-        if (star == null) return "按常理办";
+        if (star == null) return "按常规行事";
         switch (star) {
             case "天蓬": return "不单独行动，不带贵重物品";
             case "天芮": return "宜就医问诊，忌此时谈合作";
@@ -1016,13 +1016,13 @@ public class FullNinePalaceActivity extends Activity {
             case "天柱": return "少表态，先听后说";
             case "天任": return "宜长线、置办、谈条件";
             case "天英": return "少赴宴，防口舌与用火";
-            default: return "按常理办";
+            default: return "按常规行事";
         }
     }
 
     /** 八门动作。 */
     private String getDoorAction(String door) {
-        if (door == null) return "按常理办";
+        if (door == null) return "按常规行事";
         switch (door) {
             case "开": return "见人、递材料、谈条件";
             case "休": return "休整、复盘、见熟人";
@@ -1032,7 +1032,7 @@ public class FullNinePalaceActivity extends Activity {
             case "伤": return "谈判让一步，别起冲突";
             case "死": return "收尾、清理，不启新事";
             case "惊": return "少签约、少表态";
-            default: return "按常理办";
+            default: return "按常规行事";
         }
     }
 
@@ -1139,7 +1139,7 @@ public class FullNinePalaceActivity extends Activity {
 
             String lv = score >= 4 ? "可办" : score >= 2 ? "可办，有保留" : "缓办";
             String color = score >= 4 ? "#3FA34D" : score >= 2 ? "#E6C46A" : "#E0593B";
-            String act = dIdx >= 0 ? DOMAIN_ACTIONS[k][dIdx] : "按常理办";
+            String act = dIdx >= 0 ? DOMAIN_ACTIONS[k][dIdx] : "按常规行事";
 
             sb.append("<b>").append(name).append("</b>　<font color='").append(color).append("'>").append(lv).append("</font>")
               .append("　<font color='#7C8C9C'>").append(door).append("门×").append(star).append("×").append(wc)
@@ -1161,10 +1161,10 @@ public class FullNinePalaceActivity extends Activity {
         if (unluckyDirs != null && unluckyDirs.length() > 0) {
             sb.append("3. 签约或表态避开：").append(unluckyDirs).append("<br/>");
         } else {
-            sb.append("3. 本局无三凶门，按开休生三吉门的方位办即可<br/>");
+            sb.append("3. 本局无死惊伤三凶门，按开休生三吉门方行事即可<br/>");
         }
         if (luckyDirs != null && luckyDirs.length() > 0) {
-            sb.append("可用的加成集中在：").append(luckyDirs);
+            sb.append("可用的额外增益集中在：").append(luckyDirs);
         }
         return sb.toString();
     }
@@ -2011,7 +2011,7 @@ public class FullNinePalaceActivity extends Activity {
     }
     
     private String getTimeFortune(String timeZhi, String zhiShiDoor, String zhiFuStar) {
-        if (timeZhi == null) return "时辰平吉，宜顺时以动";
+        if (timeZhi == null) return "按子午流注作息，顺时以动";
         
         String timeInfo = "";
         switch (timeZhi) {

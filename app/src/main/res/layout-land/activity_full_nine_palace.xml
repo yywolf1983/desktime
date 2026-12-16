@@ -155,7 +155,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="两条依据"
+                            android:text="两条核心依据"
                             android:textColor="@color/gold"
                             android:textSize="@dimen/fs_note"
                             android:textStyle="bold"
@@ -228,7 +228,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="怎么办"
+                            android:text="行动建议"
                             android:textColor="@color/gold"
                             android:textSize="@dimen/fs_note"
                             android:textStyle="bold"
@@ -277,7 +277,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="六个面"
+                            android:text="六事详判"
                             android:textSize="@dimen/fs_note"
                             android:textColor="@color/gold"
                             android:textStyle="bold"

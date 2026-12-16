@@ -802,8 +802,8 @@ public class WuyunLiuqiActivity extends Activity {
             case "水": color = COLOR_WATER; base = "水运属寒，主封藏润下，应于肾膀胱。"; break;
             default:  color = COLOR_GOLD;   base = "运气不详。"; break;
         }
-        String tendency = taiGuo ? "这一年这股气偏<font color='" + COLOR_GOLD + "'>过盛</font>：容易压过别的气，先注意本脏，再注意它克的那一脏。"
-                        : buJi ? "这一年这股气偏<font color='" + COLOR_GOLD + "'>不足</font>：容易被别的气压住，同样容易出问题。"
+        String tendency = taiGuo ? "这一年这股气偏<font color='" + COLOR_GOLD + "'>盛</font>：容易压过别的气，先注意本脏，再注意它克的那一脏。"
+                        : buJi ? "这一年这股气偏<font color='" + COLOR_GOLD + "'>弱</font>：容易被别的气压住，同样容易出问题。"
                         : "这一年这股气不偏不倚，气候相对平和。";
         return "<font color='" + color + "'>" + base + "<br/>" + tendency + "</font>";
     }

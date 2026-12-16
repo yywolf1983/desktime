@@ -1454,7 +1454,7 @@ public class MainActivity extends Activity {
     }
 
     private String getTimeFortune(String timeZhi) {
-        if (timeZhi == null) return "时辰平吉";
+        if (timeZhi == null) return "按子午流注作息";
         switch (timeZhi) {
             case "子": return "23–1 点 · 胆经当令，宜入睡，别熬夜";
             case "丑": return "1–3 点 · 肝经当令，宜熟睡，别饮酒";
@@ -1468,7 +1468,7 @@ public class MainActivity extends Activity {
             case "酉": return "17–19 点 · 肾经当令，宜静养休息，别过劳";
             case "戌": return "19–21 点 · 心包经当令，宜放松心情，少忧思";
             case "亥": return "21–23 点 · 三焦经当令，宜泡脚安眠，早休息";
-            default: return "时辰平吉";
+            default: return "按子午流注作息";
         }
     }
 

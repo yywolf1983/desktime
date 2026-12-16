@@ -366,7 +366,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="生肖按八字年支推算（立春界），可能与农历生肖不同"
+                    android:text="生肖依八字年支（立春为界），可能与农历生肖差一个月"
                     android:textSize="@dimen/fs_caption"
                     android:textColor="@color/text_secondary"
                     android:gravity="center"
