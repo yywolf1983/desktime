@@ -245,16 +245,7 @@ public class MainActivity extends Activity {
     }
 
     private void requestPermissionsIfNeeded() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
-                    != PackageManager.PERMISSION_GRANTED) {
-                requestPermissions(
-                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
-                        REQUEST_PERMISSIONS_CODE
-                );
-            }
-        }
-        
+        // Android 12+：精确闹钟权限，需用户手动允许才能 setExact 精准触发
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (checkSelfPermission(android.Manifest.permission.SCHEDULE_EXACT_ALARM)
                     != PackageManager.PERMISSION_GRANTED) {
