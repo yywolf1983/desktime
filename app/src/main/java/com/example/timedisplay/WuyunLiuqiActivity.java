@@ -156,23 +156,6 @@ public class WuyunLiuqiActivity extends Activity {
         new WuxingInfo("水", "肾膀胱", "冬", "黑色", "#3E87C2", "补肾温阳", "戒恐、寒、劳", "宜温煦以护")
     };
 
-    private static final String STATIC_TEACHING =
-        "<font color='#E6C46A'><b>五运</b></font> <font color='#7C8C9C'>（年干定运，阳干太过·阴干不及）：</font><br/>" +
-        "<font color='#3FA34D'>木</font><font color='#7C8C9C'>生发·肝胆</font> · " +
-        "<font color='#E0593B'>火</font><font color='#7C8C9C'>炎热·心小肠</font> · " +
-        "<font color='#D9A441'>土</font><font color='#7C8C9C'>承载·脾胃</font> · " +
-        "<font color='#9AA7B8'>金</font><font color='#7C8C9C'>收敛·肺大肠</font> · " +
-        "<font color='#3E87C2'>水</font><font color='#7C8C9C'>封藏·肾膀胱</font><br/>" +
-        "<font color='#7C8C9C'>口诀：甲己土、乙庚金、丙辛水、丁壬木、戊癸火</font><br/><br/>" +
-        "<font color='#E6C46A'><b>六气</b></font> <font color='#7C8C9C'>（年支定气）：</font><br/>" +
-        "<font color='#3FA34D'>厥阴风木</font><font color='#7C8C9C'>大寒-春分</font> · " +
-        "<font color='#E0593B'>少阴君火</font><font color='#7C8C9C'>春分-小满</font> · " +
-        "<font color='#F3BA66'>少阳相火</font><font color='#7C8C9C'>小满-大暑</font><br/>" +
-        "<font color='#D9A441'>太阴湿土</font><font color='#7C8C9C'>大暑-秋分</font> · " +
-        "<font color='#9AA7B8'>阳明燥金</font><font color='#7C8C9C'>秋分-小雪</font> · " +
-        "<font color='#3E87C2'>太阳寒水</font><font color='#7C8C9C'>小雪-大寒</font><br/>" +
-        "<font color='#7C8C9C'>口诀：子午君火、丑未湿土、寅申相火、卯酉燥金、辰戌寒水、巳亥风木</font><br/><br/>";
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -351,15 +334,9 @@ public class WuyunLiuqiActivity extends Activity {
         StringBuilder info = new StringBuilder();
         info.append("<font color='" + COLOR_GOLD + "' size='+1'><b>").append(SHICHEN_NAMES[index]).append("</b></font> ");
         info.append("<font color='" + COLOR_LIGHT_BLUE + "'>(").append(SHICHEN_TIMES[index]).append(")</font><br/>");
-        // 排版优化：一行只放一个标签，避免五个属性挤在同一行互相盖过
-        info.append("<font color='" + COLOR_WATER + "'>古名 ").append(SHICHEN_QUOTES[index]).append("</font><br/>");
-        info.append("<font color='#FFA500'>五行 ").append(WUXING_ZODIAC[index])
-            .append("　<font color='" + COLOR_JI + "'>经络 ").append(SHICHEN_ZANGFU[index]).append("经</font>")
-            .append("　<font color='#DDA0DD'>方位 ").append(SHICHEN_FANGWEI[index]).append("</font></font><br/>");
-        // WUXING_SHEJI 存的是五行配五常（智/信/仁/礼/义），SHICHEN_WUYIN 存的是五音（宫/商/角/徵/羽），
-        // 旧标签误写为「纳音 / 物候」，与内容不符，按实际口径改为「五常 / 五音」。
-        info.append("<font color='#F3BA66'>五常 ").append(WUXING_SHEJI[index])
-            .append("　<font color='#F3BA66'>五音 ").append(SHICHEN_WUYIN[index]).append("</font></font>");
+        info.append("<font color='" + COLOR_JI + "'>").append(SHICHEN_ZANGFU[index]).append("经当令</font>")
+            .append("<font color='#FFA500'>　五行 ").append(WUXING_ZODIAC[index])
+            .append("　<font color='#DDA0DD'>方位 ").append(SHICHEN_FANGWEI[index]).append("</font></font>");
         if (currentShichenInfo != null) {
             currentShichenInfo.setText(android.text.Html.fromHtml(info.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         }
@@ -438,7 +415,7 @@ public class WuyunLiuqiActivity extends Activity {
             }
             if (i < 4) info.append("<br/>");
         }
-        info.append("<br/><br/><font color='" + COLOR_GOLD + "'><b>这半个月怎么过：").append(yunDetails[detailIndex][3]).append(sijiYun[currentYunIndex]).append("运</b></font><br/>");
+        info.append("<br/><br/><font color='" + COLOR_GOLD + "'><b>本运养生要点：").append(yunDetails[detailIndex][3]).append(sijiYun[currentYunIndex]).append("运</b></font><br/>");
         info.append("<font color='").append(yunDetails[detailIndex][2]).append("'>").append(wuyunYangsheng[detailIndex][1]).append("</font>");
         if (wuyunInfo != null) {
             wuyunInfo.setText(android.text.Html.fromHtml(info.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
@@ -476,34 +453,30 @@ public class WuyunLiuqiActivity extends Activity {
         int currentQiIndex = getCurrentQiIndex(year, month, day);
         String currentQi = LIUYI_NAMES[currentQiIndex];
         
-        StringBuilder relation = new StringBuilder();
-        relation.append("<font color='" + COLOR_GOLD + "'><b>").append(yearGanZhi).append("年 · ").append(zhongYun).append(" · ").append(siTian).append("</b></font><br/><br/>");
-
-        relation.append("<font color='" + COLOR_LIGHT_BLUE + "'><b>当前六气：").append(currentQi).append("</b></font><br/><br/>");
-
-        relation.append("<font color='" + COLOR_LIGHT_BLUE + "'><b>运气与时辰关系：</b></font><br/>");
-        
+        // 本运 / 当前六气 对应的时辰（《内经》运气配属）
         String[][] yunqiShichen = {
-            {"木运", "厥阴风木", "厥阴风木（丑、戌时）：丑时肝经主疏泄，戌时心包护心", COLOR_JI},
-            {"火运", "少阴君火", "少阴君火（午、酉时）：午时心经宜午休，酉时肾经宜静养", COLOR_XIONG},
-            {"火运", "少阳相火", "少阳相火（子、亥时）：子时胆经主决断，亥时三焦通百脉宜眠", "#F3BA66"},
-            {"土运", "太阴湿土", "太阴湿土（寅、巳时）：寅时肺经宜呼吸，巳时脾经主运化", COLOR_EARTH},
-            {"金运", "阳明燥金", "阳明燥金（卯、辰时）：卯时大肠宜排便，辰时胃经宜早餐", COLOR_METAL},
-            {"水运", "太阳寒水", "太阳寒水（未、申时）：未时小肠宜休息，申时膀胱宜运动", COLOR_WATER}
+            {"木运", "厥阴风木", "丑、戌时：肝经主疏泄，戌时心包护心"},
+            {"火运", "少阴君火", "午、酉时：心经宜午休，酉时肾经宜静养"},
+            {"火运", "少阳相火", "子、亥时：胆经主决断，亥时三焦通百脉"},
+            {"土运", "太阴湿土", "寅、巳时：肺经宜呼吸，巳时脾经主运化"},
+            {"金运", "阳明燥金", "卯、辰时：大肠宜排便，辰时胃经宜早餐"},
+            {"水运", "太阳寒水", "未、申时：小肠宜休息，申时膀胱宜运动"}
         };
-        
+
+        StringBuilder relation = new StringBuilder();
+        // 匹配当前本运 + 当前六气 + 司天
+        boolean first = true;
         for (String[] item : yunqiShichen) {
             if (wuyunElement.equals(item[0].substring(0, 1)) || siTian.contains(item[1]) || currentQi.contains(item[1])) {
-                relation.append("<font color='").append(item[3]).append("'>").append(item[2]).append("</font><br/>");
+                if (!first) relation.append("<br/>");
+                relation.append("<font color='").append(COLOR_GOLD).append("'>").append(item[0]).append(" · ").append(item[1]).append("</font><br/>");
+                relation.append("<font color='").append(COLOR_GRAY).append("'>　").append(item[2]).append("</font>");
+                first = false;
             }
         }
-        
-        relation.append("<br/><font color='" + COLOR_GOLD + "'><b>当前").append(getSeasonName(month)).append("养生策略：</b></font><br/>");
-        relation.append("<font color='" + COLOR_GRAY + "'>调养：</font><br/>");
-        WuxingInfo strategyInfo = getWuxingInfo(zhongYun);
-        relation.append("<font color='" + COLOR_JI + "'>顺应时令：").append(zhongYun).append("之年，").append(currentQi).append("主令</font><br/>");
-        relation.append(formatYiJi(strategyInfo.advice + "，" + strategyInfo.adviceSuffix, strategyInfo.avoid.substring(1), strategyInfo.foodColor + "食物")).append("<br/>");
-        relation.append("<font color='" + COLOR_GOLD + "'>按时而养：</font><font color='" + COLOR_GRAY + "'>十二辰各有经络当令，循时以作、候时以息，乃合天道。</font>");
+        if (first) {
+            relation.append("<font color='").append(COLOR_GRAY).append("'>当前无匹配配属。</font>");
+        }
         
         yunqiShichenRelation.setText(android.text.Html.fromHtml(relation.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
     }
@@ -556,19 +529,19 @@ public class WuyunLiuqiActivity extends Activity {
         
         StringBuilder qiDetail = new StringBuilder();
         String[][] qiDetails = {
-            {"厥阴风木", "风气主令，生发疏泄（大寒-春分，寅卯，丁壬）。<br/>易头痛、关节痛、肝郁。<br/>防风疏肝，多散步；食青，少酸", COLOR_JI},
-            {"少阴君火", "热气主令，温热明亮（春分-小满，巳午，戊癸）。<br/>易心烦、口疮、失眠。<br/>清热降火，宜午休；食红，忌热", COLOR_XIONG},
-            {"少阳相火", "火气主令，炎热躁动（小满-大暑，巳午，戊癸）。<br/>易目赤、咽痛、烦躁。<br/>清泻相火，忌熬夜；食苦泄火", "#F3BA66"},
-            {"太阴湿土", "湿气主令，湿润黏滞（大暑-秋分，申酉，甲己）。<br/>易腹胀、泻痢、湿疹。<br/>健脾祛湿，宜运动；食黄，忌生冷", COLOR_EARTH},
-            {"阳明燥金", "燥气主令，干燥收敛（秋分-小雪，申酉，甲己）。<br/>易干咳、肤燥、咽干。<br/>润肺生津，保湿；食白，忌辛", COLOR_METAL},
-            {"太阳寒水", "寒气主令，寒冷凝滞（小雪-大寒，亥子，丙辛）。<br/>易感冒、冷痛、畏寒。<br/>温阳散寒，早睡保暖；食黑温，忌寒", COLOR_WATER}
+            {"厥阴风木", "<b>大寒-春分</b> · 风邪生发<br/>主头痛、关节痛、肝郁<br/>宜疏肝散步；宜青蔬，忌酸多", COLOR_JI},
+            {"少阴君火", "<b>春分-小满</b> · 热气光明<br/>主心烦、口疮、失眠<br/>宜清心午休；宜赤色食物，忌热", COLOR_XIONG},
+            {"少阳相火", "<b>小满-大暑</b> · 火气蒸腾<br/>主目赤、咽痛、烦躁<br/>宜清泻相火；忌熬夜，宜苦味", "#F3BA66"},
+            {"太阴湿土", "<b>大暑-秋分</b> · 湿气运化<br/>主腹胀、泻痢、湿疹<br/>宜健脾运动；宜黄色食物，忌生冷", COLOR_EARTH},
+            {"阳明燥金", "<b>秋分-小雪</b> · 燥气收敛<br/>主干咳、肤燥、咽干<br/>宜润肺保湿；宜白色食物，忌辛", COLOR_METAL},
+            {"太阳寒水", "<b>小雪-大寒</b> · 寒气封藏<br/>主感冒、冷痛、畏寒<br/>宜温阳早睡保暖；宜黑色食物，忌寒", COLOR_WATER}
         };
         
         qiDetail.append("<font color='" + COLOR_GOLD + "'><b>当前六气详解：</b></font><br/><br/>");
         qiDetail.append("<font color='").append(qiDetails[currentQiIndex][2]).append("' size='+1'><b>").append(qiDetails[currentQiIndex][0]).append("</b></font>");
         qiDetail.append("<font color='" + COLOR_PERIOD + "'>").append(qiDetails[currentQiIndex][1]).append("</font>");
         
-        qiDetail.append("<br/><br/><font color='" + COLOR_MUTED + "'><b>其他六气（非当前时段）：</b></font><br/>");
+        qiDetail.append("<br/><br/><font color='" + COLOR_MUTED + "'><b>其余五气（当年时序）：</b></font><br/>");
         for (int i = 0; i < 6; i++) {
             if (i != currentQiIndex) {
                 qiDetail.append("<font color='" + COLOR_MUTED + "'>").append(qiDetails[i][0]).append("</font>");
@@ -588,18 +561,17 @@ public class WuyunLiuqiActivity extends Activity {
         int siTianIndex = getSiTianIndex(yearZhi);
 
         StringBuilder detail = new StringBuilder();
-        detail.append(STATIC_TEACHING);
 
         String zaiQuanName = LIUYI_NAMES[ZAI_QUAN_INDEX[siTianIndex]];
-        detail.append("<font color='" + COLOR_GOLD + "'><b>").append(yearGanZhi).append("年：这一年的气候基调</b></font><br/>");
-        detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>中运 ").append(zhongYun).append("</font>　定全年基调<br/>");
-        detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>司天 ").append(LIUYI_NAMES[siTianIndex]).append("</font>　管上半年<br/>");
-        detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>在泉 ").append(zaiQuanName).append("</font>　管下半年<br/>");
-        detail.append("<font color='" + COLOR_GRAY + "'>怎么读：中运看全年，司天看上半年，在泉看下半年；三者不一致时，上半年以司天为主，下半年以在泉为主。</font><br/>");
+        detail.append("<font color='" + COLOR_GOLD + "'><b>").append(yearGanZhi).append("年运气总纲</b></font><br/>");
+        detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>中运 ").append(zhongYun).append("</font>　主全年<br/>");
+        detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>司天 ").append(LIUYI_NAMES[siTianIndex]).append("</font>　主上半年<br/>");
+        detail.append("<font color='" + COLOR_LIGHT_BLUE + "'>在泉 ").append(zaiQuanName).append("</font>　主下半年<br/>");
+        detail.append("<font color='" + COLOR_GRAY + "'>读法：中运为全年定数，司天主上半年，在泉主下半年。</font><br/>");
 
-        detail.append("<br/><font color='" + COLOR_GOLD + "'><b>这半年怎么养</b></font><br/>");
-        detail.append("<font color='" + COLOR_GRAY + "'>上半年按司天（").append(LIUYI_NAMES[siTianIndex])
-              .append("）的偏性防，下半年按在泉（").append(zaiQuanName).append("）的偏性防；季节上仍是春养肝、夏养心、长夏养脾、秋养肺、冬养肾。</font>");
+        detail.append("<br/><font color='" + COLOR_GOLD + "'><b>养生要旨</b></font><br/>");
+        detail.append("<font color='" + COLOR_GRAY + "'>上半年循司天（").append(LIUYI_NAMES[siTianIndex])
+              .append("）偏性以养，下半年循在泉（").append(zaiQuanName).append("）偏性以调；季节养生仍以春养肝、夏养心、长夏养脾、秋养肺、冬养肾为纲。</font>");
 
         if (wuyunLiuqiDetail != null) {
             wuyunLiuqiDetail.setText(android.text.Html.fromHtml(detail.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
@@ -764,24 +736,7 @@ public class WuyunLiuqiActivity extends Activity {
         yunshi.append("司天 ").append(siTian).append("：").append(getLiuyiDetailedAnalysis(siTian)).append("<br/>");
         yunshi.append("在泉 ").append(zaiQuan).append("：").append(getLiuyiDetailedAnalysis(zaiQuan)).append("<br/><br/>");
 
-        String[][] yunshiAnalysis = {
-            {"木", "木运当令，主肝胆。太过易头眩抽筋，不及易胸闷拘紧。春天多吃青绿蔬菜。", COLOR_JI},
-            {"火", "火运当令，主心与小肠。太过易燥热心烦，不及易怕冷没精神。夏天清淡、少熬夜。", COLOR_XIONG},
-            {"土", "土运当令，主脾胃。太过易胀满，不及易乏力消瘦。长夏别贪凉。", COLOR_EARTH},
-            {"金", "金运当令，主肺与大肠。太过易干咳便秘，不及易喘泻。秋天多润燥。", COLOR_METAL},
-            {"水", "水运当令，主肾与膀胱。太过易寒痛，不及易尿频。冬天保暖、早睡。", COLOR_WATER}
-        };
-
-        String wuxing = getWuXing(yearGan);
-        for (String[] analysis : yunshiAnalysis) {
-            if (analysis[0].equals(wuxing)) {
-                yunshi.append("<font color='").append(analysis[2]).append("'>").append(analysis[1]).append("</font>");
-                break;
-            }
-        }
-
         yunshi.append("<font color='" + COLOR_GOLD + "'><b>年度建议</b></font><br/>");
-        yunshi.append(getYunQiCombinationAnalysis(zhongYun, siTian, zaiQuan)).append("<br/>");
         yunshi.append("<font color='" + COLOR_GRAY + "'>").append(getYearAdvice(yearGan, yearZhi)).append("</font>");
 
         wuyunLiuqiYunshi.setText(android.text.Html.fromHtml(yunshi.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
@@ -802,9 +757,9 @@ public class WuyunLiuqiActivity extends Activity {
             case "水": color = COLOR_WATER; base = "水运属寒，主封藏润下，应于肾膀胱。"; break;
             default:  color = COLOR_GOLD;   base = "运气不详。"; break;
         }
-        String tendency = taiGuo ? "这一年这股气偏<font color='" + COLOR_GOLD + "'>盛</font>：容易压过别的气，先注意本脏，再注意它克的那一脏。"
-                        : buJi ? "这一年这股气偏<font color='" + COLOR_GOLD + "'>弱</font>：容易被别的气压住，同样容易出问题。"
-                        : "这一年这股气不偏不倚，气候相对平和。";
+        String tendency = taiGuo ? "本运偏<font color='" + COLOR_GOLD + "'>盛</font>，本脏易实，亦当防所克之脏。"
+                        : buJi ? "本运偏<font color='" + COLOR_GOLD + "'>弱</font>，本脏易虚，当防所生之脏不足。"
+                        : "本运平，气候相对平和。";
         return "<font color='" + color + "'>" + base + "<br/>" + tendency + "</font>";
     }
     

@@ -138,23 +138,6 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="通俗释义"
-                        android:textSize="@dimen/fs_lead"
-                        android:textColor="@color/gold"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="8dp"
-                    android:layout_marginBottom="8dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
                         android:text="综合研判"
                         android:textSize="@dimen/fs_body"
                         android:textColor="@color/gold"
@@ -186,7 +169,44 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="五运详解"
+                        android:text="时辰养生"
+                        android:textColor="@color/gold"
+                        android:textSize="@dimen/fs_body"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@drawable/gold_separator"
+                        android:layout_marginBottom="6dp"/>
+                    <TextView
+                        android:id="@+id/currentShichenInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/fs_body"
+                        android:lineSpacingExtra="2dp"
+                        android:layout_marginBottom="8dp"/>
+                    <TextView
+                        android:id="@+id/shichenDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/fs_body"
+                        android:lineSpacingExtra="2dp"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/card_background">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="五运分布"
                         android:textColor="@color/gold"
                         android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
@@ -215,7 +235,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="六气详解"
+                        android:text="六气分布"
                         android:textColor="@color/gold"
                         android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
@@ -231,122 +251,10 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="2dp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="8dp"
-                    android:layout_marginBottom="8dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="时辰养生宜忌"
-                        android:textColor="@color/gold"
-                        android:textSize="@dimen/fs_body"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="8dp"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="当前时辰"
-                        android:textSize="@dimen/fs_body"
-                        android:textColor="@color/gold"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
-                    <TextView
-                        android:id="@+id/currentShichenInfo"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="8dp"/>
-
+                        android:layout_marginBottom="8dp" />
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="养生宜忌"
-                        android:textSize="@dimen/fs_body"
-                        android:textColor="@color/gold"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
-                    <TextView
-                        android:id="@+id/shichenDetail"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="8dp"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="运气与时辰关联"
-                        android:textSize="@dimen/fs_body"
-                        android:textColor="@color/gold"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
-                    <TextView
-                        android:id="@+id/yunqiShichenRelation"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="2dp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="8dp"
-                    android:layout_marginBottom="8dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="专业研判"
-                        android:textSize="@dimen/fs_lead"
-                        android:textColor="@color/gold"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="8dp"
-                    android:layout_marginBottom="8dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="年度运势综合研判"
-                        android:textColor="@color/gold"
-                        android:textSize="@dimen/fs_body"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="6dp"/>
-                    <TextView
-                        android:id="@+id/wuyunLiuqiYunshi"
+                        android:id="@+id/liuqiDetail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
@@ -364,7 +272,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="五运六气理论基础"
+                        android:text="运气总纲"
                         android:textColor="@color/gold"
                         android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
@@ -381,6 +289,14 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/fs_body"
+                        android:lineSpacingExtra="2dp"
+                        android:layout_marginBottom="8dp" />
+                    <TextView
+                        android:id="@+id/wuyunLiuqiYunshi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/fs_body"
                         android:lineSpacingExtra="2dp" />
                 </LinearLayout>
 
@@ -389,16 +305,14 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="8dp"
-                    android:layout_marginBottom="8dp"
                     android:background="@drawable/card_background">
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="六气致病与防治"
+                        android:text="运气与时辰关联"
                         android:textColor="@color/gold"
                         android:textSize="@dimen/fs_body"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05"
                         android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
                     <View
                         android:layout_width="match_parent"
@@ -406,7 +320,7 @@
                         android:background="@drawable/gold_separator"
                         android:layout_marginBottom="6dp"/>
                     <TextView
-                        android:id="@+id/liuqiDetail"
+                        android:id="@+id/yunqiShichenRelation"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
