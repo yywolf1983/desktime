@@ -682,18 +682,13 @@ public class FullNinePalaceActivity extends Activity {
         String shiGanWuXing = QiMenCalculator.getWuXing(timeGan);
         String dayZhi = dayPillar.substring(1, 2);
         
-        // 定盘条：只做核对，不解释。术语一律下沉到「细节核对」。
+        // 定盘条：只列核对用的硬信息，一行到底；旺衰分布归「行动建议」，不在此重复。
         StringBuilder sbBasic = new StringBuilder();
-        sbBasic.append("<font color='#D6BE86'><b>")
+        sbBasic.append("<font color='#D6BE86'>")
                .append(jieqi).append(" · ").append(isYangDun ? "阳遁" : "阴遁").append(ju).append("局")
-               .append("</b></font>　旬首 ").append(xunShou)
-               .append("　空亡(日空) <font color='#F3BA66'>").append(kongWang).append("</font>")
-               .append("　马星 ").append(maXing).append("<br/>");
-        sbBasic.append("<font color='#7C8C9C'>")
-               .append(getWangCuiBrief(wangCui, DIRECTIONS))
-               .append("</font><br/>");
-        sbBasic.append("<font color='#7C8C9C'>日空：").append(getKongWangBrief(kongWang))
-               .append("　马星：").append(getMaXingBrief(maXing)).append("</font>");
+               .append("</font>　旬首 ").append(xunShou)
+               .append("　日空 ").append(kongWang)
+               .append("　马星 ").append(maXing);
         expBasic.setText(android.text.Html.fromHtml(sbBasic.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
         if (expSummary != null) {
@@ -703,9 +698,9 @@ public class FullNinePalaceActivity extends Activity {
                 expSummary.setTextColor(android.graphics.Color.parseColor(vd[4]));
             } catch (Exception ignored) {
             }
-            if (expReason != null) expReason.setText(vd[1]);
-            if (expAction != null) expAction.setText(vd[2]);
-            if (expStats != null) expStats.setText(vd[3]);
+            if (expReason != null) expReason.setText(android.text.Html.fromHtml(vd[1], android.text.Html.FROM_HTML_MODE_LEGACY));
+            if (expAction != null) expAction.setText(android.text.Html.fromHtml(vd[2], android.text.Html.FROM_HTML_MODE_LEGACY));
+            if (expStats != null) expStats.setText(android.text.Html.fromHtml(vd[3], android.text.Html.FROM_HTML_MODE_LEGACY));
         }
         
         StringBuilder sbZhifuZhishi = new StringBuilder();
@@ -784,19 +779,19 @@ public class FullNinePalaceActivity extends Activity {
         // 方位：只讲「往哪办 / 避什么」，引文与口诀在细节区。
         if (luckyDirections.length() > 0) {
             sbDirection.append("<font color='#3FA34D'><b>吉门方</b></font>　").append(luckyDirections).append("（开休生）<br/>");
-            sbDirection.append("<font color='#7C8C9C'>　人话：办正事往这几个方向——见人、递交、谈条件。</font><br/>");
+            sbDirection.append("<font color='#7C8C9C'>　办正事往这几个方向：见人、递材料、谈条件。</font><br/>");
         } else {
             sbDirection.append("吉门方：本局三吉门未落明面，按平宫办。<br/>");
         }
         if (unluckyDirections.length() > 0) {
             sbDirection.append("<font color='#E0593B'><b>凶门方</b></font>　").append(unluckyDirections).append("（死惊伤）<br/>");
-            sbDirection.append("<font color='#7C8C9C'>　人话：能不往就不往；必须去就少停留、别单独去。</font><br/>");
+            sbDirection.append("<font color='#7C8C9C'>　能不往就不往；必须去则少停留、不单独前往。</font><br/>");
         }
         if (neutralDirections.length() > 0) {
             sbDirection.append("<font color='#E6C46A'>平门方</font>　").append(neutralDirections).append("（杜景）<br/>");
-            sbDirection.append("<font color='#7C8C9C'>　人话：可去，但别指望有额外增益。</font><br/>");
+            sbDirection.append("<font color='#7C8C9C'>　可去，但无额外增益。</font><br/>");
         }
-        sbDirection.append("<br/><b>旺衰分布</b><br/>");
+        sbDirection.append("<br/><font color='#E6C46A'><b>旺衰分布</b></font><br/>");
         if (wangPositions.length() > 0) sbDirection.append("<font color='#3FA34D'>旺</font>：").append(wangPositions).append("（当令有力）<br/>");
         if (xiangPositions.length() > 0) sbDirection.append("<font color='#3FA34D'>相</font>：").append(xiangPositions).append("（得生有助）<br/>");
         if (xiuPositions.length() > 0) sbDirection.append("<font color='#E6C46A'>休</font>：").append(xiuPositions).append("（气退可养）<br/>");
@@ -804,52 +799,44 @@ public class FullNinePalaceActivity extends Activity {
         if (siPositions.length() > 0) sbDirection.append("<font color='#E0593B'>死</font>：").append(siPositions).append("（无力难成）");
         expDirection.setText(android.text.Html.fromHtml(sbDirection.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
+        // 宜忌：分「可办 / 缓办」两组，组内每条一行；此处一律 <br/>，不可用 \n（fromHtml 会折叠成空格）。
         StringBuilder sbYiJi = new StringBuilder();
         boolean zhiShiIsBad = "死".equals(zhiShiDoor) || "惊".equals(zhiShiDoor) || "伤".equals(zhiShiDoor);
-        if (zhiShiIsBad) {
-            // 凶门不作「可办」依据：先给缓办，再从三吉门里找可办方向。
-            sbYiJi.append("<b>缓办</b>（依据：值使").append(zhiShiDoor).append("门·").append(getDoorGrade(zhiShiDoor)).append("）\n");
-            String[] badItems = getJiActivitiesDetailed(zhiShiDoor, timeGan);
-            for (int i = 0; i < Math.min(badItems.length, 3); i++) {
-                sbYiJi.append("　· ").append(badItems[i]).append(i == 2 ? "" : "\n");
-            }
-            String goodDoor = "";
-            for (int i = 0; i < 9; i++) {
-                String gd = eightDoors[i];
-                if ("开".equals(gd) || "休".equals(gd) || "生".equals(gd)) { goodDoor = gd; break; }
-            }
-            sbYiJi.append("\n\n<b>可办</b>");
-            if (!goodDoor.isEmpty()) {
-                sbYiJi.append("（依据：").append(goodDoor).append("门落吉方）\n");
-                String[] yiItems = getYiActivitiesDetailed(goodDoor, timeGan);
-                for (int i = 0; i < Math.min(yiItems.length, 3); i++) {
-                    sbYiJi.append("　· ").append(yiItems[i]).append(i == 2 ? "" : "\n");
-                }
-            } else {
-                sbYiJi.append("（本局无三吉门）\n　· 按平宫办，重要事改期");
-            }
-        } else {
-            sbYiJi.append("<b>可办</b>（依据：值使").append(zhiShiDoor).append("门·").append(getDoorGrade(zhiShiDoor)).append("）\n");
-            String[] yiItems = getYiActivitiesDetailed(zhiShiDoor, timeGan);
-            for (int i = 0; i < Math.min(yiItems.length, 3); i++) {
-                sbYiJi.append("　· ").append(yiItems[i]).append(i == 2 ? "" : "\n");
-            }
+        String goodDoor = "";
+        for (int i = 0; i < 9; i++) {
+            String gd = eightDoors[i];
+            if ("开".equals(gd) || "休".equals(gd) || "生".equals(gd)) { goodDoor = gd; break; }
         }
-        // 缓办取「第一个凶门」所主之忌，与本盘对应，而不是只跟值使门走
         String firstBadDoor = "";
         for (int i = 0; i < 9; i++) {
             String dd = eightDoors[i];
             if ("死".equals(dd) || "惊".equals(dd) || "伤".equals(dd)) { firstBadDoor = dd; break; }
         }
-        if (!zhiShiIsBad) sbYiJi.append("\n\n<b>缓办</b>");
-        if (!firstBadDoor.isEmpty()) {
-            sbYiJi.append("（依据：").append(firstBadDoor).append("门落凶方）\n");
-            String[] jiItems = getJiActivitiesDetailed(firstBadDoor, timeGan);
-            for (int i = 0; i < Math.min(jiItems.length, 3); i++) {
-                sbYiJi.append("　· ").append(jiItems[i]).append(i == 2 ? "" : "\n");
+        if (zhiShiIsBad) {
+            // 凶门不作「可办」依据：先给缓办，再从三吉门里找可办方向。
+            sbYiJi.append(buildYiJiGroup("缓办", "#E0593B",
+                    "值使" + zhiShiDoor + "门 · " + getDoorGrade(zhiShiDoor),
+                    getJiActivitiesDetailed(zhiShiDoor, timeGan)));
+            if (!goodDoor.isEmpty()) {
+                sbYiJi.append("<br/>").append(buildYiJiGroup("可办", "#3FA34D",
+                        "三吉门中 " + goodDoor + "门落盘",
+                        getYiActivitiesDetailed(goodDoor, timeGan)));
+            } else {
+                sbYiJi.append("<br/><font color='#3FA34D'><b>可办</b></font>　本局三吉门未落明面<br/>")
+                      .append("　· 只办平宫之事，重要事改期<br/>");
             }
         } else {
-            sbYiJi.append("（本局无死惊伤三凶门）\n　· 本局无明确忌项，按常规行事");
+            sbYiJi.append(buildYiJiGroup("可办", "#3FA34D",
+                    "值使" + zhiShiDoor + "门 · " + getDoorGrade(zhiShiDoor),
+                    getYiActivitiesDetailed(zhiShiDoor, timeGan)));
+            if (!firstBadDoor.isEmpty()) {
+                sbYiJi.append("<br/>").append(buildYiJiGroup("缓办", "#E0593B",
+                        firstBadDoor + "门落凶方",
+                        getJiActivitiesDetailed(firstBadDoor, timeGan)));
+            } else {
+                sbYiJi.append("<br/><font color='#E0593B'><b>缓办</b></font>　本局无死惊伤三凶门<br/>")
+                      .append("　· 无明确忌项，按常规行事<br/>");
+            }
         }
         expYiJi.setText(android.text.Html.fromHtml(sbYiJi.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
@@ -864,14 +851,16 @@ public class FullNinePalaceActivity extends Activity {
         
         StringBuilder sbTime = new StringBuilder();
         sbTime.append("<b>").append(getShichenName(timeZhi)).append("</b>　").append(timeGan).append(timeZhi)
-              .append("（").append(shiGanWuXing).append("）\n");
-        sbTime.append(getTimeFortune(timeZhi, zhiShiDoor, zhiFuStar));
+              .append("（").append(shiGanWuXing).append("）<br/>");
+        sbTime.append("<font color='#7C8C9C'>").append(getTimeFortune(timeZhi, zhiShiDoor, zhiFuStar)).append("</font>");
         expTime.setText(android.text.Html.fromHtml(sbTime.toString(), android.text.Html.FROM_HTML_MODE_LEGACY));
         
-        expOverall.setText(android.text.Html.fromHtml(buildActionPlan(zhiFuStar, zhiShiDoor, zhiFuPalace, zhiShiPalace,
-                luckyDirections.toString(), unluckyDirections.toString(), PALACE_NAMES), android.text.Html.FROM_HTML_MODE_LEGACY));
+        // 六事总览：只列哪几个面可办、哪几个面缓办；具体动作在「行动建议」里给。
+        expOverall.setText(android.text.Html.fromHtml(
+                buildDomainSummary(zhiShiDoor, zhiFuStar, wangCui, domainPalaces),
+                android.text.Html.FROM_HTML_MODE_LEGACY));
         
-        if (expTianDiPanDesc != null) expTianDiPanDesc.setText(android.text.Html.fromHtml(getTianDiPanDesc(PALACE_NAMES, nineStars, PALACE_NAMES), android.text.Html.FROM_HTML_MODE_LEGACY));
+        if (expTianDiPanDesc != null) expTianDiPanDesc.setText(android.text.Html.fromHtml(getTianDiPanDesc(PALACE_NAMES), android.text.Html.FROM_HTML_MODE_LEGACY));
         if (expPalacesDesc != null) expPalacesDesc.setText(android.text.Html.fromHtml(getPalacesDesc(PALACE_NAMES, nineStars, eightDoors, eightGods, luckData, tianPan, diPanTianGan, wangCui, DIRECTIONS), android.text.Html.FROM_HTML_MODE_LEGACY));
 
         // 九星 / 八门 / 八神 详细解释（已合并进主九宫，此处给出含义详解）
@@ -920,8 +909,11 @@ public class FullNinePalaceActivity extends Activity {
         }
     }
 
+    /** 九宫所主方位，供白话文案直接引用。 */
+    private static final String[] PALACE_DIRECTIONS = {"北方", "西南", "东方", "东南", "中央", "西北", "西方", "东北", "南方"};
+
     /**
-     * 当前结论拆四层：0 等级词 1 一句主因 2 一句动作 3 关键数字 4 等级配色。
+     * 当前结论拆四层：0 等级词 1 主断（每句一行） 2 动作（每句一行） 3 关键项（值符/值使/分布） 4 等级配色。
      * 排版由布局负责分层，此处只出内容，避免一个 TextView 里靠换行堆叠。
      */
     private String[] buildVerdict(String[] luckData, int zhiFuPalace, int zhiShiPalace,
@@ -944,30 +936,63 @@ public class FullNinePalaceActivity extends Activity {
 
         String[] grades = {"大吉", "小吉", "平稳", "宜慎"};
         String[] colors = {"#3FA34D", "#9CCB9C", "#E6C46A", "#E0593B"};
-        String[] usable = {"可用", "可用", "中平", "宜缓"};
+        String[] verdicts = {
+            "整盘得力，要紧的事可以推进。",
+            "多数宫位可用，按计划推进即可。",
+            "吉凶相抵，只办已经定下来的事。",
+            "凶宫压过吉宫，先收尾、缓启新事。"
+        };
 
+        // 主断：第一句给整盘基调，第二句只补值使这一层（值符值使的细目放在下面关键项）。
         StringBuilder reason = new StringBuilder();
-        reason.append(usable[idx]).append("　吉宫 ").append(lucky).append("、凶宫 ").append(unlucky)
-              .append("；值符").append(zhiFuStar).append("（").append(getStarGrade(zhiFuStar)).append("）落")
-              .append(palaceNames[zhiFuPalace])
-              .append("，值使").append(zhiShiDoor).append("门（").append(getDoorGrade(zhiShiDoor)).append("）落")
-              .append(palaceNames[zhiShiPalace]);
-        if (zhiFuPalace == zhiShiPalace) reason.append("，星门同宫");
-        reason.append("。");
-
-        String action;
-        if (zhiFuPalace == zhiShiPalace) {
-            action = palaceNames[zhiFuPalace] + "这一格是本局最强：" + getDoorAction(zhiShiDoor)
-                   + "；" + getStarAction(zhiFuStar) + "。";
+        reason.append(verdicts[idx]).append("<br/><font color='#7C8C9C'>");
+        if (doorS >= 2) {
+            reason.append("值使得").append(zhiShiDoor).append("门（").append(getDoorGrade(zhiShiDoor))
+                  .append("），正事可当面办。</font>");
+        } else if (doorS <= -1) {
+            reason.append("值使为").append(zhiShiDoor).append("门（").append(getDoorGrade(zhiShiDoor))
+                  .append("），正事另择吉方。</font>");
         } else {
-            action = "按" + zhiShiDoor + "门办：" + getDoorAction(zhiShiDoor)
-                   + "；" + getStarAction(zhiFuStar) + "。急事可先走" + palaceNames[zhiFuPalace] + "。";
+            reason.append("值使为").append(zhiShiDoor).append("门（").append(getDoorGrade(zhiShiDoor))
+                  .append("），按部就班。</font>");
         }
 
-        // 首屏术语脚注：每个术语一句话白话，完整定义留在细节区。
-        String stats = "吉宫 " + lucky + "　凶宫 " + unlucky + "　平宫 " + flat
-                     + "\n值符=主导星　值使=主办门　空亡=力量打折　马星=走动变化";
-        return new String[]{grades[idx], reason.toString(), action, stats, colors[idx]};
+        // 动作：第一句照值使门给出主动作，第二句给应急方向；星门同宫时点明着力点。
+        StringBuilder action = new StringBuilder();
+        if (zhiFuPalace == zhiShiPalace) {
+            action.append("值符值使同落").append(palaceNames[zhiFuPalace])
+                  .append("，本局着力点集中于此。<br/>");
+            action.append("按").append(zhiShiDoor).append("门办：").append(getDoorAction(zhiShiDoor)).append("；")
+                  .append(getStarAction(zhiFuStar)).append("。");
+        } else {
+            action.append("按").append(zhiShiDoor).append("门办：").append(getDoorAction(zhiShiDoor)).append("。<br/>");
+            action.append("急事走").append(PALACE_DIRECTIONS[zhiFuPalace])
+                  .append("（").append(palaceNames[zhiFuPalace]).append("），白天办。");
+        }
+
+        // 关键项：值符、值使、吉凶宫数，各占一行，等宽标签对齐。
+        String starColor = getStarLuckColor(zhiFuStar);
+        String doorColor = getDoorLuckColor(zhiShiDoor);
+        String stats = "<font color='#7C8C9C'>值符</font>　<font color='" + starColor + "'><b>" + zhiFuStar + "</b></font>"
+                     + "<font color='#7C8C9C'> · " + getStarGrade(zhiFuStar) + " · </font>" + palaceNames[zhiFuPalace] + "<br/>"
+                     + "<font color='#7C8C9C'>值使</font>　<font color='" + doorColor + "'><b>" + zhiShiDoor + "门</b></font>"
+                     + "<font color='#7C8C9C'> · " + getDoorGrade(zhiShiDoor) + " · </font>" + palaceNames[zhiShiPalace] + "<br/>"
+                     + "<font color='#7C8C9C'>分布</font>　吉宫 <font color='#3FA34D'>" + lucky + "</font>"
+                     + " · 凶宫 <font color='#E0593B'>" + unlucky + "</font>"
+                     + " · 平宫 <font color='#E6C46A'>" + flat + "</font>";
+        return new String[]{grades[idx], reason.toString(), action.toString(), stats, colors[idx]};
+    }
+
+    /** 宜忌一组：首行列判定与依据，其下每项一行，最多三条。 */
+    private String buildYiJiGroup(String label, String color, String basis, String[] items) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("<font color='").append(color).append("'><b>").append(label).append("</b></font>")
+          .append("　<font color='#7C8C9C'>").append(basis).append("</font><br/>");
+        int n = items == null ? 0 : Math.min(items.length, 3);
+        for (int i = 0; i < n; i++) {
+            sb.append("　· ").append(items[i]).append("<br/>");
+        }
+        return sb.toString();
     }
 
     /** 九星一句主事（白话）。 */
@@ -1115,17 +1140,10 @@ public class FullNinePalaceActivity extends Activity {
         return fallback;
     }
 
-    /** 六个面：门 + 星 + 各自用神宫旺衰 三因子打分，输出判断与动作。 */
-    private String buildDomainAdvice(String door, String star, String[] wangCui, int[] domainPalaces, String[] palaceNames) {
-        int dIdx = -1;
-        if (door != null) {
-            for (int i = 0; i < DOOR_ORDER.length; i++) {
-                if (DOOR_ORDER[i].equals(door)) { dIdx = i; break; }
-            }
-        }
-        StringBuilder sb = new StringBuilder();
+    /** 六个面三因子打分：门 + 星 + 各自用神宫旺衰。 */
+    private int[] domainScores(String door, String star, String[] wangCui, int[] domainPalaces) {
+        int[] scores = new int[DOMAIN_DEFS.length];
         for (int k = 0; k < DOMAIN_DEFS.length; k++) {
-            String name = DOMAIN_DEFS[k][0];
             int score = 0;
             if (door != null && DOMAIN_DEFS[k][1].contains(door)) score += 2;
             else if (door != null && DOMAIN_DEFS[k][2].contains(door)) score += 1;
@@ -1136,43 +1154,67 @@ public class FullNinePalaceActivity extends Activity {
             String wc = (wangCui != null && palace >= 0 && palace < wangCui.length) ? wangCui[palace] : "平";
             if ("旺".equals(wc) || "相".equals(wc)) score += 1;
             else if ("囚".equals(wc) || "死".equals(wc)) score -= 1;
+            scores[k] = score;
+        }
+        return scores;
+    }
 
+    /** 六个面：门 + 星 + 各自用神宫旺衰 三因子打分，输出判断与动作。 */
+    private String buildDomainAdvice(String door, String star, String[] wangCui, int[] domainPalaces, String[] palaceNames) {
+        int dIdx = -1;
+        if (door != null) {
+            for (int i = 0; i < DOOR_ORDER.length; i++) {
+                if (DOOR_ORDER[i].equals(door)) { dIdx = i; break; }
+            }
+        }
+        int[] scores = domainScores(door, star, wangCui, domainPalaces);
+        StringBuilder sb = new StringBuilder();
+        for (int k = 0; k < DOMAIN_DEFS.length; k++) {
+            String name = DOMAIN_DEFS[k][0];
+            int score = scores[k];
             String lv = score >= 4 ? "可办" : score >= 2 ? "可办，有保留" : "缓办";
             String color = score >= 4 ? "#3FA34D" : score >= 2 ? "#E6C46A" : "#E0593B";
             String act = dIdx >= 0 ? DOMAIN_ACTIONS[k][dIdx] : "按常规行事";
+            int palace = domainPalaces[k];
+            String wc = (wangCui != null && palace >= 0 && palace < wangCui.length) ? wangCui[palace] : "平";
 
             sb.append("<b>").append(name).append("</b>　<font color='").append(color).append("'>").append(lv).append("</font>")
-              .append("　<font color='#7C8C9C'>").append(door).append("门×").append(star).append("×").append(wc)
+              .append("　<font color='#7C8C9C'>").append(door).append("门 × ").append(star).append(" × ").append(wc)
               .append("（").append(palaceNames[palace]).append("）</font><br/>")
-              .append("<font color='#7C8C9C'>　→ ").append(act).append("</font>")
+              .append("<font color='#7C8C9C'>　").append(act).append("</font>")
               .append(k == DOMAIN_DEFS.length - 1 ? "" : "<br/><br/>");
         }
         return sb.toString();
     }
 
-    /** 当前建议：三条可执行动作。 */
-    private String buildActionPlan(String star, String door, int zfPalace, int zsPalace,
-                                   String luckyDirs, String unluckyDirs, String[] palaceNames) {
+    /** 六事总览：把六个面按可办 / 缓办分成两行，避免与「行动建议」重复。 */
+    private String buildDomainSummary(String door, String star, String[] wangCui, int[] domainPalaces) {
+        int[] scores = domainScores(door, star, wangCui, domainPalaces);
+        StringBuilder can = new StringBuilder();
+        StringBuilder hold = new StringBuilder();
+        for (int k = 0; k < DOMAIN_DEFS.length; k++) {
+            String name = DOMAIN_DEFS[k][0];
+            if (scores[k] >= 2) {
+                if (can.length() > 0) can.append("、");
+                can.append(name);
+            } else {
+                if (hold.length() > 0) hold.append("、");
+                hold.append(name);
+            }
+        }
         StringBuilder sb = new StringBuilder();
-        sb.append("1. 先办对外的事：").append(getDoorAction(door))
-          .append("（值使").append(door).append("门 · ").append(palaceNames[zsPalace]).append("）<br/>");
-        sb.append("2. ").append(getStarAction(star)).append("，放在")
-          .append(palaceNames[zfPalace]).append("这个方向、白天做<br/>");
-        if (unluckyDirs != null && unluckyDirs.length() > 0) {
-            sb.append("3. 签约或表态避开：").append(unluckyDirs).append("<br/>");
-        } else {
-            sb.append("3. 本局无死惊伤三凶门，按开休生三吉门方行事即可<br/>");
-        }
-        if (luckyDirs != null && luckyDirs.length() > 0) {
-            sb.append("可用的额外增益集中在：").append(luckyDirs);
-        }
+        sb.append("<font color='#3FA34D'><b>可办</b></font>　")
+          .append(can.length() > 0 ? can.toString() : "无")
+          .append(can.length() > 0 ? "" : "<font color='#7C8C9C'>（值使不助，六面皆以守为主）</font>")
+          .append("<br/>");
+        sb.append("<font color='#E0593B'><b>缓办</b></font>　")
+          .append(hold.length() > 0 ? hold.toString() : "无");
         return sb.toString();
     }
 
-    private String getTianDiPanDesc(String[] palaces, String[] nineStars, String[] palaceNames) {
+    /** 地盘九宫：只列宫位、五行方位与九星本位，逐宫一行，供核对。 */
+    private String getTianDiPanDesc(String[] palaceNames) {
         StringBuilder desc = new StringBuilder();
-
-        String[] directions = {"北方", "西南", "东方", "东南", "中心", "西北", "西方", "东北", "南方"};
 
         // 九宫：卦名、五行、方位、九星本位（《秘笈》：惟天禽无定位，寄西南而属中宫）
         String[][] palaceDesc = {
@@ -1187,18 +1229,12 @@ public class FullNinePalaceActivity extends Activity {
             {"离", "火", "正南", "天英本位，主明主礼"}
         };
 
-        desc.append("<font color='#F3BA66'><b>天盘</b></font>");
-        desc.append("<font color='#7C8C9C'>　九星、八门、八神与三奇六仪随时而转，附于地盘之上者。</font><br/>");
-        desc.append("<font color='#F3BA66'><b>地盘（九宫）</b></font>");
-        desc.append("<font color='#7C8C9C'>　《秘笈》曰：「夫星有阴阳，门有开阖，惟天禽则无定位，寄西南而属中宫。」</font><br/>");
         for (int i = 0; i < 9; i++) {
-            if (!palaceNames[i].isEmpty() && !palaceNames[i].equals("--")) {
-                String palace = palaceNames[i].substring(0, 1);
-                desc.append("<font color='#F3BA66'>").append(palace).append("宫</font> ");
-                desc.append("<font color='#BFE0EA'>(").append(palaceDesc[i][1]).append("·").append(palaceDesc[i][2]).append(")</font> ");
-                desc.append("<font color='#7C8C9C'>").append(palaceDesc[i][3]).append("</font>");
-                if (i < 8) desc.append("<br/>");
-            }
+            if (palaceNames[i] == null || palaceNames[i].isEmpty() || palaceNames[i].equals("--")) continue;
+            desc.append("<font color='#BFE0EA'><b>").append(palaceNames[i].substring(0, 1)).append("宫</b></font>");
+            desc.append("<font color='#7C8C9C'>（").append(palaceDesc[i][1]).append("·").append(palaceDesc[i][2]).append("）</font>");
+            desc.append("　").append(palaceDesc[i][3]);
+            desc.append("<br/>");
         }
 
         return desc.toString();
@@ -1230,11 +1266,8 @@ public class FullNinePalaceActivity extends Activity {
              "英星属火，主远行饮宴、出入葬埋；徙宫筑室、祭祀营商相违，主令慎勿轻加于客。"}
         };
         StringBuilder sb = new StringBuilder();
-        sb.append("<font color='#D6BE86'><b>九星</b></font>：随值符飞布九宫，各有所司。");
-        sb.append("《三元经》曰：<font color='#7C8C9C'>「辅禽心星为上吉，冲任次吉理须明；")
-          .append("大凶天蓬与天芮，小凶天柱及天英。」</font>");
-        sb.append("本盘<b>值符</b>为 <font color='#3FA34D'><b>").append(zhiFuStar).append("星</b></font>，落<b>")
-          .append(PALACE_NAMES[zhiFuPalace]).append("</b>宫，为九星之领袖。<br/><br/>");
+        sb.append("<font color='#7C8C9C'>《三元经》：「辅禽心星为上吉，冲任次吉理须明；")
+          .append("大凶天蓬与天芮，小凶天柱及天英。」</font><br/><br/>");
         for (int i = 0; i < 9; i++) {
             String star = nineStars[i];
             String[] detail = null;
@@ -1245,13 +1278,13 @@ public class FullNinePalaceActivity extends Activity {
                     : ("次吉".equals(level) ? "#9CCB9C"
                     : ("小凶".equals(level) ? "#E6C46A" : "#E0593B"));
             boolean isZhiFu = star.equals(zhiFuStar);
-            sb.append("<font color='#BFE0EA'>").append(PALACE_NAMES[i]).append("·").append(DIRECTIONS[i]).append("</font>　");
+            sb.append("<font color='#BFE0EA'><b>").append(PALACE_NAMES[i]).append("·").append(DIRECTIONS[i]).append("</b></font>　");
             sb.append("<font color='").append(luckColor).append("'><b>").append(star).append("星</b></font>");
-            sb.append("（").append(detail[1]).append("·").append(level).append("）");
-            if (isZhiFu) sb.append(" <font color='#3FA34D'>★值符</font>");
+            sb.append("<font color='#9AA7B8'>（").append(detail[1]).append("·").append(level).append("）</font>");
+            if (isZhiFu) sb.append("<font color='#E6C46A'>　★值符</font>");
             sb.append("<br/>");
-            sb.append("<font color='#D6BE86'>").append(detail[3]).append("</font><br/>");
-            sb.append("<font color='#7C8C9C'>疏：").append(detail[4]).append("</font><br/><br/>");
+            sb.append("<font color='#7C8C9C'><small>「").append(detail[3]).append("」</small></font><br/>");
+            sb.append("<font color='#D6BE86'>").append(detail[4]).append("</font><br/><br/>");
         }
         return sb.toString();
     }
@@ -1280,12 +1313,9 @@ public class FullNinePalaceActivity extends Activity {
              "开门属金，主通达开启。谒贵求谋、立宅赴官、商贾畜产俱宜，金上庚辛秋月旺，为三吉门之首。"}
         };
         StringBuilder sb = new StringBuilder();
-        sb.append("<font color='#D6BE86'><b>八门</b></font>：随值使飞布，主人事吉凶宜忌。");
-        sb.append("《统宗大全》八门主事歌：<font color='#7C8C9C'>「欲求财利往生方，葬猎须知死路强；")
+        sb.append("<font color='#7C8C9C'>《统宗大全》八门主事歌：「欲求财利往生方，葬猎须知死路强；")
           .append("征战远行开门吉，休门见贵最为良；捉贼惊门无不获，杜门无事好逃藏；")
-          .append("索债须知伤上去，思量饮酒景门高。」</font>");
-        sb.append("本盘<b>值使</b>为 <font color='#3FA34D'><b>").append(zhiShiDoor).append("门</b></font>，落<b>")
-          .append(PALACE_NAMES[zhiShiPalace]).append("</b>宫，乃用事之要。<br/><br/>");
+          .append("索债须知伤上去，思量饮酒景门高。」</font><br/><br/>");
         for (int i = 0; i < 9; i++) {
             String door = eightDoors[i];
             if (door == null || door.isEmpty()) continue;
@@ -1294,13 +1324,13 @@ public class FullNinePalaceActivity extends Activity {
             if (detail == null) continue;
             String luckColor = "吉".equals(detail[2]) ? "#3FA34D" : ("凶".equals(detail[2]) ? "#E0593B" : "#E6C46A");
             boolean isZhiShi = door.equals(zhiShiDoor);
-            sb.append("<font color='#BFE0EA'>").append(PALACE_NAMES[i]).append("·").append(DIRECTIONS[i]).append("</font>　");
+            sb.append("<font color='#BFE0EA'><b>").append(PALACE_NAMES[i]).append("·").append(DIRECTIONS[i]).append("</b></font>　");
             sb.append("<font color='").append(luckColor).append("'><b>").append(door).append("门</b></font>");
-            sb.append("（").append(detail[1]).append("·").append(detail[2]).append("）");
-            if (isZhiShi) sb.append(" <font color='#3FA34D'>★值使</font>");
+            sb.append("<font color='#9AA7B8'>（").append(detail[1]).append("·").append(detail[2]).append("）</font>");
+            if (isZhiShi) sb.append("<font color='#E6C46A'>　★值使</font>");
             sb.append("<br/>");
-            sb.append("<font color='#D6BE86'>").append(detail[3]).append("</font><br/>");
-            sb.append("<font color='#7C8C9C'>疏：").append(detail[4]).append("</font><br/><br/>");
+            sb.append("<font color='#7C8C9C'><small>「").append(detail[3]).append("」</small></font><br/>");
+            sb.append("<font color='#D6BE86'>").append(detail[4]).append("</font><br/><br/>");
         }
         return sb.toString();
     }
@@ -1328,11 +1358,9 @@ public class FullNinePalaceActivity extends Activity {
              "九天主飞扬显达。宜远行扬名、进攻开拓，经云「九天之上好扬兵」。"}
         };
         StringBuilder sb = new StringBuilder();
-        sb.append("<font color='#D6BE86'><b>八神</b></font>：值符统七神，环绕九宫，各主气场。");
-        sb.append("《秘笈》云：<font color='#7C8C9C'>「逆顺直符统七神，地宜伏匿天扬兵，太阴六合可回避，")
-          .append("蛇远勾连田土争，白虎西方凶神杀，玄武盗贼防征途。」</font>");
-        sb.append("又云：<font color='#7C8C9C'>「九天之上好扬兵，九地潜藏可立营，伏兵但向太阴位，")
-          .append("若逢六合利逃形。」</font>余神随阴阳遁顺逆飞布。<br/><br/>");
+        sb.append("<font color='#7C8C9C'>《秘笈》：「逆顺直符统七神，地宜伏匿天扬兵，太阴六合可回避，")
+          .append("蛇远勾连田土争，白虎西方凶神杀，玄武盗贼防征途。」又云：「九天之上好扬兵，")
+          .append("九地潜藏可立营，伏兵但向太阴位，若逢六合利逃形。」</font><br/><br/>");
         for (int i = 0; i < 9; i++) {
             String god = eightGods[i];
             if (god == null || god.isEmpty()) continue;
@@ -1340,11 +1368,11 @@ public class FullNinePalaceActivity extends Activity {
             for (String[] it : info) { if (it[0].equals(god)) { detail = it; break; } }
             if (detail == null) continue;
             String luckColor = "吉".equals(detail[1]) ? "#3FA34D" : ("凶".equals(detail[1]) ? "#E0593B" : "#E6C46A");
-            sb.append("<font color='#BFE0EA'>").append(PALACE_NAMES[i]).append("·").append(DIRECTIONS[i]).append("</font>　");
+            sb.append("<font color='#BFE0EA'><b>").append(PALACE_NAMES[i]).append("·").append(DIRECTIONS[i]).append("</b></font>　");
             sb.append("<font color='").append(luckColor).append("'><b>").append(god).append("</b></font>");
-            sb.append("（").append(detail[1]).append("）").append("<br/>");
-            sb.append("<font color='#D6BE86'>").append(detail[2]).append("</font><br/>");
-            sb.append("<font color='#7C8C9C'>疏：").append(detail[3]).append("</font><br/><br/>");
+            sb.append("<font color='#9AA7B8'>（").append(detail[1]).append("）</font><br/>");
+            sb.append("<font color='#7C8C9C'><small>「").append(detail[2]).append("」</small></font><br/>");
+            sb.append("<font color='#D6BE86'>").append(detail[3]).append("</font><br/><br/>");
         }
         return sb.toString();
     }
@@ -1569,9 +1597,10 @@ public class FullNinePalaceActivity extends Activity {
             }
         }
 
-        // 伏吟、反吟（九星）
+        // 伏吟、反吟（九星）：中宫天禽固定不移，不参与伏反吟判定，否则每局都会误报中五伏吟。
         StringBuilder fy = new StringBuilder(), fany = new StringBuilder();
         for (int i = 0; i < 9; i++) {
+            if (i == 4) continue;
             String star = nineStars[i];
             if (star == null || star.isEmpty()) continue;
             if (star.equals(BEN_WEI_STAR[i])) {
@@ -1740,7 +1769,6 @@ public class FullNinePalaceActivity extends Activity {
             String[] tianPan, String[] diPanTianGan, String[] wangCui, String[] DIRECTIONS) {
         String[] palaceElement = {"水", "土", "木", "木", "土", "金", "金", "土", "火"};
         StringBuilder desc = new StringBuilder();
-        desc.append("<font color='#7C8C9C'>逐宫列天盘地盘之干、星门神与旺衰吉凶宜忌，附十干克应之格。</font><br/><br/>");
         for (int i = 0; i < 9; i++) {
             String palace = palaces[i];
             String star = stars[i];
@@ -1753,57 +1781,41 @@ public class FullNinePalaceActivity extends Activity {
             String dp = diPanTianGan[i];
             String wang = wangCui[i];
 
+            // 首行：宫位 + 五行 + 天盘地盘之干
             desc.append("<font color='#BFE0EA'><b>").append(palace).append("·").append(dir).append("</b></font>");
-            desc.append("（属").append(element).append("）<br/>");
+            desc.append("<font color='#7C8C9C'>（属").append(element).append("）</font>");
+            desc.append("　天盘 <font color='#E6C46A'>").append(tp).append("</font>");
+            desc.append("／地盘 <font color='#E6C46A'>").append(dp).append("</font><br/>");
 
-            desc.append("天盘 <font color='#E6C46A'>").append(tp).append("</font> ｜ 地盘 <font color='#E6C46A'>").append(dp).append("</font>");
+            // 次行：星（旺衰）、门、神、吉凶
             if (star != null && !star.isEmpty()) {
-                desc.append(" ｜ <font color='#E6C46A'>").append(star).append("星</font>");
+                desc.append("星 <font color='#E6C46A'>").append(star).append("星</font>");
                 if (wang != null && !wang.isEmpty()) desc.append("(").append(wang).append(")");
+                desc.append("　");
             }
             if (door != null && !door.isEmpty()) {
-                desc.append(" ｜ <font color='#3FA34D'>").append(door).append("门</font>");
+                desc.append("门 <font color='").append(getDoorLuckColor(door)).append("'>").append(door).append("门</font>　");
             }
             if (god != null && !god.isEmpty()) {
-                desc.append(" ｜ <font color='#DDA0DD'>").append(god).append("</font>");
+                desc.append("神 <font color='#DDA0DD'>").append(god).append("</font>");
             }
-            desc.append("<br/>");
-
             String luckColor = luck.contains("吉") ? "#3FA34D" : (luck.contains("凶") ? "#E0593B" : "#E6C46A");
-            desc.append("吉凶：<font color='").append(luckColor).append("'><b>").append(luck).append("</b></font>　");
-
-            // 宜忌依《秘笈大全》八门诗诀与八门克应衢仙断语
-            String yiji;
-            if (door == null || door.isEmpty()) {
-                yiji = "中宫无门，寄坤而用";
-            } else if (door.equals("开")) yiji = "宜谒贵求谋、立宅赴官、商贾出行";
-            else if (door.equals("休")) yiji = "宜赴官迁徙、祭祀入宅、婚姻产育";
-            else if (door.equals("生")) yiji = "宜嫁娶造作、求财营商、出入经营";
-            else if (door.equals("伤")) yiji = "惟宜渔猎捕捉、索债追亡，余皆不利";
-            else if (door.equals("杜")) yiji = "宜躲灾避难、隐伏逃藏、追邪伐盗";
-            else if (door.equals("景")) yiji = "宜上书献策、奏对选拔、求名举科";
-            else if (door.equals("死")) yiji = "惟宜吊死送丧、葬埋捕捉畋猎";
-            else if (door.equals("惊")) yiji = "惟宜词讼捕捉、设疑伏兵";
-            else yiji = "";
-
-            desc.append("<font color='#7C8C9C'>解曰：").append(palace).append("属").append(element);
-            if (!yiji.isEmpty()) desc.append("，").append(yiji);
-            desc.append("。</font>");
+            desc.append("<br/>吉凶 <font color='").append(luckColor).append("'><b>").append(luck).append("</b></font>");
 
             String[] ge = findKeYingGe(tp, dp);
             if (ge != null) {
                 String geColor = luckColor(ge[3]);
-                desc.append("<br/><font color='#7C8C9C'>格曰：</font><font color='").append(geColor)
+                desc.append("　<font color='#7C8C9C'>格</font> <font color='").append(geColor)
                     .append("'><b>").append(ge[2]).append("</b>（").append(ge[3]).append("）</font>")
-                    .append("<font color='#7C8C9C'>　").append(ge[4]).append("</font>");
+                    .append("<br/><font color='#7C8C9C'><small>").append(ge[4]).append("</small></font>");
             }
             if (isMenPo(door, i)) {
                 desc.append("<br/><font color='#E0593B'>门迫</font>")
-                    .append("<font color='#7C8C9C'>　门克其宫，吉门被迫吉不全，凶门被迫凶更烈。</font>");
+                    .append("<font color='#7C8C9C'><small>　门克其宫，吉门被迫吉不全，凶门被迫凶更烈</small></font>");
             }
             if (isQiRuMu(tp, i)) {
                 desc.append("<br/><font color='#E0593B'>三奇入墓</font>")
-                    .append("<font color='#7C8C9C'>　歌曰「乙日哪堪见未时，丙丁入火火墓戌」，此时诸事不须为。</font>");
+                    .append("<font color='#7C8C9C'><small>　乙奇临坤、丙丁临乾，入墓则不可举事</small></font>");
             }
             desc.append("<br/><br/>");
         }
@@ -2243,76 +2255,47 @@ public class FullNinePalaceActivity extends Activity {
                                   String xunShou, String zhiFuStar, String zhiShiDoor,
                                   int zhiFuPalace, int zhiShiPalace) {
         String[] PALACE_NAMES = {"坎一", "坤二", "震三", "巽四", "中五", "乾六", "兑七", "艮八", "离九"};
-        
-        String getGoldColor = "<font color='#E6C46A'>";
-        String getWoodColor = "<font color='#3FA34D'>";
-        String getFireColor = "<font color='#E0593B'>";
-        String getEarthColor = "<font color='#D6BE86'>";
-        String getMetalColor = "<font color='#9AA7B8'>";
-        String getWaterColor = "<font color='#3E87C2'>";
-        String getTitleColor = "<font color='#D6BE86'>";
-        String getClose = "</font>";
-        
+
+        String gold = "<font color='#E6C46A'>";
+        String gray = "<font color='#7C8C9C'><small>";
+        String title = "<font color='#D6BE86'>";
+        String close = "</font>";
+        String closeSmall = "</small></font>";
+
         String dunType = isYangDun ? "阳遁" : "阴遁";
-        String dunColor = isYangDun ? getWoodColor : getMetalColor;
         String shunNi = isYangDun ? "顺" : "逆";
-        
+
+        // 只列可核对的硬信息：四柱、局法、值符值使、布法、旺衰取用。通用解释不在此重复。
         StringBuilder sb = new StringBuilder();
-
-        // 1. 四柱
-        sb.append(getTitleColor).append("<b>【四柱】</b> ").append(getClose)
-          .append(yearPillar).append(" ").append(monthPillar).append(" ").append(dayPillar).append(" ").append(timePillar)
-          .append("<br/><br/>");
-
-        // 2. 局法
-        sb.append(getTitleColor).append("<b>【局法】</b> ").append(getClose)
-          .append(jieqi).append("　").append(dunType).append(ju).append("局").append(shunNi).append("行")
+        sb.append(title).append("四柱").append(close).append("　")
+          .append(yearPillar).append("　").append(monthPillar).append("　").append(dayPillar).append("　").append(timePillar)
           .append("<br/>");
-        sb.append("<font color='#E6C46A'>　口径：本盘用拆补法（日柱符头定上/中/下元），未用置闰、超神接气。</font><br/>");
-        sb.append("<font color='#7C8C9C'>　《烟波钓叟歌》：「阴阳二遁分顺逆，一气三元人莫测；")
-          .append("五日都来换一元，接气超神为准的。」</font><br/><br/>");
 
-        // 3. 值符值使
-        sb.append(getTitleColor).append("<b>【值符值使】</b> ").append(getClose)
-          .append("时柱定旬首 ").append(xunShou).append("<br/>");
-        sb.append("　值符 ").append(getFireColor).append(zhiFuStar).append(getClose).append("落").append(PALACE_NAMES[zhiFuPalace])
-          .append("　值使 ").append(getWoodColor).append(zhiShiDoor).append(getClose).append("落").append(PALACE_NAMES[zhiShiPalace])
-          .append("<br/>");
-        sb.append("<font color='#7C8C9C'>　值符者，诸神之元首、九星之领袖；值使者，八门之枢机。</font><br/><br/>");
+        sb.append(title).append("局法").append(close).append("　")
+          .append(jieqi).append(" · ").append(dunType).append(ju).append("局 ").append(shunNi).append("行<br/>");
+        sb.append(gray).append("　拆补法定局：日柱符头分上中下元；未用置闰、超神接气。").append(closeSmall).append("<br/>");
 
-        // 4. 三奇六仪
-        sb.append(getTitleColor).append("<b>【三奇六仪】</b> ").append(getClose)
-          .append("三奇 ").append(getFireColor).append("乙丙丁").append(getClose)
-          .append("　六仪 ").append(getEarthColor).append("戊己庚辛壬癸").append(getClose)
-          .append("<br/>");
-        sb.append("<font color='#7C8C9C'>　《秘笈》曰：「六甲为时首，而应局斯灵。」甲遁于六仪，故六仪即六甲。</font><br/><br/>");
+        sb.append(title).append("值符值使").append(close).append("　旬首 ").append(xunShou).append("　值符 ").append(gold)
+          .append(zhiFuStar).append(close).append(" 落 ").append(PALACE_NAMES[zhiFuPalace])
+          .append("　值使 ").append(gold).append(zhiShiDoor).append("门").append(close)
+          .append(" 落 ").append(PALACE_NAMES[zhiShiPalace]).append("<br/>");
 
-        // 5. 九星
-        sb.append(getTitleColor).append("<b>【九星】</b> ").append(getClose)
-          .append("值符 ").append(getFireColor).append(zhiFuStar).append(getClose).append("自").append(PALACE_NAMES[zhiFuPalace]).append(shunNi).append("飞：蓬芮冲辅禽心柱任英")
-          .append("<br/><br/>");
+        sb.append(title).append("三奇六仪").append(close).append("　三奇 ").append(gold).append("乙丙丁").append(close)
+          .append("　六仪 ").append(gold).append("戊己庚辛壬癸").append(close).append("<br/>");
 
-        // 6. 八门
-        sb.append(getTitleColor).append("<b>【八门】</b> ").append(getClose)
-          .append("值使 ").append(getWoodColor).append(zhiShiDoor).append(getClose).append("自").append(PALACE_NAMES[zhiShiPalace]).append(shunNi).append("飞：休生伤杜景死惊开")
-          .append("<br/><br/>");
+        sb.append(title).append("布法").append(close).append("<br/>");
+        sb.append(gray).append("　九星：自 ").append(PALACE_NAMES[zhiFuPalace]).append(shunNi).append("行，蓬芮冲辅禽心柱任英").append(closeSmall).append("<br/>");
+        sb.append(gray).append("　八门：自 ").append(PALACE_NAMES[zhiShiPalace]).append(shunNi).append("行，休生伤杜景死惊开").append(closeSmall).append("<br/>");
+        sb.append(gray).append("　八神：自 ").append(PALACE_NAMES[zhiFuPalace]).append(shunNi).append("布，符蛇阴合白玄地天").append(closeSmall).append("<br/>");
 
-        // 7. 八神
-        sb.append(getTitleColor).append("<b>【八神】</b> ").append(getClose)
-          .append("自").append(PALACE_NAMES[zhiFuPalace]).append(shunNi).append("布：符蛇阴合白玄地天")
-          .append("<br/><br/>");
+        sb.append(title).append("旺相休囚").append(close).append("　以用神宫五行为体、月令五行为时").append("<br/>");
+        sb.append(gray).append("　《烟波钓叟歌》：「与我同行即为相，我生之月诚为旺，")
+          .append("废于父母休于财，囚于官鬼真不妄。」").append(closeSmall).append("<br/>");
 
-        // 8. 旺衰
-        sb.append(getTitleColor).append("<b>【旺相休囚】</b> ").append(getClose)
-          .append("以宫五行为用神、月令五行为时令").append("<br/>");
-        sb.append("<font color='#7C8C9C'>　《烟波钓叟歌》：「与我同行即为相，我生之月诚为旺，")
-          .append("废于父母休于财，囚于官鬼真不妄。」</font><br/><br/>");
-
-        // 9. 关键
-        sb.append(getTitleColor).append("<b>【关键】</b> ").append(getClose)
-          .append(dunType).append(shunNi).append("行　值符星随时干　值使门随时支").append("<br/>");
-        sb.append("<font color='#7C8C9C'>　《秘笈》曰：「急从神兮缓从门。」有急难则从值符方，")
-          .append("从容行事则择吉门而出。</font>");
+        sb.append(title).append("起局").append(close).append("　").append(dunType).append(shunNi)
+          .append("行　值符星随时干　值使门随时支");
+        sb.append("<br/>").append(gray).append("　《烟波钓叟歌》：「阴阳二遁分顺逆，一气三元人莫测；")
+          .append("五日都来换一元，接气超神为准的。」").append(closeSmall);
 
         return sb.toString();
     }

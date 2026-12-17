@@ -63,7 +63,7 @@
                         android:layout_gravity="center_horizontal"/>
                 </LinearLayout>
 
-                <!-- ① 当前结论：先给判断，再给定盘信息 -->
+                <!-- ① 当前结论：等级 + 一句主断 + 关键项 + 动作 + 定盘 -->
                 <LinearLayout
                     android:id="@+id/zhkyGroup"
                     android:layout_width="match_parent"
@@ -72,20 +72,37 @@
                     android:padding="14dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
-                    <TextView
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="当前结论"
-                        android:textSize="@dimen/fs_body"
-                        android:textColor="@color/gold"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1"
-                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="当前结论"
+                            android:textSize="@dimen/fs_section"
+                            android:textColor="@color/gold_light"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="先看这一块 · 细节在后"
+                            android:textSize="@dimen/fs_caption"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="10dp"/>
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/gold_separator" />
+
                     <TextView
                         android:id="@+id/expSummary"
                         android:layout_width="match_parent"
@@ -95,44 +112,71 @@
                         android:textColor="@color/gold"
                         android:textStyle="bold"
                         android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
+
                     <TextView
                         android:id="@+id/expReason"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textSize="@dimen/fs_body"
-                        android:textColor="@color/text_secondary"
+                        android:layout_marginTop="6dp"
+                        android:textSize="@dimen/fs_section"
+                        android:textColor="@color/text_primary"
                         android:lineSpacingExtra="4dp"/>
-                    <LinearLayout
+
+                    <View
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginTop="10dp">
-                            <View
-                                android:layout_width="2dp"
-                                android:layout_height="match_parent"
-                                android:background="@color/gold"/>
-                            <TextView
-                                android:id="@+id/expAction"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:layout_marginStart="10dp"
-                                android:textSize="@dimen/fs_section"
-                                android:textColor="@color/text_primary"
-                                android:lineSpacingExtra="4dp"/>
-                    </LinearLayout>
+                        android:layout_height="1dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@color/divider_soft" />
+
                     <TextView
                         android:id="@+id/expStats"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:textSize="@dimen/fs_note"
+                        android:textColor="@color/text_primary"
+                        android:lineSpacingExtra="4dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
                         android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@color/divider_soft" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <View
+                            android:layout_width="2dp"
+                            android:layout_height="match_parent"
+                            android:background="@color/gold"/>
+                        <TextView
+                            android:id="@+id/expAction"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="10dp"
+                            android:textSize="@dimen/fs_body"
+                            android:textColor="@color/text_primary"
+                            android:lineSpacingExtra="4dp"/>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="定盘"
                         android:textSize="@dimen/fs_caption"
-                        android:textColor="@color/text_secondary"/>
+                        android:textColor="@color/gold"
+                        android:letterSpacing="0.1" />
+
                     <TextView
                         android:id="@+id/expBasic"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:textColor="@color/text_secondary"
                         android:textSize="@dimen/fs_caption"
                         android:lineSpacingExtra="2dp"/>
@@ -146,20 +190,34 @@
                     android:padding="14dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
-                    <TextView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="两条核心依据"
-                        android:textSize="@dimen/fs_body"
-                        android:textColor="@color/gold"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1"
-                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="两条核心依据"
+                            android:textSize="@dimen/fs_section"
+                            android:textColor="@color/gold_light"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="为什么这么判"
+                            android:textSize="@dimen/fs_caption"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="10dp"/>
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/gold_separator"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -201,20 +259,34 @@
                     android:padding="14dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
-                    <TextView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="行动建议"
-                        android:textSize="@dimen/fs_body"
-                        android:textColor="@color/gold"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1"
-                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="行动建议"
+                            android:textSize="@dimen/fs_section"
+                            android:textColor="@color/gold_light"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="方位 · 宜忌 · 时辰"
+                            android:textSize="@dimen/fs_caption"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="10dp"/>
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/gold_separator"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -272,24 +344,38 @@
                     android:padding="14dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
-                    <TextView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="六事分域"
-                        android:textSize="@dimen/fs_body"
-                        android:textColor="@color/gold"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1"
-                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="六事分域"
+                            android:textSize="@dimen/fs_section"
+                            android:textColor="@color/gold_light"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="事业 · 财务 · 沟通 · 出行 · 健康 · 心神"
+                            android:textSize="@dimen/fs_caption"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="10dp"/>
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/gold_separator"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="当前建议"
+                        android:text="本次可办"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/gold"
                         android:letterSpacing="0.1"
@@ -327,28 +413,47 @@
                     android:padding="14dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/card_background">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="细节核对"
+                            android:textSize="@dimen/fs_section"
+                            android:textColor="@color/gold_light"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="逐项拆解 · 古籍原文"
+                            android:textSize="@dimen/fs_caption"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/gold_separator"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="细节核对"
-                        android:textSize="@dimen/fs_body"
-                        android:textColor="@color/gold"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1"
-                        android:layout_marginBottom="4dp" android:lineSpacingExtra="4dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="以下为逐项拆解与古籍原文，核对时再看；日常只读上面四块即可。"
+                        android:text="核对时按小节查看，日常读上面几块即可。"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_secondary"
                         android:lineSpacingExtra="2dp"
-                        android:layout_marginBottom="10dp"/>
+                        android:layout_marginBottom="12dp"/>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="天盘地盘"
+                        android:text="地盘九宫"
                         android:textSize="@dimen/fs_note"
                         android:textColor="@color/gold"
                         android:textStyle="bold"
@@ -357,9 +462,10 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="天盘主动，随时飞布；地盘主静，定位九宫。天盘加临地盘，吉凶由此见。"
+                        android:text="宫位、五行、方位与九星本位。天盘随时而转，地盘定位不移。"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_secondary"
+                        android:lineSpacingExtra="2dp"
                         android:layout_marginBottom="6dp"/>
                     <TextView
                         android:id="@+id/expTianDiPanDesc"
@@ -386,6 +492,14 @@
                         android:letterSpacing="0.05"
                         android:layout_marginBottom="4dp"/>
                     <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="逐宫列星名、五行、品级，附诗诀与本宫释义。"
+                        android:textSize="@dimen/fs_caption"
+                        android:textColor="@color/text_secondary"
+                        android:lineSpacingExtra="2dp"
+                        android:layout_marginBottom="6dp"/>
+                    <TextView
                         android:id="@+id/expNineStarsDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -404,6 +518,14 @@
                         android:letterSpacing="0.05"
                         android:layout_marginBottom="4dp"/>
                     <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="逐宫列门名、五行、吉凶，附诗诀与本宫释义。"
+                        android:textSize="@dimen/fs_caption"
+                        android:textColor="@color/text_secondary"
+                        android:lineSpacingExtra="2dp"
+                        android:layout_marginBottom="6dp"/>
+                    <TextView
                         android:id="@+id/expEightDoorsDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -421,6 +543,14 @@
                         android:textStyle="bold"
                         android:letterSpacing="0.05"
                         android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="逐宫列所临之神与吉凶，附《秘笈》原文。"
+                        android:textSize="@dimen/fs_caption"
+                        android:textColor="@color/text_secondary"
+                        android:lineSpacingExtra="2dp"
+                        android:layout_marginBottom="6dp"/>
                     <TextView
                         android:id="@+id/expGodsDesc"
                         android:layout_width="match_parent"
@@ -448,7 +578,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="逐宫列出天盘加地盘之干，与星、门、神的组合，并给出这一宫的结论。"
+                        android:text="逐宫列天盘地盘之干、星门神、旺衰吉凶，并标出所成之格。"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_secondary"
                         android:layout_marginBottom="6dp"/>
@@ -510,7 +640,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="列本盘四柱、局数与起局规则，依《烟波钓叟歌》为准，便于核对。"
+                        android:text="只列四柱、局法、值符值使与布法，供逐项核对。"
                         android:textSize="@dimen/fs_caption"
                         android:textColor="@color/text_secondary"
                         android:layout_marginBottom="6dp"/>
