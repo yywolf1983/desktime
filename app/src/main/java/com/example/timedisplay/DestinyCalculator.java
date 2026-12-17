@@ -1060,9 +1060,9 @@ public class DestinyCalculator {
         sb.append("<br/>月干十神：<font color='#3FA34D'><b>").append(monthShen).append("</b></font>，主事业指引，").append(getTenGodExplanation(monthShen)).append("。");
         sb.append("<br/><br/>").append(getCareerDirectionDetail(wuXing, monthShen, isStrong, isWeak));
         sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>");
-        if (isStrong) sb.append("当前阶段优先争取「带团队的项目」，别急着换赛道——身强任事，换赛道反而消耗。");
-        else if (isWeak) sb.append("先找能给你背书的人或平台，再谈独立开局面——身弱借力，比硬拼省一半力气。");
-        else sb.append("保持现在的节奏，把一件事做深，别同时开三条线。");
+        if (isStrong) sb.append("身强宜率众，勿轻动。");
+        else if (isWeak) sb.append("身弱宜借力，先附强门再独立。");
+        else sb.append("守中致用，专一二事即可。");
         return sb.toString();
     }
     
@@ -1127,9 +1127,9 @@ public class DestinyCalculator {
         }
         sb.append("<br/><br/>").append(getWealthStyleDetail(wuXing, isStrong, isWeak));
         sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>");
-        if (isStrong) sb.append("先把收入结构列出来，只留一条主线加一条副线，砍掉第三条。");
-        else if (isWeak) sb.append("当前阶段不新开投资，先把已有的账收干净；借钱给人一律不借。");
-        else sb.append("按比例存：收入三成先存下，剩下的再谈投资。");
+        if (isStrong) sb.append("身强宜多元，守主副两线。");
+        else if (isWeak) sb.append("身弱勿投机，先清旧账，慎借贷。");
+        else sb.append("量入为出，先存后投。");
         return sb.toString();
     }
     
@@ -1144,18 +1144,18 @@ public class DestinyCalculator {
         if (ganZhiRel.contains("比和")) {
             sb.append("与伴侣志趣相投，彼此尊重、遇事相让，关系更稳。");
         } else if (ganZhiRel.contains("得助") || ganZhiRel.contains("生天干")) {
-            sb.append("伴侣能给你支持，遇事多商量，关系更稳。");
+            sb.append("伴侣能相扶，遇事宜协济。");
         } else if (ganZhiRel.contains("泄秀") || ganZhiRel.contains("天干生")) {
-            sb.append("你付出较多，也要学会接受对方的好意，关系才平衡。");
+            sb.append("你付出较多，宜受惠于对方，乃得平衡。");
         } else if (ganZhiRel.contains("制杀") || ganZhiRel.contains("天干克")) {
-            sb.append("你在关系里较主动，记得给对方决定权，别一个人拍板。");
+            sb.append("你较主动，宜予对方主权，勿独断。");
         } else if (ganZhiRel.contains("受制") || ganZhiRel.contains("克天干")) {
-            sb.append("对方主见较强，先把想法说清楚再争论，彼此留余地。");
+            sb.append("宜先沟通再争执，彼此留余地。");
         }
-        sb.append("<br/>更合拍的伴侣：性格").append(isYangGan(dayGan) ? "阴柔温润" : "刚健爽朗").append("，能互补也各自舒服。");
+        sb.append("<br/>更合拍的伴侣：性格").append(isYangGan(dayGan) ? "阴柔温润" : "刚健爽朗").append("，能互补亦各自舒展。");
         sb.append("<br/><br/>").append(getPeachBlossomAnalysis(yearZhi, monthZhi, dayZhi, timeZhi));
         sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>")
-          .append("把「我希望你怎么做」直接说出来一次，比让对方猜三次有用。");
+          .append("宜坦诚沟通，勿猜忌。");
         return sb.toString();
     }
     
@@ -1449,7 +1449,7 @@ public class DestinyCalculator {
     // ═══════════════════════════════════
     // 新增：命局格局
     // ═══════════════════════════════════
-    private static String getMonthMainQi(String monthZhi) {
+    public static String getMonthMainQi(String monthZhi) {
         String[] stems = getHiddenStems(monthZhi);
         return stems.length > 0 ? stems[0] : monthZhi;
     }
@@ -1777,7 +1777,7 @@ public class DestinyCalculator {
             }
 
             sb.append("<br/><font color='#7C8C9C'>空亡之解：</font>空亡非凶，表示该方淡薄或独特。");
-            sb.append("落空亡之处以平常心待之，把注意力放在可兑现的当下行动。");
+            sb.append("空亡处平常心，宜务实当下。");
         } else {
             sb.append("日柱干支无效，建议咨询专业命理师。");
         }
@@ -2432,7 +2432,7 @@ public class DestinyCalculator {
         if (tendency.equals("身强有根") || tendency.equals("偏强可用"))
             sb.append("自身力量较足，宜主动开局，注意听取不同意见。");
         else if (tendency.equals("身弱少助") || tendency.equals("偏弱宜扶"))
-            sb.append("自身力量偏薄，宜借助伙伴、制度与长期积累，避免单打独斗。");
+            sb.append("力薄宜借力，勿孤军。");
         else
             sb.append("力量较为均衡，宜稳中求进，按目标分配精力。");
         return sb.toString();
@@ -2600,6 +2600,49 @@ public class DestinyCalculator {
             case "开": return "开日为开启舒展之日，如春暖花开。宜开工开业、出行求学，万象更新，运势开启，诸事可为。";
             case "闭": return "闭日为关闭收藏之日，如冬藏蛰居。宜闭关自省、收敛资源，忌大开大合，韬光养晦待时来。";
             default: return "十二建除为古代择日之法，以月建为基准，循环十二日，各有宜忌。";
+        }
+    }
+
+    /**
+     * 命局判词：铁口直断七言断语（参考《滴天髓》《子平真诠》断语风格）
+     * 每首四句：定命→主象→宜忌→结论。无铺垫，无自怜，句句是断。
+     */
+    public static String getPanCi(String patternName, boolean isStrong, boolean isWeak, String dayGan) {
+        boolean strong = isStrong && !isWeak;
+        switch (patternName) {
+            case "正官格":
+                return strong ? "官清印透贵气真\n禄位当身事业新\n进退有常宜守正\n仕途亨达享天恩"
+                              : "官重身轻印未齐\n逢官须忌被官欺\n且将翰墨求安处\n莫向权门觅旧知";
+            case "七杀格":
+                return strong ? "杀星有制立功名\n化煞为权胆气横\n宜军警管领之职\n铙歌声里太平成"
+                              : "杀重身微忌刃痕\n逢杀须用食伤论\n闭门且学安身术\n莫向人间斗虎贲";
+            case "正财格":
+                return strong ? "财星稳固利农桑\n勤俭持家道最良\n铢积寸累成巨富\n朱门肯让子孙昌"
+                              : "财多身弱反为殃\n见财须忌被财伤\n先清旧账休贪进\n莫向人前说富来";
+            case "偏财格":
+                return strong ? "偏财灵动走天涯\n化险为夷术最奇\n见好须收休恋战\n五湖三岛尽商机"
+                              : "偏财浮动莫投机\n见利须防反受欺\n且守田园安分过\n千金散尽悔无疑";
+            case "正印格":
+                return strong ? "印绶护身学问深\n十年寒窗破重门\n登科及第青云上\n金榜题名天下闻"
+                              : "印星有情宜进学\n萤窗雪案自消磨\n莫嫌斗室功名薄\n一举成名天下知";
+            case "偏印格":
+                return strong ? "枭神独异走偏门\n不随俗流自有存\n奇谋异术惊当世\n自古雄才多异途"
+                              : "枭神夺食防孤僻\n独守寒窗少问津\n且向人间求伴友\n莫将奇术误终身";
+            case "食神格":
+                return strong ? "食神泄秀多才艺\n琴棋书画样样精\n谈笑间中藏锦绣\n风流潇洒度生平"
+                              : "食神泄身节育乐\n且收锋芒养太和\n莫向人前夸巧艺\n须知盈满是灾祸";
+            case "伤官格":
+                return strong ? "伤官聪明气纵横\n下笔千言倚马成\n才高反被聪明误\n敛尽锋芒始见真"
+                              : "伤官泄身忌傲物\n出言须让三分和\n莫向人前争胜负\n须知忍辱是良谋";
+            case "建禄格":
+                return strong ? "建禄当令身最强\n比肩重重自主张\n宜开拓立业任事\n功成名就享安康"
+                              : "建禄虽旺身难任\n且将余力事桑麻\n莫向人前争胜势\n须知安分是良家";
+            case "羊刃格":
+                return strong ? "羊刃威烈化煞权\n一身肝胆气冲天\n刀光剑影浑不怕\n化险为夷立万年"
+                              : "羊刃带凶难自制\n且将凶煞化仁慈\n莫向人前逞凶性\n须知忍辱是福基";
+            default:
+                return strong ? "格局平平按部行\n身强气足莫虚惊\n且将事业从头起\n步步为营步步赢"
+                              : "格局平平宜守成\n身弱力微莫妄行\n且守本分求安稳\n莫因小利失前程";
         }
     }
 }

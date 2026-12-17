@@ -26,6 +26,7 @@ public class DestinyActivity extends android.app.Activity {
     private TextView pillarsDetailText, lifeAdviceText;
     private TextView yearWuXing, monthWuXing, dayWuXing, timeWuXing;
     private TextView hiddenStemsText, patternText, sixRelText, branchRelText, levelText;
+    private TextView panCiText;
 
     private String yearPillar, monthPillar, dayPillar, timePillar;
     private String yearGan, yearZhi, monthGan, monthZhi, dayGan, dayZhi, timeGan, timeZhi;
@@ -177,6 +178,7 @@ public class DestinyActivity extends android.app.Activity {
         sixRelText = findViewById(R.id.sixRelText);
         branchRelText = findViewById(R.id.branchRelText);
         levelText = findViewById(R.id.levelText);
+        panCiText = findViewById(R.id.panCiText);
     }
 
     private void populateAll() {
@@ -186,30 +188,38 @@ public class DestinyActivity extends android.app.Activity {
         zodiacEmoji = DestinyCalculator.getZodiacEmoji(yearZhi);
         dayZodiacEmoji = DestinyCalculator.getZodiacEmoji(dayZhi);
 
+        // 卡 2：四柱排盘
         populatePillars();
+        // 卡 3：命局核心
         populateDayMaster();
         populateDayBranch();
         populateZodiac();
         populateStrength();
         populateDayDesc();
+        // 卡 4：命局判词（populatePattern 同时填格局分析 + 判词）
+        populatePattern();
+        // 卡 5：十神·五行
+        populateTenGods();
+        populateWuxingPower();
+        // 卡 6：纳音·十二长生·命宫
         populateNayin();
         populateMingGong();
         populateChangsheng();
-        populateTenGods();
-        populateWuxingPower();
+        // 卡 7：人生六维
         populatePersonality();
         populateCareer();
         populateWealth();
         populateRelationship();
         populateHealth();
         populateSocial();
+        // 卡 8：进阶参考
         populatePillarsDetail();
         populateHiddenStems();
-        populatePattern();
         populateSixRelatives();
         populateBranchRelations();
-        populateLifeAdvice();
+        // 卡 9：命局综评·人生建议
         populateLevelAssessment();
+        populateLifeAdvice();
     }
 
     private void populatePillars() {
@@ -431,79 +441,41 @@ public class DestinyActivity extends android.app.Activity {
         setHtmlText(xijiText, xijiStr);
     }
 
-    // ==================== 命理六维：先给一句话结论，再给细断 ====================
-    // 排版说明：正文段落 14sp / 行距 4dp；结论行用金色小标题压住，避免整段古文难入口。
+    // ==================== 命理六维：每维加粗标题 + 正文断语 ====================
 
-    private String withBrief(String brief, String body) {
-        return "<font color='#D6BE86'><b>一句话</b></font>　" + brief + "<br/><br/>" + body;
-    }
-
-    private String strengthWord() {
-        if (isStrong) return "身强能扛事，行动先于情绪";
-        if (isWeak) return "身弱敏感，靠借力比硬拼省一半力气";
-        return "身中和，节奏稳，别被情绪带着走";
-    }
-
-    private String briefPersonality() {
-        return dayGan + dayGanWuXing + "日主，" + strengthWord() + "。";
-    }
-
-    private String briefCareer() {
-        String base = "月干" + mGanShen + "，";
-        if (isStrong) return base + "适合规则清楚、有职级的地方做事，别在换赛道上耗。";
-        if (isWeak) return base + "先找能背书的人或平台，再谈独立开局面。";
-        return base + "把一件事做深，比同时开三条线强。";
-    }
-
-    private String briefWealth() {
-        if (isStrong) return "身强能担财，可以主动开源，但只留一条主线加一条副线。";
-        if (isWeak) return "身弱慎财，先把已有的账收干净，借钱给人一律不借。";
-        return "财上走稳定路线：收入三成先存下，再谈投资。";
-    }
-
-    private String briefRelationship() {
-        return "配偶宫为" + dayZhi + "，看这一支的五行与冲合——合则省心，冲则要多沟通一次。";
-    }
-
-    private String briefHealth() {
-        return "生扶 " + (shengCount + biCount) + "、克泄 " + keCount + "，"
-             + (isStrong ? "气足易上火，注意消耗型作息。" : isWeak ? "底气偏薄，先补睡再谈锻炼。" : "偏平衡，保持作息规律即可。");
-    }
-
-    private String briefSocial() {
-        return "年干" + yGanShen + "、月干" + mGanShen + "、时干" + tGanShen
-             + "——三层关系里，月干那层最影响你的日常人际。";
+    private String withSectionTitle(String title, String body) {
+        return "<font color='#E6C46A'><b>" + title + "</b></font><br/>" + body;
     }
 
     private void populatePersonality() {
         String pers = DestinyCalculator.getPersonalityRich(dayGan, dayZhi, dayGanWuXing, isStrong, isWeak, isBalance);
-        setHtmlText(personalityText, withBrief(briefPersonality(), pers));
+        setHtmlText(personalityText, withSectionTitle("性　格", pers));
     }
 
     private void populateCareer() {
         String career = DestinyCalculator.getCareerAnalysisRich(dayGan, dayGanWuXing, monthGan, monthZhi, mGanShen, isStrong, isWeak);
-        setHtmlText(careerText, withBrief(briefCareer(), career));
+        setHtmlText(careerText, withSectionTitle("事　业", career));
     }
 
     private void populateWealth() {
         String wealth = DestinyCalculator.getWealthAnalysisRich(dayGan, dayGanWuXing, pillars, isStrong, isWeak);
-        setHtmlText(wealthText, withBrief(briefWealth(), wealth));
+        setHtmlText(wealthText, withSectionTitle("财　富", wealth));
     }
 
     private void populateRelationship() {
         String dayZhiWuXing = DestinyCalculator.getWuXing(dayZhi);
         String rel = DestinyCalculator.getRelationshipAnalysisRich(dayGan, dayZhi, dayGanWuXing, dayZhiWuXing, dayZodiac, yearZhi, monthZhi, timeZhi);
-        setHtmlText(relationshipText, withBrief(briefRelationship(), rel));
+        setHtmlText(relationshipText, withSectionTitle("感　情", rel));
     }
 
     private void populateHealth() {
         String health = DestinyCalculator.getHealthAnalysisRich(dayGanWuXing, shengCount, keCount, biCount);
-        setHtmlText(healthText, withBrief(briefHealth(), health));
+        setHtmlText(healthText, withSectionTitle("健　康", health));
     }
 
     private void populateSocial() {
         String social = DestinyCalculator.getSocialAnalysisRich(dayGan, dayGanWuXing, yGanShen, mGanShen, tGanShen, yearGan, zodiac, isStrong, isWeak, yearZhi, monthZhi, dayZhi, timeZhi);
-        setHtmlText(socialText, withBrief(briefSocial(), social));
+        setHtmlText(socialText, withSectionTitle("人　际", social));
     }
 
     private void populatePillarsDetail() {
@@ -541,6 +513,26 @@ public class DestinyActivity extends android.app.Activity {
     private void populatePattern() {
         String pattern = DestinyCalculator.getPatternAnalysis(dayGan, monthZhi, yearGan, monthGan, timeGan, isStrong, isWeak);
         setHtmlText(patternText, pattern);
+
+        // 命局判词：从格局分析里提取格局名，挂判词
+        String mainQi = DestinyCalculator.getMonthMainQi(monthZhi);
+        String patternShen = DestinyCalculator.getTenGodFull(dayGan, mainQi);
+        String patternName;
+        switch (patternShen) {
+            case "正官": patternName = "正官格"; break;
+            case "七杀": patternName = "七杀格"; break;
+            case "正财": patternName = "正财格"; break;
+            case "偏财": patternName = "偏财格"; break;
+            case "正印": patternName = "正印格"; break;
+            case "偏印": patternName = "偏印格"; break;
+            case "食神": patternName = "食神格"; break;
+            case "伤官": patternName = "伤官格"; break;
+            case "比肩": patternName = "建禄格"; break;
+            case "劫财": patternName = "羊刃格"; break;
+            default: patternName = "普通格";
+        }
+        String panCi = DestinyCalculator.getPanCi(patternName, isStrong, isWeak, dayGan);
+        panCiText.setText(panCi);
     }
 
     private void populateSixRelatives() {
