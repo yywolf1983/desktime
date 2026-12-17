@@ -12,613 +12,243 @@
         android:layout_height="match_parent"
         android:fillViewport="true">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="8dp"
-            android:layout_marginBottom="8dp"
-            android:background="@drawable/card_background"
-            android:gravity="center">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="罗盘堪舆"
-                android:textColor="@color/gold_light"
-                android:textSize="@dimen/fs_display"
-                android:textStyle="bold"
-                android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/luoPanContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:padding="8dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_background">
-
-            <com.example.timedisplay.LuoPanView
-                android:id="@+id/luoPanView"
-                android:layout_width="300dp"
-                android:layout_height="300dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:focusableInTouchMode="true" />
-
-        </LinearLayout>
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:padding="14dp">
 
+            <!-- ① 罗盘 · 坐向 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/card_background">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="罗 盘 堪 舆"
+                    android:textColor="@color/gold_light"
+                    android:textSize="@dimen/fs_title"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.25"
+                    android:gravity="center" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="二十四山 · 三元盘 · 实时坐向"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/fs_caption"
+                    android:letterSpacing="0.08"
+                    android:gravity="center" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/gold_separator" />
+
+                <com.example.timedisplay.LuoPanView
+                    android:id="@+id/luoPanView"
+                    android:layout_width="260dp"
+                    android:layout_height="260dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="10dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true" />
+
+                <TextView
+                    android:id="@+id/mountainInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:textSize="@dimen/fs_lead"
+                    android:textColor="@color/gold_light"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.06" />
+
+                <!-- 宅卦 · 旺衰 · 元运 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="10dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="当前方位"
-                        android:textSize="@dimen/fs_lead"
-                        android:textColor="@color/gold_light"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
-
-                    <TextView
-                        android:id="@+id/luopanSummary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="旋转罗盘选择方位查看详情"
-                        android:textSize="@dimen/fs_body"
-                        android:textColor="@color/text_primary"
-                        android:textStyle="bold"
-                        android:lineSpacingExtra="4dp"
-                        android:layout_marginTop="8dp"
-                        android:layout_marginBottom="10dp" />
+                    android:layout_marginTop="10dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="10dp">
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
                         <TextView
-                            android:id="@+id/directionInfo"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="坎(北)"
-                            android:textSize="@dimen/fs_display"
-                            android:textColor="@color/gold_light"
+                            android:text="宅卦"
+                            android:textSize="@dimen/fs_caption"
+                            android:textColor="@color/text_secondary" />
+                        <TextView
+                            android:id="@+id/zhaiguaInfo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textSize="@dimen/fs_body"
                             android:textStyle="bold"
-                            android:layout_marginRight="16dp" android:lineSpacingExtra="4dp" />
-                        <TextView
-                            android:id="@+id/mountainInfo"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="坐山: 子"
-                            android:textSize="@dimen/fs_lead"
-                            android:textColor="@color/text_primary" android:lineSpacingExtra="4dp" />
+                            android:textColor="@color/text_primary" />
                     </LinearLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="4dp"
-                    android:text="干支五行 · 这一格的属性"
-                    android:textSize="@dimen/fs_caption"
-                    android:textColor="@color/gold"
-                    android:letterSpacing="0.1"/>
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="26dp"
+                        android:background="@color/divider_soft" />
+
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:weightSum="3">
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
                         <TextView
-                            android:id="@+id/wuxingInfo"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="五行: 水"
-                            android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                            android:textColor="@color/wuxing_water"
-                            android:gravity="center" />
-                        <TextView
-                            android:id="@+id/shierZhixingInfo"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="当前方位子"
-                            android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                            android:textColor="@color/text_accent"
-                            android:gravity="center" />
-                        <TextView
-                            android:id="@+id/tianganInfo"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="天干: 壬"
-                            android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                            android:textColor="@color/success"
-                            android:gravity="center" />
-                    </LinearLayout>
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="4dp"
-                    android:text="卦与朝向 · 门朝哪、宅属什么"
-                    android:textSize="@dimen/fs_caption"
-                    android:textColor="@color/gold"
-                    android:letterSpacing="0.1"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:weightSum="3"
-                        android:layout_marginTop="8dp">
-                        <TextView
-                            android:id="@+id/baguaInfo"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="八卦: 坎"
-                            android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                            android:textColor="@color/wuxing_water"
-                            android:gravity="center" />
-                        <TextView
-                            android:id="@+id/chaoXiangInfo"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="朝向: 午"
-                            android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                            android:textColor="@color/success"
-                            android:gravity="center" />
-                        <TextView
-                            android:id="@+id/nayinInfo"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="纳音: 桑柘木"
-                            android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                            android:textColor="@color/wuxing_wood"
-                            android:gravity="center" />
-                    </LinearLayout>
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="4dp"
-                    android:text="吉凶 · 这一格能不能用"
-                    android:textSize="@dimen/fs_caption"
-                    android:textColor="@color/gold"
-                    android:letterSpacing="0.1"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:weightSum="3"
-                        android:layout_marginTop="8dp">
-                        <TextView
-                            android:id="@+id/shenshaInfo"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="神煞: 天德"
-                            android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                            android:textColor="@color/warning"
-                            android:gravity="center" />
+                            android:text="旺衰"
+                            android:textSize="@dimen/fs_caption"
+                            android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/jixiongInfo"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="吉凶: 吉"
-                            android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                            android:textColor="@color/success"
-                            android:gravity="center" />
+                            android:layout_marginTop="2dp"
+                            android:textSize="@dimen/fs_body"
+                            android:textStyle="bold"
+                            android:textColor="@color/gold" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="26dp"
+                        android:background="@color/divider_soft" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
                         <TextView
-                            android:id="@+id/diguiInfo"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="归藏: 水"
-                            android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                            android:textColor="@color/text_accent"
-                            android:gravity="center" />
+                            android:text="元运"
+                            android:textSize="@dimen/fs_caption"
+                            android:textColor="@color/text_secondary" />
+                        <TextView
+                            android:id="@+id/yunInfo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textSize="@dimen/fs_body"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary" />
                     </LinearLayout>
                 </LinearLayout>
+
+                <!-- 三盘 · 分金 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical"
+                    android:padding="11dp"
+                    android:background="@drawable/card_border">
+
+                    <TextView
+                        android:id="@+id/sanpanInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="@dimen/fs_note"
+                        android:textColor="@color/text_primary"
+                        android:lineSpacingExtra="3dp" />
+
+                    <TextView
+                        android:id="@+id/fenjinInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textSize="@dimen/fs_note"
+                        android:textColor="@color/text_primary"
+                        android:lineSpacingExtra="3dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ② 断语：局断 + 吉凶两方 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/card_background">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="8dp"
-                        android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
                     <TextView
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="八方形势宜忌"
+                        android:text="断语"
                         android:textSize="@dimen/fs_section"
                         android:textColor="@color/gold_light"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="10dp"/>
-
-<TextView
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    android:text="只看与你家门窗、常住房间相关的那两三方即可，其余不必逐条读。"
-    android:textSize="@dimen/fs_caption"
-    android:textColor="@color/text_secondary"
-    android:lineSpacingExtra="2dp"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="东方"
-                        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                        android:textColor="@color/wuxing_wood"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingLeft="12dp"
-                        android:layout_marginBottom="10dp">
-                        <TextView
-                            android:id="@+id/eastZhaoxiang"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="坐向·星【等级】"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/eastShuisha"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="宜 ／ 忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/eastLayout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="形势宜忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                    </LinearLayout>
-                                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="南方"
-                        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                        android:textColor="@color/wuxing_fire"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingLeft="12dp"
-                        android:layout_marginBottom="10dp">
-                        <TextView
-                            android:id="@+id/southZhaoxiang"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="坐向·星【等级】"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/southShuisha"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="宜 ／ 忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/southLayout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="形势宜忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                    </LinearLayout>
+                        android:letterSpacing="0.08" />
 
                     <TextView
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="西方"
-                        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                        android:textColor="@color/wuxing_metal"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingLeft="12dp"
-                        android:layout_marginBottom="10dp">
-                        <TextView
-                            android:id="@+id/westZhaoxiang"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="坐向·星【等级】"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/westShuisha"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="宜 ／ 忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/westLayout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="形势宜忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="北方"
-                        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                        android:textColor="@color/wuxing_water"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingLeft="12dp"
-                        android:layout_marginBottom="10dp">
-                        <TextView
-                            android:id="@+id/northZhaoxiang"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="坐向·星【等级】"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/northShuisha"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="宜 ／ 忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/northLayout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="形势宜忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="东南"
-                        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                        android:textColor="@color/wuxing_wood"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingLeft="12dp"
-                        android:layout_marginBottom="10dp">
-                        <TextView
-                            android:id="@+id/southeastZhaoxiang"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="坐向·星【等级】"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/southeastShuisha"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="宜 ／ 忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/southeastLayout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="形势宜忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="西南"
-                        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                        android:textColor="@color/wuxing_earth"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingLeft="12dp"
-                        android:layout_marginBottom="10dp">
-                        <TextView
-                            android:id="@+id/southwestZhaoxiang"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="坐向·星【等级】"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/southwestShuisha"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="宜 ／ 忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/southwestLayout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="形势宜忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="西北"
-                        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                        android:textColor="@color/wuxing_metal"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingLeft="12dp"
-                        android:layout_marginBottom="10dp">
-                        <TextView
-                            android:id="@+id/northwestZhaoxiang"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="坐向·星【等级】"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/northwestShuisha"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="宜 ／ 忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/northwestLayout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="形势宜忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="东北"
-                        android:textSize="@dimen/fs_body" android:lineSpacingExtra="4dp"
-                        android:textColor="@color/wuxing_earth"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingLeft="12dp">
-                        <TextView
-                            android:id="@+id/northeastZhaoxiang"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="坐向·星【等级】"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/northeastShuisha"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="宜 ／ 忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                        <TextView
-                            android:id="@+id/northeastLayout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="形势宜忌"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp"/>
-                    </LinearLayout>
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="坐山起星 · 星定吉凶"
+                        android:textSize="@dimen/fs_caption"
+                        android:textColor="@color/text_secondary" />
                 </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/gold_separator" />
+
+                <TextView
+                    android:id="@+id/duanyuVerdict"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/fs_body"
+                    android:textColor="@color/text_primary"
+                    android:lineSpacingExtra="4dp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
                     android:orientation="vertical"
-                    android:padding="8dp"
-                        android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="山水风水"
-                        android:textSize="@dimen/fs_section"
-                        android:textColor="@color/gold_light"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp" android:lineSpacingExtra="4dp" />
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="10dp"/>
+                    android:padding="10dp"
+                    android:background="@drawable/bg_luck_good">
 
                     <TextView
-                        android:id="@+id/shanshuiFengshui"
+                        android:id="@+id/jifangText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="山水相依，藏风聚气。左青龙右白虎，前朱雀后玄武。山管人丁水管财，看山看水先看来路与去口。"
-                        android:textSize="@dimen/fs_body"
+                        android:textSize="@dimen/fs_note"
                         android:textColor="@color/text_primary"
                         android:lineSpacingExtra="4dp" />
                 </LinearLayout>
@@ -626,192 +256,366 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="8dp"
-                        android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
-                    <LinearLayout
-                        android:id="@+id/yinzhaiToggle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
-                        <TextView
-                            android:id="@+id/yinzhaiArrow"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="▶"
-                            android:textSize="@dimen/fs_lead"
-                            android:textColor="@color/text_accent" android:lineSpacingExtra="4dp" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="阴宅风水"
-                            android:textSize="@dimen/fs_section"
-                            android:textColor="@color/gold_light"
-                            android:textStyle="bold"
-                            android:letterSpacing="0.05"
-                            android:layout_marginLeft="8dp" android:lineSpacingExtra="4dp" />
-                    </LinearLayout>
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="10dp"/>
-                    <LinearLayout
-                        android:id="@+id/yinzhaiContent"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:orientation="vertical"
-                        android:visibility="gone">
-                        <TextView
-                            android:id="@+id/yinzhaiFengshui"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="正在读取方位与形势说明…"
-                            android:textSize="@dimen/fs_body"
-                            android:textColor="@color/text_primary"
-                            android:lineSpacingExtra="4dp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
                     android:orientation="vertical"
                     android:padding="10dp"
-                        android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
+                    android:background="@drawable/bg_luck_bad">
+
                     <TextView
+                        android:id="@+id/xiongfangText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="专业研判"
-                        android:textSize="@dimen/fs_lead"
-                        android:textColor="@color/gold_light"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1" android:lineSpacingExtra="4dp" />
+                        android:textSize="@dimen/fs_note"
+                        android:textColor="@color/text_primary"
+                        android:lineSpacingExtra="4dp" />
                 </LinearLayout>
+            </LinearLayout>
+
+            <!-- ③ 八方游年：左方位徽标，右星吉与宜忌 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/card_background">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="8dp"
-                        android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="八宅吉凶"
+                        android:text="八方游年"
                         android:textSize="@dimen/fs_section"
                         android:textColor="@color/gold_light"
-                        android:layout_marginBottom="4dp"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="6dp"/>
+                        android:letterSpacing="0.08" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="6dp"
-                    android:text="八宅：把房子按坐向分东四宅、西四宅，八方的吉凶由此定。"
-                    android:textSize="@dimen/fs_caption"
-                    android:textColor="@color/text_secondary"
-                    android:lineSpacingExtra="2dp"/>
                     <TextView
-                        android:id="@+id/bazhaiDesc"
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="4dp"/>
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="吉方宜卧门 · 凶方宜厨厕"
+                        android:textSize="@dimen/fs_caption"
+                        android:textColor="@color/text_secondary" />
                 </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="2dp"
+                    android:background="@drawable/gold_separator" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="8dp"
-                        android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="九星飞宫"
-                        android:textSize="@dimen/fs_section"
-                        android:textColor="@color/gold_light"
-                        android:layout_marginBottom="4dp"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="6dp"/>
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="6dp"
-                    android:text="九星：从坐山起游年，飞到八方看出各方的本位星与吉凶。"
-                    android:textSize="@dimen/fs_caption"
-                    android:textColor="@color/text_secondary"
-                    android:lineSpacingExtra="2dp"/>
-                    <TextView
-                        android:id="@+id/jiuxingDesc"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="4dp"/>
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+                    <TextView android:id="@+id/eastBadge" android:layout_width="46dp" android:layout_height="wrap_content" android:gravity="center" android:textSize="@dimen/fs_note" android:textStyle="bold" android:textColor="@color/gold" />
+                    <View android:layout_width="1dp" android:layout_height="30dp" android:background="@color/divider_soft" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp">
+                        <TextView android:id="@+id/eastZhaoxiang" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/fs_body" android:textColor="@color/text_primary" android:textStyle="bold" android:lineSpacingExtra="3dp" />
+                        <TextView android:id="@+id/eastShuisha" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textSize="@dimen/fs_caption" android:textColor="@color/text_primary" android:lineSpacingExtra="2dp" />
+                    </LinearLayout>
                 </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_soft" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="8dp"
-                        android:layout_marginBottom="10dp"
-                    android:background="@drawable/card_background">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+                    <TextView android:id="@+id/southeastBadge" android:layout_width="46dp" android:layout_height="wrap_content" android:gravity="center" android:textSize="@dimen/fs_note" android:textStyle="bold" android:textColor="@color/gold" />
+                    <View android:layout_width="1dp" android:layout_height="30dp" android:background="@color/divider_soft" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp">
+                        <TextView android:id="@+id/southeastZhaoxiang" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/fs_body" android:textColor="@color/text_primary" android:textStyle="bold" android:lineSpacingExtra="3dp" />
+                        <TextView android:id="@+id/southeastShuisha" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textSize="@dimen/fs_caption" android:textColor="@color/text_primary" android:lineSpacingExtra="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_soft" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+                    <TextView android:id="@+id/southBadge" android:layout_width="46dp" android:layout_height="wrap_content" android:gravity="center" android:textSize="@dimen/fs_note" android:textStyle="bold" android:textColor="@color/gold" />
+                    <View android:layout_width="1dp" android:layout_height="30dp" android:background="@color/divider_soft" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp">
+                        <TextView android:id="@+id/southZhaoxiang" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/fs_body" android:textColor="@color/text_primary" android:textStyle="bold" android:lineSpacingExtra="3dp" />
+                        <TextView android:id="@+id/southShuisha" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textSize="@dimen/fs_caption" android:textColor="@color/text_primary" android:lineSpacingExtra="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_soft" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+                    <TextView android:id="@+id/southwestBadge" android:layout_width="46dp" android:layout_height="wrap_content" android:gravity="center" android:textSize="@dimen/fs_note" android:textStyle="bold" android:textColor="@color/gold" />
+                    <View android:layout_width="1dp" android:layout_height="30dp" android:background="@color/divider_soft" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp">
+                        <TextView android:id="@+id/southwestZhaoxiang" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/fs_body" android:textColor="@color/text_primary" android:textStyle="bold" android:lineSpacingExtra="3dp" />
+                        <TextView android:id="@+id/southwestShuisha" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textSize="@dimen/fs_caption" android:textColor="@color/text_primary" android:lineSpacingExtra="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_soft" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+                    <TextView android:id="@+id/westBadge" android:layout_width="46dp" android:layout_height="wrap_content" android:gravity="center" android:textSize="@dimen/fs_note" android:textStyle="bold" android:textColor="@color/gold" />
+                    <View android:layout_width="1dp" android:layout_height="30dp" android:background="@color/divider_soft" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp">
+                        <TextView android:id="@+id/westZhaoxiang" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/fs_body" android:textColor="@color/text_primary" android:textStyle="bold" android:lineSpacingExtra="3dp" />
+                        <TextView android:id="@+id/westShuisha" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textSize="@dimen/fs_caption" android:textColor="@color/text_primary" android:lineSpacingExtra="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_soft" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+                    <TextView android:id="@+id/northwestBadge" android:layout_width="46dp" android:layout_height="wrap_content" android:gravity="center" android:textSize="@dimen/fs_note" android:textStyle="bold" android:textColor="@color/gold" />
+                    <View android:layout_width="1dp" android:layout_height="30dp" android:background="@color/divider_soft" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp">
+                        <TextView android:id="@+id/northwestZhaoxiang" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/fs_body" android:textColor="@color/text_primary" android:textStyle="bold" android:lineSpacingExtra="3dp" />
+                        <TextView android:id="@+id/northwestShuisha" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textSize="@dimen/fs_caption" android:textColor="@color/text_primary" android:lineSpacingExtra="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_soft" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+                    <TextView android:id="@+id/northBadge" android:layout_width="46dp" android:layout_height="wrap_content" android:gravity="center" android:textSize="@dimen/fs_note" android:textStyle="bold" android:textColor="@color/gold" />
+                    <View android:layout_width="1dp" android:layout_height="30dp" android:background="@color/divider_soft" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp">
+                        <TextView android:id="@+id/northZhaoxiang" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/fs_body" android:textColor="@color/text_primary" android:textStyle="bold" android:lineSpacingExtra="3dp" />
+                        <TextView android:id="@+id/northShuisha" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textSize="@dimen/fs_caption" android:textColor="@color/text_primary" android:lineSpacingExtra="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_soft" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+                    <TextView android:id="@+id/northeastBadge" android:layout_width="46dp" android:layout_height="wrap_content" android:gravity="center" android:textSize="@dimen/fs_note" android:textStyle="bold" android:textColor="@color/gold" />
+                    <View android:layout_width="1dp" android:layout_height="30dp" android:background="@color/divider_soft" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp">
+                        <TextView android:id="@+id/northeastZhaoxiang" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/fs_body" android:textColor="@color/text_primary" android:textStyle="bold" android:lineSpacingExtra="3dp" />
+                        <TextView android:id="@+id/northeastShuisha" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textSize="@dimen/fs_caption" android:textColor="@color/text_primary" android:lineSpacingExtra="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ④ 外局形法：格局、四灵、水法 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/card_background">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="八门遁法"
+                        android:text="外局形法"
                         android:textSize="@dimen/fs_section"
                         android:textColor="@color/gold_light"
-                        android:layout_marginBottom="4dp"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05" android:lineSpacingExtra="4dp" />
+                        android:letterSpacing="0.08" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="四灵随坐向而立"
+                        android:textSize="@dimen/fs_caption"
+                        android:textColor="@color/text_secondary" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/gold_separator" />
+
+                <TextView
+                    android:id="@+id/waijuJue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/fs_body"
+                    android:textColor="@color/text_primary"
+                    android:lineSpacingExtra="4dp" />
+
+                <TextView android:id="@+id/beastXuanwu" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:textSize="@dimen/fs_note" android:textColor="@color/text_primary" android:lineSpacingExtra="3dp" />
+                <TextView android:id="@+id/beastQinglong" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textSize="@dimen/fs_note" android:textColor="@color/text_primary" android:lineSpacingExtra="3dp" />
+                <TextView android:id="@+id/beastZhuque" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textSize="@dimen/fs_note" android:textColor="@color/text_primary" android:lineSpacingExtra="3dp" />
+                <TextView android:id="@+id/beastBaihu" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textSize="@dimen/fs_note" android:textColor="@color/text_primary" android:lineSpacingExtra="3dp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="6dp"
+                    android:background="@color/divider_soft" />
+
+                <TextView
+                    android:id="@+id/shuifaInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/fs_note"
+                    android:textColor="@color/text_primary"
+                    android:lineSpacingExtra="4dp" />
+            </LinearLayout>
+
+            <!-- ⑤ 阴宅：折叠，五行断语 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/card_background">
+
+                <LinearLayout
+                    android:id="@+id/shanshuiToggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/shanshuiArrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="▶"
+                        android:textSize="@dimen/fs_caption"
+                        android:textColor="@color/text_accent" />
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="阴宅 · 地理五诀"
+                        android:textSize="@dimen/fs_section"
+                        android:textColor="@color/gold_light"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.08"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/shanshuiContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="10dp">
+
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="@drawable/gold_separator"
-                        android:layout_marginBottom="6dp"/>
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/gold_separator" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="6dp"
-                    android:text="八门：休生开为吉门，死惊伤为凶门，杜景为平；下方给的是方位用法。"
-                    android:textSize="@dimen/fs_caption"
-                    android:textColor="@color/text_secondary"
-                    android:lineSpacingExtra="2dp"/>
                     <TextView
-                        android:id="@+id/bamenDesc"
+                        android:id="@+id/yinzhaiFengshui"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
                         android:textSize="@dimen/fs_body"
-                        android:lineSpacingExtra="4dp"/>
+                        android:textColor="@color/text_primary"
+                        android:lineSpacingExtra="7dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ⑥ 宅断：宅命、分金、元运、总断 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/card_background">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="宅断"
+                        android:textSize="@dimen/fs_section"
+                        android:textColor="@color/gold_light"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.08" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="宅命 · 坐度 · 元运"
+                        android:textSize="@dimen/fs_caption"
+                        android:textColor="@color/text_secondary" />
                 </LinearLayout>
 
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/gold_separator" />
+
+                <TextView
+                    android:id="@+id/zhaiDuanInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/fs_body"
+                    android:textColor="@color/text_primary"
+                    android:lineSpacingExtra="7dp" />
             </LinearLayout>
 
         </LinearLayout>

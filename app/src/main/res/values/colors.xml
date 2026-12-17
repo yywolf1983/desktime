@@ -38,6 +38,9 @@
     <!-- ── 描边 / 分隔 ── -->
     <color name="border_light">#FF4A4A6A</color>
     <color name="border_gold">#FF5A4A2A</color>        <!-- 卡片暗金描边（原字面 #5A4A2A） -->
+    <color name="divider_soft">#1AFFFFFF</color>        <!-- 卡内浅分隔线（罗盘页八方表） -->
+    <color name="bg_luck_good">#1F3FA34D</color>        <!-- 吉方面板淡绿底 -->
+    <color name="bg_luck_bad">#1FE0593B</color>         <!-- 凶方面板淡红底 -->
 
     <!-- ── 状态色 ── -->
     <color name="success">#FF90EE90</color>
