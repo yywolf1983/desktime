@@ -121,11 +121,14 @@ public class DestinyActivity extends android.app.Activity {
         isBalance = (!isStrong && !isWeak);
     }
 
-    /** 他五行对日主的扶抑：比和/生我 +1；我生/我克/克我 −1。 */
+    /** 他五行对日主的扶抑（不对称权重，依《子平真诠》）：
+     *  生我（印）+2 最有力；同我（比劫）+1；
+     *  克我（官杀）-2 最重；我生（食伤）-1 泄；我克（财）-1 耗。 */
     private int relationScore(String wx) {
         if (wx.equals(dayGanWuXing)) return 1;
-        if (DestinyCalculator.isSheng(wx, dayGanWuXing)) return 1;
-        return -1;
+        if (DestinyCalculator.isSheng(wx, dayGanWuXing)) return 2;   // 生我
+        if (DestinyCalculator.isKe(wx, dayGanWuXing)) return -2;   // 克我
+        return -1;                                                  // 我生/我克
     }
 
     private void initViews() {
@@ -531,7 +534,8 @@ public class DestinyActivity extends android.app.Activity {
             case "劫财": patternName = "羊刃格"; break;
             default: patternName = "普通格";
         }
-        String panCi = DestinyCalculator.getPanCi(patternName, isStrong, isWeak, dayGan);
+        String[] ganShiens = new String[]{yGanShen, mGanShen, tGanShen};
+        String panCi = DestinyCalculator.getPanCi(patternName, isStrong, isWeak, dayGan, ganShiens);
         panCiText.setText(panCi);
     }
 

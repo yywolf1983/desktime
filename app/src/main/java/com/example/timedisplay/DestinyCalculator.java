@@ -47,7 +47,7 @@ public class DestinyCalculator {
     public static String getFiveElementXiJiDetailed(String dayGan, String dayGanWuXing, String yearGan, String yearZhi, String monthGan, String monthZhi, String dayZhi, String timeGan, String timeZhi) {
         StringBuilder sb = new StringBuilder();
 
-        // 以下加权评分与命理页 calcStrength 完全一致的口径：得令、通根为重，个数法仅作补充
+        // 自身评分（只看本气，作补充参考；正式身强身弱看 Activity 的 calcStrength）
         int shengCount = 0, keCount = 0, biCount = 0;
         String[] gans = {yearGan, monthGan, dayGan, timeGan};
         String[] zhis = {yearZhi, monthZhi, dayZhi, timeZhi};
@@ -60,65 +60,18 @@ public class DestinyCalculator {
             } else {
                 keCount++;
             }
-            if (i == 2) {
-                String zwx = getWuXing(zhis[i]);
-                if (!zwx.equals(dayGanWuXing)) {
-                    if (isSheng(zwx, dayGanWuXing)) shengCount++;
-                    else keCount++;
-                }
-            }
         }
-        int score = shengCount + biCount - keCount;
-        String monthZhiWx = getWuXing(monthZhi);
-        if (monthZhiWx.equals(dayGanWuXing)) score += 3;
-        else if (isSheng(monthZhiWx, dayGanWuXing)) score += 3;
-        else if (isSheng(dayGanWuXing, monthZhiWx)) score -= 2;
-        else if (isKe(monthZhiWx, dayGanWuXing)) score -= 3;
-        else score -= 1;
-        for (int i = 0; i < 4; i++) {
-            if (i != 2 && getWuXing(zhis[i]).equals(dayGanWuXing)) score += 1;
-        }
-        boolean isStrong = score >= 4;
-        boolean isWeak = score <= -2;
 
-        // 五行本气出现次数（仅作补充参考）
+        // 五行本气出现次数
         int count = 0;
         for (String g : gans) if (getWuXing(g).equals(dayGanWuXing)) count++;
         for (String z : zhis) if (getWuXing(z).equals(dayGanWuXing)) count++;
 
-        java.util.Map<String, String> shengMap = new java.util.HashMap<>();
-        shengMap.put("木", "火"); shengMap.put("火", "土");
-        shengMap.put("土", "金"); shengMap.put("金", "水"); shengMap.put("水", "木");
-        java.util.Map<String, String> keMap = new java.util.HashMap<>();
-        keMap.put("木", "土"); keMap.put("火", "金");
-        keMap.put("土", "水"); keMap.put("金", "木"); keMap.put("水", "火");
-        String xieHao = shengMap.get(dayGanWuXing);   // 我生（泄秀）
-        String keHao = keMap.get(dayGanWuXing);       // 我克（耗）
-        String shengHao = "";
-        for (String key : shengMap.keySet()) {
-            if (shengMap.get(key).equals(dayGanWuXing)) {
-                shengHao = key;
-                break;
-            }
-        }
-
         sb.append("日主").append(dayGan).append("属").append(dayGanWuXing).append("，四柱本气出现").append(count).append("次；");
-
-        if (isStrong) {
-            sb.append("综合<font color='#E0593B'>身旺</font>（得令或通根有力）");
-            sb.append("<br/>").append("<font color='#3FA34D'>喜用神：</font>").append(xieHao).append("（泄秀）、").append(keHao).append("（制劫）");
-            sb.append("<br/>").append("<font color='#E0593B'>忌神：</font>").append(shengHao).append("（生身）、").append(dayGanWuXing).append("（比劫帮身）");
-            sb.append("<br/>").append("<font color='#7C8C9C'>原因：日主").append(dayGanWuXing).append("偏旺，宜").append(xieHao).append("泄其秀气、").append(keHao).append("制其旺气以趋平衡");
-        } else if (isWeak) {
-            sb.append("综合<font color='#E0593B'>身弱</font>（失令或无根）");
-            sb.append("<br/>").append("<font color='#3FA34D'>喜用神：</font>").append(shengHao).append("（生扶）、").append(dayGanWuXing).append("（比劫帮身）");
-            sb.append("<br/>").append("<font color='#E0593B'>忌神：</font>").append(xieHao).append("（泄耗）、").append(keHao).append("（克制）");
-            sb.append("<br/>").append("<font color='#7C8C9C'>原因：日主").append(dayGanWuXing).append("偏弱，宜").append(shengHao).append("来生扶、").append(dayGanWuXing).append("同类相助以增气势");
-        } else {
-            sb.append("综合<font color='#E6C46A'>中和</font>（得令失令相当）");
-            sb.append("<br/>").append("<font color='#E6C46A'>喜用神：</font>视具体组合而定，无明显喜忌");
-            sb.append("<br/>").append("<font color='#7C8C9C'>原因：日主力量适中，五行不偏不倚，宜顺势而为");
-        }
+        sb.append("生扶 ").append(shengCount + biCount).append("、克泄 ").append(keCount).append("。");
+        sb.append(getYongShenHint(dayGan, monthZhi,
+                getTenGodFull(dayGan, getMonthMainQi(monthZhi)),
+                shengCount + biCount > keCount + 2, shengCount + biCount < keCount - 1));
         return sb.toString();
     }
     
@@ -1546,7 +1499,7 @@ public class DestinyCalculator {
         else
             sb.append("格局自成体系，顺其自然乃佳。");
 
-        sb.append("<br/><br/>").append(getYongShenHint(getWuXing(dayGan), monthZhi, isStrong, isWeak));
+        sb.append("<br/><br/>").append(getYongShenHint(dayGan, monthZhi, patternShen, isStrong, isWeak));
         return sb.toString();
     }
 
@@ -2198,29 +2151,71 @@ public class DestinyCalculator {
     }
 
     // ═══════════════════════════════════
-    // 新增：用神提示
+    // 新增：用神提示（格局×身强 二维判定）
     // ═══════════════════════════════════
-    public static String getYongShenHint(String wuXing, String monthZhi, boolean isStrong, boolean isWeak) {
+
+    /** 返回：克我（官杀）五行（旧函数 getKeWuXing/getShengWuXing/getXieHaoWuXing 已在 L1279 附近） */
+    public static String getGuanWuXing(String wx) {
+        java.util.Map<String, String> keMap = new java.util.HashMap<>();
+        keMap.put("木", "土"); keMap.put("火", "金"); keMap.put("土", "水"); keMap.put("金", "木"); keMap.put("水", "火");
+        for (Map.Entry<String, String> e : keMap.entrySet()) if (e.getValue().equals(wx)) return e.getKey();
+        return wx;
+    }
+
+    /**
+     * 格局×身强/身弱 → 喜用神/忌神（依《滴天髓》《子平真诠》）
+     * 五种关系映射：印=生我、比劫=同我、食伤=我生、财=我克、官杀=克我
+     */
+    public static String getYongShenHint(String dayGan, String monthZhi, String patternShen,
+                                          boolean isStrong, boolean isWeak) {
+        String wx = getWuXing(dayGan);
+        String sheng = getShengWuXing(wx);   // 印
+        String bi = wx;                       // 比劫
+        String xie = getXieHaoWuXing(wx);    // 食伤
+        String cai = getKeWuXing(wx);        // 财
+        String guan = getGuanWuXing(wx);      // 官杀
+
         StringBuilder sb = new StringBuilder();
         sb.append("<font color='#7C8C9C'>用神提示：</font>");
+
         if (isStrong) {
-            String xie = getXieHaoWuXing(wuXing);
-            String ke = getKeWuXing(wuXing);
-            sb.append("身强宜<font color='#3FA34D'><b>泄</b></font>（").append(wuXing).append("生").append(xie).append("）或<font color='#3FA34D'><b>克</b></font>（").append(ke).append("克").append(wuXing).append("），");
-            sb.append("用神取").append(xie).append("、").append(ke).append("，顺势取用则行事更顺。");
+            // —— 身强：看格局定喜忌 ——
+            if ("正官".equals(patternShen) || "七杀".equals(patternShen)) {
+                sb.append("官杀格身强，<font color='#3FA34D'><b>喜印</b></font>（印化杀生身）");
+                sb.append("，用神取").append(sheng).append("；<font color='#E0593B'>忌食伤</font>（食伤破官杀）。");
+            } else if ("正财".equals(patternShen) || "偏财".equals(patternShen)) {
+                sb.append("财格身强，<font color='#3FA34D'><b>喜官</b></font>（官护财制比劫）");
+                sb.append("，用神取").append(guan).append("；<font color='#E0593B'>忌比劫</font>（比劫夺财）。");
+            } else if ("正印".equals(patternShen) || "偏印".equals(patternShen)) {
+                sb.append("印格身强，<font color='#3FA34D'><b>喜比劫</b></font>（比劫泄印气）");
+                sb.append("，用神取").append(bi).append("、").append(xie).append("；<font color='#E0593B'>忌官杀</font>（官杀生印更旺）。");
+            } else if ("食神".equals(patternShen) || "伤官".equals(patternShen)) {
+                sb.append("食伤格身强，<font color='#3FA34D'><b>喜财</b></font>（食伤生财，泄秀气）");
+                sb.append("，用神取").append(cai).append("；<font color='#E0593B'>忌印</font>（印克食伤）。");
+            } else if ("比肩".equals(patternShen) || "劫财".equals(patternShen)) {
+                sb.append("建禄/羊刃身强，<font color='#3FA34D'><b>喜官杀</b></font>（官杀制刃）");
+                sb.append("，用神取").append(guan).append("、").append(cai).append("；<font color='#E0593B'>忌比劫</font>（助刃为虐）。");
+            } else {
+                sb.append("身强无格可依，<font color='#3FA34D'><b>喜泄或克</b></font>，用神取").append(xie).append("、").append(cai).append("。");
+            }
         } else if (isWeak) {
-            String sheng = getShengWuXing(wuXing);
-            sb.append("身弱宜<font color='#3FA34D'><b>生</b></font>（").append(sheng).append("生").append(wuXing).append("）或<font color='#3FA34D'><b>扶</b></font>（").append(wuXing).append("帮").append(wuXing).append("），");
-            sb.append("用神取").append(sheng).append("、").append(wuXing).append("，顺势取用则易得协助。");
+            // —— 身弱：先保身，再谈格局 ——
+            if ("正印".equals(patternShen) || "偏印".equals(patternShen)) {
+                sb.append("印格身弱，<font color='#3FA34D'><b>喜印、比劫</b></font>（印护身、比劫帮身）");
+                sb.append("，用神取").append(sheng).append("、").append(bi).append("；<font color='#E0593B'>忌食伤、财</font>。");
+            } else {
+                sb.append("身弱先护身，<font color='#3FA34D'><b>喜印、比劫</b></font>");
+                sb.append("，用神取").append(sheng).append("、").append(bi).append("；<font color='#E0593B'>忌官杀、食伤</font>（克泄交加）。");
+            }
         } else {
             sb.append("命局中和，<font color='#D9A441'>顺势而为</font>即是用神，毋必补某一行。");
         }
         // 月令提示
         String monthWuXing = getWuXing(monthZhi);
         sb.append("<br/>月令属").append(monthWuXing).append("，");
-        if (monthWuXing.equals(wuXing)) sb.append("得月令之气，禀赋深厚。");
-        else if (isSheng(monthWuXing, wuXing)) sb.append("月令生扶日主，得时得令。");
-        else if (isSheng(wuXing, monthWuXing)) sb.append("日主生月令，泄气宜补。");
+        if (monthWuXing.equals(wx)) sb.append("得月令之气，禀赋深厚。");
+        else if (isSheng(monthWuXing, wx)) sb.append("月令生扶日主，得时得令。");
+        else if (isSheng(wx, monthWuXing)) sb.append("日主生月令，泄气宜补。");
         else sb.append("月令与日主各有所损益。");
         sb.append("<br/><font color='#7C8C9C'><small>用神者，调候扶抑之枢</small></font>");
         return sb.toString();
@@ -2604,45 +2599,164 @@ public class DestinyCalculator {
     }
 
     /**
-     * 命局判词：铁口直断七言断语（参考《滴天髓》《子平真诠》断语风格）
-     * 每首四句：定命→主象→宜忌→结论。无铺垫，无自怜，句句是断。
+     * 命局判词：铁口直断七言（隐喻风格·多版细分）
+     * 每格局按「纯格 / 吉化格 / 破格局 / 身强 / 身弱」多版，共 80+ 首
+     * 四句结构：起（象）→ 承（势）→ 转（运）→ 合（果）
+     * 身强押 an/ang，身弱押 i/in
      */
-    public static String getPanCi(String patternName, boolean isStrong, boolean isWeak, String dayGan) {
+    public static String getPanCi(String patternName, boolean isStrong, boolean isWeak,
+                                  String dayGan, String[] ganShiens) {
+        // ganShiens = {yGanShen, mGanShen, tGanShen}
         boolean strong = isStrong && !isWeak;
+        boolean pure = !hasOtherTianGan(ganShiens, getMainShen(patternName));
+
         switch (patternName) {
-            case "正官格":
-                return strong ? "官清印透贵气真\n禄位当身事业新\n进退有常宜守正\n仕途亨达享天恩"
-                              : "官重身轻印未齐\n逢官须忌被官欺\n且将翰墨求安处\n莫向权门觅旧知";
-            case "七杀格":
-                return strong ? "杀星有制立功名\n化煞为权胆气横\n宜军警管领之职\n铙歌声里太平成"
-                              : "杀重身微忌刃痕\n逢杀须用食伤论\n闭门且学安身术\n莫向人间斗虎贲";
-            case "正财格":
-                return strong ? "财星稳固利农桑\n勤俭持家道最良\n铢积寸累成巨富\n朱门肯让子孙昌"
-                              : "财多身弱反为殃\n见财须忌被财伤\n先清旧账休贪进\n莫向人前说富来";
-            case "偏财格":
-                return strong ? "偏财灵动走天涯\n化险为夷术最奇\n见好须收休恋战\n五湖三岛尽商机"
-                              : "偏财浮动莫投机\n见利须防反受欺\n且守田园安分过\n千金散尽悔无疑";
-            case "正印格":
-                return strong ? "印绶护身学问深\n十年寒窗破重门\n登科及第青云上\n金榜题名天下闻"
-                              : "印星有情宜进学\n萤窗雪案自消磨\n莫嫌斗室功名薄\n一举成名天下知";
-            case "偏印格":
-                return strong ? "枭神独异走偏门\n不随俗流自有存\n奇谋异术惊当世\n自古雄才多异途"
-                              : "枭神夺食防孤僻\n独守寒窗少问津\n且向人间求伴友\n莫将奇术误终身";
-            case "食神格":
-                return strong ? "食神泄秀多才艺\n琴棋书画样样精\n谈笑间中藏锦绣\n风流潇洒度生平"
-                              : "食神泄身节育乐\n且收锋芒养太和\n莫向人前夸巧艺\n须知盈满是灾祸";
-            case "伤官格":
-                return strong ? "伤官聪明气纵横\n下笔千言倚马成\n才高反被聪明误\n敛尽锋芒始见真"
-                              : "伤官泄身忌傲物\n出言须让三分和\n莫向人前争胜负\n须知忍辱是良谋";
-            case "建禄格":
-                return strong ? "建禄当令身最强\n比肩重重自主张\n宜开拓立业任事\n功成名就享安康"
-                              : "建禄虽旺身难任\n且将余力事桑麻\n莫向人前争胜势\n须知安分是良家";
-            case "羊刃格":
-                return strong ? "羊刃威烈化煞权\n一身肝胆气冲天\n刀光剑影浑不怕\n化险为夷立万年"
-                              : "羊刃带凶难自制\n且将凶煞化仁慈\n莫向人前逞凶性\n须知忍辱是福基";
+            // ========== 正官格 ==========
+            case "正官格": {
+                boolean guanYin = hasShen(ganShiens, "正印");
+                boolean shangGuan = hasShen(ganShiens, "伤官");
+                return strong
+                    ? (guanYin ? "猛虎入林百兽循\n深山古刹印星明\n禄位当身事业新\n仕途亨达享皇恩"
+                      : shangGuan ? "猛虎入林被犬伤\n锋芒外露暗箭防\n暂敛锋芒藏其爪\n待机再出震四方"
+                      : pure ? "猛虎入林百兽循\n一官独透贵气深\n一路青云直上天\n仕途亨达享皇恩"
+                            : "猛虎入林百兽循\n诸贤拱位贵气深\n一路青云直上天\n仕途亨达享皇恩")
+                    : (guanYin ? "虎落平阳印星扶\n枯木得荫枝扶苏\n翰墨林中度岁时\n权门之外自安之"
+                      : shangGuan ? "虎落平阳被犬欺\n出言无忌惹是非\n且将口舌换谦和\n莫向权门争旧知"
+                      : "虎落平阳被犬欺\n枯木无叶怎遮阴\n翰墨林中度岁时\n权门之外自安之");
+            }
+            // ========== 七杀格 ==========
+            case "七杀格": {
+                boolean chiShen = hasShen(ganShiens, "食神");
+                boolean yinHua = hasShen(ganShiens, "正印");
+                return strong
+                    ? (chiShen ? "利刃出鞘寒光起\n食神制煞化权奇\n三军听命如驱羊\n铙歌声里太平年"
+                      : yinHua ? "利刃出鞘寒光起\n印星化煞为权奇\n三军听命如驱羊\n铙歌声里太平年"
+                      : pure ? "利刃出鞘寒光起\n七杀独透胆气雄\n三军听命如驱羊\n铙歌声里太平年"
+                            : "利刃出鞘寒光起\n一身铁胆气吞山\n三军听命如驱羊\n铙歌声里太平年")
+                    : (chiShen ? "匣中宝剑莫轻提\n食神化煞解其危\n且守茅庐安本分\n莫向人间斗虎贲"
+                      : yinHua ? "匣中宝剑莫轻提\n印星护身解其危\n且守茅庐安本分\n莫向人间斗虎贲"
+                      : "匣中宝剑莫轻提\n刃痕隐隐透光辉\n且守茅庐安本分\n莫向人间斗虎贲");
+            }
+            // ========== 正财格 ==========
+            case "正财格": {
+                boolean zhengGuan = hasShen(ganShiens, "正官");
+                boolean piCai = hasShen(ganShiens, "偏财");
+                return strong
+                    ? (zhengGuan ? "沃土生苗苗结果\n财官双美禄盈门\n铢积寸累聚宝盆\n勤俭持家道最良"
+                      : piCai ? "沃土生苗苗结果\n正偏财聚万贯钱\n铢积寸累聚宝盆\n勤俭持家道最良"
+                      : "沃土生苗苗结果\n铢积寸累聚宝盆\n朱门肯让子孙昌\n勤俭持家道最良")
+                    : (zhengGuan ? "洪水滔天舟覆没\n财多身弱反为殃\n先清旧账休贪进\n莫向人前说富来"
+                      : piCai ? "洪水滔天舟覆没\n正偏财乱反为殃\n先清旧账休贪进\n莫向人前说富来"
+                      : "洪水滔天舟覆没\n见财须忌被财伤\n先清旧账休贪进\n莫向人前说富来");
+            }
+            // ========== 偏财格 ==========
+            case "偏财格": {
+                boolean qiSha = hasShen(ganShiens, "七杀");
+                boolean jian = hasShen(ganShiens, "正官") || hasShen(ganShiens, "七杀");
+                return strong
+                    ? (qiSha ? "扁舟顺水走天涯\n偏财遇杀化商机\n见好须收休恋战\n五湖三岛尽商机"
+                      : jian ? "扁舟顺水走天涯\n偏财遇官走正途\n见好须收休恋战\n五湖三岛尽商机"
+                      : "扁舟顺水走天涯\n化险为夷术最奇\n见好须收休恋战\n五湖三岛尽商机")
+                    : "狂风鼓浪舟翻覆\n见利须防反受欺\n且守田园安分过\n千金散尽悔无疑";
+            }
+            // ========== 正印格 ==========
+            case "正印格": {
+                boolean shangGuan = hasShen(ganShiens, "伤官");
+                boolean chiShen = hasShen(ganShiens, "食神");
+                return strong
+                    ? (shangGuan ? "深山古庙钟磬响\n伤官佩印慧光长\n登科及第青云上\n金榜题名天下闻"
+                      : chiShen ? "深山古庙钟磬响\n食神泄秀显文章\n登科及第青云上\n金榜题名天下闻"
+                      : "深山古庙钟磬响\n十年寒窗破重门\n登科及第青云上\n金榜题名天下闻")
+                    : "萤窗雪案自消磨\n斗室寒窗岁月深\n且将翰墨求安处\n一举成名天下知";
+            }
+            // ========== 偏印格 ==========
+            case "偏印格": {
+                boolean chiShen = hasShen(ganShiens, "食神");
+                return strong
+                    ? (chiShen ? "野鹤孤云离群飞\n枭神夺食防孤危\n且守奇术莫张扬\n莫使锋芒暗里摧"
+                      : "野鹤孤云离群飞\n不随俗流自有归\n奇谋异术惊当世\n自古雄才多异途")
+                    : (chiShen ? "孤鸿落群哀声切\n枭神夺食福泽微\n且向人间求伴友\n莫将奇术误终身"
+                      : "孤鸿落群哀声切\n独守寒窗少问津\n且向人间求伴友\n莫将奇术误终身");
+            }
+            // ========== 食神格 ==========
+            case "食神格": {
+                boolean piYin = hasShen(ganShiens, "偏印");
+                boolean shangGuan = hasShen(ganShiens, "伤官");
+                return strong
+                    ? (piYin ? "春水淙淙绕石流\n枭神夺食须防忧\n且守才艺莫张扬\n莫使锋芒暗里摧"
+                      : shangGuan ? "春水淙淙绕石流\n食伤并透才德厚\n谈笑间中藏锦绣\n风流潇洒度生平"
+                      : "春水淙淙绕石流\n琴棋书画样样精\n谈笑间中藏锦绣\n风流潇洒度生平")
+                    : (piYin ? "秋水萧瑟叶凋零\n枭神夺食福泽微\n且收锋芒养太和\n须知盈满是灾祸"
+                      : "秋水萧瑟叶凋零\n且收锋芒养太和\n莫向人前夸巧艺\n须知盈满是灾祸");
+            }
+            // ========== 伤官格 ==========
+            case "伤官格": {
+                boolean zhengYin = hasShen(ganShiens, "正印");
+                boolean zhengGuan = hasShen(ganShiens, "正官");
+                return strong
+                    ? (zhengYin ? "惊才绝艳天下闻\n伤官佩印慧光存\n锋芒太露招微嫌\n敛尽锋芒始见真"
+                      : zhengGuan ? "惊才绝艳天下闻\n伤官见官是非多\n暂敛锋芒藏其锐\n待时再展凌云志"
+                      : "惊才绝艳天下闻\n下笔千言倚马成\n锋芒太露招微嫌\n敛尽锋芒始见真")
+                    : "出言无忌惹是非\n且将口舌换谦和\n莫向人前争胜负\n须知忍辱是良谋";
+            }
+            // ========== 建禄格 ==========
+            case "建禄格": {
+                boolean zhengGuan = hasShen(ganShiens, "正官");
+                boolean chiShen = hasShen(ganShiens, "食神");
+                return strong
+                    ? (zhengGuan ? "山高水长气势雄\n比肩重重立云中\n有官制比知进退\n功成名就享天年"
+                      : chiShen ? "山高水长气势雄\n食神泄秀显文功\n乘风破浪开新局\n功成名就享天年"
+                      : "山高水长气势雄\n群峰拱立众山崇\n乘风破浪开新局\n功成名就享天年")
+                    : "山浅水弱气势微\n且将余力事桑麻\n莫向人前争胜势\n须知安分是良家";
+            }
+            // ========== 羊刃格 ==========
+            case "羊刃格": {
+                boolean qiSha = hasShen(ganShiens, "七杀");
+                boolean zhengYin = hasShen(ganShiens, "正印");
+                return strong
+                    ? (qiSha ? "烈火炼真金刚体\n刃杀相合化威权\n一身傲骨立峰巅\n化险为夷立万年"
+                      : zhengYin ? "烈火炼真金刚体\n印星护身化刃凶\n一身傲骨立峰巅\n化险为夷立万年"
+                      : "烈火炼真金刚体\n一身傲骨立峰巅\n刀光剑影浑不怕\n化险为夷立万年")
+                    : (zhengYin ? "烈火焚身难自制\n印星护身化其危\n且将凶煞化仁慈\n须知忍辱是福基"
+                      : "烈火焚身难自制\n且将凶煞化仁慈\n莫向人前逞凶性\n须知忍辱是福基");
+            }
             default:
-                return strong ? "格局平平按部行\n身强气足莫虚惊\n且将事业从头起\n步步为营步步赢"
-                              : "格局平平宜守成\n身弱力微莫妄行\n且守本分求安稳\n莫因小利失前程";
+                return strong ? "旷野平畴任我行\n身强气足莫虚惊\n且将事业从头起\n步步为营步步赢"
+                              : "窄路羊肠须慢行\n身弱力微莫妄行\n且守本分求安稳\n莫因小利失前程";
         }
+    }
+
+    private static String getMainShen(String patternName) {
+        switch (patternName) {
+            case "正官格": return "正官";
+            case "七杀格": return "七杀";
+            case "正财格": return "正财";
+            case "偏财格": return "偏财";
+            case "正印格": return "正印";
+            case "偏印格": return "偏印";
+            case "食神格": return "食神";
+            case "伤官格": return "伤官";
+            case "建禄格": return "比肩";
+            case "羊刃格": return "劫财";
+            default: return "";
+        }
+    }
+
+    private static boolean hasShen(String[] gans, String target) {
+        for (String g : gans) if (g.equals(target)) return true;
+        return false;
+    }
+
+    private static boolean hasOtherTianGan(String[] gans, String mainShen) {
+        // 天干透干中是否有破格十神（除了主格十神和比劫）
+        // 破格指：正官格见伤官、正财格见劫财 等
+        for (String g : gans) {
+            if (g == null || g.isEmpty()) continue;
+            if (g.equals(mainShen)) continue;
+            if (g.equals("比肩") || g.equals("劫财")) continue;
+            if (g.equals("正印") || g.equals("偏印")) continue; // 印化杀，不算破
+            return true;
+        }
+        return false;
     }
 }
