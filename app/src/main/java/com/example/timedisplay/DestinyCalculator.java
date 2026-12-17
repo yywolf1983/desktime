@@ -1011,11 +1011,6 @@ public class DestinyCalculator {
         }
         
         sb.append("<br/>月干十神：<font color='#3FA34D'><b>").append(monthShen).append("</b></font>，主事业指引，").append(getTenGodExplanation(monthShen)).append("。");
-        sb.append("<br/><br/>").append(getCareerDirectionDetail(wuXing, monthShen, isStrong, isWeak));
-        sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>");
-        if (isStrong) sb.append("身强宜率众，勿轻动。");
-        else if (isWeak) sb.append("身弱宜借力，先附强门再独立。");
-        else sb.append("守中致用，专一二事即可。");
         return sb.toString();
     }
     
@@ -1032,57 +1027,51 @@ public class DestinyCalculator {
             if (shen.equals("劫财")) hasJieCai = true;
         }
 
-        sb.append("<font color='#7C8C9C'>【财源方位】</font><br/>");
+        sb.append("<font color='#7C8C9C'>财源　</font>");
         switch (wuXing) {
-            case "木": sb.append("财源：<font color='#3FA34D'><b>土</b></font>（地产·农业）。"); break;
-            case "火": sb.append("财源：<font color='#E0593B'><b>金</b></font>（金融·科技）。"); break;
-            case "土": sb.append("财源：<font color='#3E87C2'><b>水</b></font>（商贸·物流）。"); break;
-            case "金": sb.append("财源：<font color='#3FA34D'><b>木</b></font>（文创·教育）。"); break;
-            case "水": sb.append("财源：<font color='#E0593B'><b>火</b></font>（餐饮·能源）。"); break;
+            case "木": sb.append("<font color='#3FA34D'><b>土</b></font>（地产·农业）。"); break;
+            case "火": sb.append("<font color='#E0593B'><b>金</b></font>（金融·科技）。"); break;
+            case "土": sb.append("<font color='#3E87C2'><b>水</b></font>（商贸·物流）。"); break;
+            case "金": sb.append("<font color='#3FA34D'><b>木</b></font>（文创·教育）。"); break;
+            case "水": sb.append("<font color='#E0593B'><b>火</b></font>（餐饮·能源）。"); break;
         }
 
         // 财星配置
-        sb.append("<br/><br/><font color='#7C8C9C'>【财星配置】</font><br/>");
+        sb.append("<br/><font color='#7C8C9C'>财星　</font>");
         if (hasZhengCai && hasPianCai) {
-            sb.append("<font color='#3FA34D'><b>正财</b></font>＋<font color='#F3BA66'><b>偏财</b></font>，正业为本，投资为辅。<br/>");
+            sb.append("<font color='#3FA34D'><b>正财</b></font>＋<font color='#F3BA66'><b>偏财</b></font>，正业为本，投资为辅。");
         } else if (hasZhengCai) {
-            sb.append("<font color='#3FA34D'><b>正财</b></font>：循序积累，宜长线布局。<br/>");
+            sb.append("<font color='#3FA34D'><b>正财</b></font>：循序积累，宜长线布局。");
         } else if (hasPianCai) {
-            sb.append("<font color='#F3BA66'><b>偏财</b></font>：善投机，控风险，见好即收。<br/>");
+            sb.append("<font color='#F3BA66'><b>偏财</b></font>：善投机，控风险，见好即收。");
         } else {
-            sb.append("<font color='#E0593B'>财星不显</font>：宜以一技立身。<br/>");
+            sb.append("<font color='#E0593B'>财星不显</font>：宜以一技立身。");
         }
 
         if (hasBiJian || hasJieCai) {
-            sb.append("命带<font color='#F3BA66'>比肩/劫财</font>，财恐分夺，");
+            sb.append("<br/><font color='#7C8C9C'>比劫　</font>财恐分夺，");
             if (isStrong) sb.append("身强可任，宜合伙共财。");
             else sb.append("身弱财来复去，宜防借贷之讼。");
-            sb.append("<br/>");
         }
 
-        sb.append("<br/><font color='#7C8C9C'>【担财能力】</font><br/>");
+        sb.append("<br/><font color='#7C8C9C'>担财　</font>");
         if (isStrong) {
-            sb.append("<font color='#3FA34D'><b>身强能担财</b></font>：宜积极开源。<br/>");
+            sb.append("<font color='#3FA34D'><b>身强能担财</b></font>：宜积极开源。");
         } else if (isWeak) {
-            sb.append("<font color='#E0593B'><b>身弱慎财</b></font>：宜稳健守成。<br/>");
+            sb.append("<font color='#E0593B'><b>身弱慎财</b></font>：宜稳健守成。");
         } else {
-            sb.append("<font color='#E6C46A'><b>中和担财</b></font>：宜量入为出。<br/>");
+            sb.append("<font color='#E6C46A'><b>中和担财</b></font>：宜量入为出。");
         }
 
-        // 求财方位与时机
-        sb.append("<br/><font color='#7C8C9C'>【求财方位】</font>　");
+        // 求财方位
+        sb.append("<br/><font color='#7C8C9C'>方位　</font>");
         switch (wuXing) {
-            case "木": sb.append("求财旺方：<font color='#3FA34D'><b>中央·东北·西南</b></font>。"); break;
-            case "火": sb.append("求财旺方：<font color='#E0593B'><b>西方·西北</b></font>。"); break;
-            case "土": sb.append("求财旺方：<font color='#3E87C2'><b>北方</b></font>。"); break;
-            case "金": sb.append("求财旺方：<font color='#3FA34D'><b>东方·东南</b></font>。"); break;
-            case "水": sb.append("求财旺方：<font color='#E0593B'><b>南方</b></font>。"); break;
+            case "木": sb.append("<font color='#3FA34D'><b>中央·东北·西南</b></font>。"); break;
+            case "火": sb.append("<font color='#E0593B'><b>西方·西北</b></font>。"); break;
+            case "土": sb.append("<font color='#3E87C2'><b>北方</b></font>。"); break;
+            case "金": sb.append("<font color='#3FA34D'><b>东方·东南</b></font>。"); break;
+            case "水": sb.append("<font color='#E0593B'><b>南方</b></font>。"); break;
         }
-        sb.append("<br/><br/>").append(getWealthStyleDetail(wuXing, isStrong, isWeak));
-        sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>");
-        if (isStrong) sb.append("身强宜多元，守主副两线。");
-        else if (isWeak) sb.append("身弱勿投机，先清旧账，慎借贷。");
-        else sb.append("量入为出，先存后投。");
         return sb.toString();
     }
     
@@ -1107,15 +1096,13 @@ public class DestinyCalculator {
         }
         sb.append("<br/>更合拍的伴侣：性格").append(isYangGan(dayGan) ? "阴柔温润" : "刚健爽朗").append("，能互补亦各自舒展。");
         sb.append("<br/><br/>").append(getPeachBlossomAnalysis(yearZhi, monthZhi, dayZhi, timeZhi));
-        sb.append("<br/><br/><font color='#7C8C9C'>【一条动作】</font><br/>")
-          .append("宜坦诚沟通，勿猜忌。");
         return sb.toString();
     }
     
     public static String getHealthAnalysisRich(String wuXing, int shengCount, int keCount, int biCount) {
         StringBuilder sb = new StringBuilder();
 
-        sb.append("<font color='#7C8C9C'>【脏腑对应】</font><br/>");
+        sb.append("<font color='#7C8C9C'>脏腑　</font>");
         switch (wuXing) {
             case "木": sb.append("属木主<font color='#3FA34D'><b>肝·胆·筋·目</b></font>，情绪易伤肝。<br/>"); break;
             case "火": sb.append("属火主<font color='#E0593B'><b>心·小肠·脉·舌</b></font>，过劳易伤心。<br/>"); break;
@@ -1124,34 +1111,8 @@ public class DestinyCalculator {
             case "水": sb.append("属水主<font color='#3E87C2'><b>肾·膀胱·骨·耳</b></font>，惊恐过劳伤肾。<br/>"); break;
         }
 
-        // 五行失衡专项预警
-        sb.append("<br/><font color='#7C8C9C'>【失衡预警】</font><br/>");
-        if (keCount > shengCount + biCount + 1) {
-            sb.append("<font color='#E0593B'>克伐偏重</font>，正气逊弱。<br/>");
-            switch (wuXing) {
-                case "木": sb.append("肝气郁结，宜疏肝理气，戒熬夜动怒。"); break;
-                case "火": sb.append("心气不足，宜养心安神，戒过劳亢奋。"); break;
-                case "土": sb.append("脾胃虚弱，宜温补健运，戒生冷暴食。"); break;
-                case "金": sb.append("肺气虚损，宜补肺固表，戒悲忧伤神。"); break;
-                case "水": sb.append("肾元不固，宜温补肾阳，戒惊恐过劳。"); break;
-            }
-            sb.append("<br/>");
-        } else if (shengCount + biCount > keCount + 1) {
-            sb.append("<font color='#F3BA66'>生扶偏旺</font>，正气易壅。<br/>");
-            switch (wuXing) {
-                case "木": sb.append("肝木过亢，宜平肝清热，节酒辛。"); break;
-                case "火": sb.append("心火偏亢，宜清心降火，少熬夜。"); break;
-                case "土": sb.append("脾土壅滞，宜健脾化湿，节甘腻。"); break;
-                case "金": sb.append("肺金过燥，宜润肺生津，多饮啜。"); break;
-                case "水": sb.append("肾水泛溢，宜温阳化水，节咸寒。"); break;
-            }
-            sb.append("<br/>");
-        } else {
-            sb.append("<font color='#3FA34D'>五行停匀</font>，脏腑协和，宜谨日常之养。<br/>");
-        }
-
         // 养生宜忌
-        sb.append("<br/><font color='#7C8C9C'>【养生宜忌】</font><br/>");
+        sb.append("<br/>");
         switch (wuXing) {
             case "木":
                 sb.append("<font color='#3FA34D'>宜：</font>青蔬（菠·芹·猕猴桃）、酸养肝、晨舒、踏青<br/>");
@@ -1174,8 +1135,6 @@ public class DestinyCalculator {
                 sb.append("<font color='#E0593B'>忌：</font>惊·劳·生冷·久立<br/>");
                 sb.append("<font color='#D9A441'>穴：</font>涌泉·肾俞·太溪"); break;
         }
-
-        sb.append("<br/><br/>").append(getSeasonHealthDetail(wuXing));
         return sb.toString();
     }
     
@@ -1183,36 +1142,36 @@ public class DestinyCalculator {
                                                  String yearZhi, String monthZhi, String dayZhi, String timeZhi) {
         StringBuilder sb = new StringBuilder();
 
-        sb.append("<font color='#7C8C9C'>【社交特质】</font><br/>");
+        sb.append("<font color='#7C8C9C'>性情　</font>");
         switch (wuXing) {
-            case "木": sb.append("诚悫重情，持守准绳。<br/>"); break;
-            case "火": sb.append("热忱善交，喜自表见。<br/>"); break;
-            case "土": sb.append("敦厚守信，沉稳可托。<br/>"); break;
-            case "金": sb.append("尚义重然，刚毅能断。<br/>"); break;
-            case "水": sb.append("善体人意，圆转随时。<br/>"); break;
+            case "木": sb.append("诚悫重情，持守准绳。"); break;
+            case "火": sb.append("热忱善交，喜自表见。"); break;
+            case "土": sb.append("敦厚守信，沉稳可托。"); break;
+            case "金": sb.append("尚义重然，刚毅能断。"); break;
+            case "水": sb.append("善体人意，圆转随时。"); break;
         }
 
-        sb.append("<br/><font color='#7C8C9C'>【强弱影响】</font><br/>");
+        sb.append("<br/>");
         if (isStrong) {
-            sb.append("身强：宜兼听，毋专断。<br/>");
+            sb.append("身强宜兼听，毋专断。");
         } else if (isWeak) {
-            sb.append("身弱：宜多交良师益友。<br/>");
+            sb.append("身弱宜多交良师益友。");
         } else {
-            sb.append("中和：进退有节。<br/>");
+            sb.append("中和进退有节。");
         }
 
-        sb.append("<br/><font color='#7C8C9C'>【贵人方位】</font><br/>");
-        sb.append(getDirectionAdvice(wuXing)).append("方最旺，广交宜趋此向。<br/>");
+        sb.append("<br/><font color='#7C8C9C'>贵人　</font>")
+          .append(getDirectionAdvice(wuXing)).append("方最旺，合作首选属");
         switch (wuXing) {
-            case "木": sb.append("合作首选：属<font color='#3FA34D'><b>水</b></font>与属<font color='#3FA34D'><b>木</b></font>之人。"); break;
-            case "火": sb.append("合作首选：属<font color='#3FA34D'><b>木</b></font>与属<font color='#3FA34D'><b>火</b></font>之人。"); break;
-            case "土": sb.append("合作首选：属<font color='#3FA34D'><b>火</b></font>与属<font color='#3FA34D'><b>土</b></font>之人。"); break;
-            case "金": sb.append("合作首选：属<font color='#3FA34D'><b>土</b></font>与属<font color='#3FA34D'><b>金</b></font>之人。"); break;
-            case "水": sb.append("合作首选：属<font color='#3FA34D'><b>金</b></font>与属<font color='#3FA34D'><b>水</b></font>之人。"); break;
+            case "木": sb.append("<font color='#3FA34D'><b>水</b></font>、<font color='#3FA34D'><b>木</b></font>"); break;
+            case "火": sb.append("<font color='#3FA34D'><b>木</b></font>、<font color='#3FA34D'><b>火</b></font>"); break;
+            case "土": sb.append("<font color='#3FA34D'><b>火</b></font>、<font color='#3FA34D'><b>土</b></font>"); break;
+            case "金": sb.append("<font color='#3FA34D'><b>土</b></font>、<font color='#3FA34D'><b>金</b></font>"); break;
+            case "水": sb.append("<font color='#3FA34D'><b>金</b></font>、<font color='#3FA34D'><b>水</b></font>"); break;
         }
+        sb.append("之人。");
 
         sb.append("<br/>属").append(zodiac).append("，与三合局之人契合。");
-        sb.append("<br/><br/>").append(getTianYiGuiRenAnalysis(dayGan, yearZhi, monthZhi, dayZhi, timeZhi));
         return sb.toString();
     }
     
@@ -1390,12 +1349,15 @@ public class DestinyCalculator {
                 String tenGod = getTenGodFull(dayGan, stem);
                 String wuXing = getWuXing(stem);
                 sb.append(stem).append(wuXing).append("(").append(role).append("·").append(tenGod).append(")");
-                if (j < stems.length - 1) sb.append("、");
+                if (j == 0 && stems.length > 1) {
+                    // 本气独占一行，中气余气另起一行，避免长句在括号处折行
+                    sb.append("<br/>");
+                } else if (j > 0 && j < stems.length - 1) {
+                    sb.append("、");
+                }
             }
             sb.append("<br/>");
         }
-        sb.append("<br/><font color='#7C8C9C'><i>※ 本气为地支主气，中气余气为暗藏力量，藏干十神代表隐性特质</i></font>");
-        sb.append("<br/><br/>").append(getHiddenStemTransparency(dayGan, yearGan, monthGan, timeGan, yearZhi, monthZhi, dayZhi, timeZhi));
         return sb.toString();
     }
 
@@ -1487,19 +1449,6 @@ public class DestinyCalculator {
             default:
                 sb.append("格局清正，气平和，宜顺势，展所长。");
         }
-
-        // 是否破格提示
-        sb.append("<br/><font color='#7C8C9C'>格局评语：</font>");
-        if (isStrong && (patternShen.equals("正官") || patternShen.equals("七杀")))
-            sb.append("身强官杀旺，威权在手，格局有力。");
-        else if (isWeak && (patternShen.equals("正印") || patternShen.equals("偏印")))
-            sb.append("印绶护身，弱中有靠，格局有情。");
-        else if (isStrong && (patternShen.equals("食神") || patternShen.equals("伤官")))
-            sb.append("身强食伤泄秀，才华得展，格局流通。");
-        else
-            sb.append("格局自成体系，顺其自然乃佳。");
-
-        sb.append("<br/><br/>").append(getYongShenHint(dayGan, monthZhi, patternShen, isStrong, isWeak));
         return sb.toString();
     }
 
@@ -1523,7 +1472,7 @@ public class DestinyCalculator {
 
         sb.append("<font color='#E0593B'><b>祖上 · 年柱</b></font> ").append(yearGan).append(yearZhi).append("<br/>");
         sb.append("年干").append(yearGan).append("为").append(yShen).append("：").append(getSixRelDesc(yShen, "祖上")).append("<br/>");
-        sb.append("年支藏").append(yZhiMainQi).append("(").append(yZhiShen).append(")：").append(getSixRelDesc(yZhiShen, "祖荫")).append("<br/><br/>");
+        sb.append("年支藏").append(yZhiMainQi).append("(").append(yZhiShen).append(")：").append(getSixRelDesc(yZhiShen, "祖荫")).append("<br/>");
 
         // 月柱 → 父母/兄弟
         String mShen = getTenGodFull(dayGan, monthGan);
@@ -1532,7 +1481,7 @@ public class DestinyCalculator {
 
         sb.append("<font color='#3FA34D'><b>父母 · 月柱</b></font> ").append(monthGan).append(monthZhi).append("<br/>");
         sb.append("月干").append(monthGan).append("为").append(mShen).append("：").append(getSixRelDesc(mShen, "父母")).append("<br/>");
-        sb.append("月支藏").append(mZhiMainQi).append("(").append(mZhiShen).append(")：").append(getSixRelDesc(mZhiShen, "手足")).append("<br/><br/>");
+        sb.append("月支藏").append(mZhiMainQi).append("(").append(mZhiShen).append(")：").append(getSixRelDesc(mZhiShen, "手足")).append("<br/>");
 
         // 日支 → 配偶
         String dZhiMainQi = getHiddenStems(dayZhi).length > 0 ? getHiddenStems(dayZhi)[0] : dayZhi;
@@ -1541,7 +1490,6 @@ public class DestinyCalculator {
 
         sb.append("<font color='#D9A441'><b>配偶 · 日支</b></font> ").append(dayZhi).append("<br/>");
         sb.append("配偶宫").append(dayZhi).append("（属").append(dayZodiac).append("）藏").append(dZhiMainQi).append("(").append(dZhiShen).append(")：").append(getSixRelDesc(dZhiShen, "配偶")).append("<br/>");
-        sb.append(getSpouseDetail(dayZhi, dZhiShen)).append("<br/><br/>");
 
         // 时柱 → 子女
         String tShen = getTenGodFull(dayGan, timeGan);
@@ -1624,7 +1572,7 @@ public class DestinyCalculator {
                 for (String[] lh : liuHe) {
                     if (lh[0].equals(z1) && lh[1].equals(z2)) {
                         sb.append("").append(labels[i]).append(z1).append("与").append(labels[j]).append(z2).append("<font color='#3FA34D'><b>六合</b></font>");
-                        sb.append(" — 关系和谐，互相吸引，有天然默契<br/>");
+                        sb.append("<br/>");
                         hasRel = true;
                     }
                 }
@@ -1632,7 +1580,7 @@ public class DestinyCalculator {
                 for (String[] lc : liuChong) {
                     if (lc[0].equals(z1) && lc[1].equals(z2)) {
                         sb.append("").append(labels[i]).append(z1).append("与").append(labels[j]).append(z2).append("<font color='#E0593B'><b>六冲</b></font>");
-                        sb.append(" — 对冲激荡，变化多端，宜以柔克刚<br/>");
+                        sb.append("<br/>");
                         hasRel = true;
                     }
                 }
@@ -1645,7 +1593,7 @@ public class DestinyCalculator {
             if (z.equals("辰") || z.equals("午") || z.equals("酉") || z.equals("亥")) {
                 for (int j = i + 1; j < 4; j++) {
                     if (zhis[j].equals(z)) {
-                        sb.append("").append(labels[i]).append("与").append(labels[j]).append("同为").append(z).append("，<font color='#F3BA66'><b>自刑</b></font> — 内心纠结，自我矛盾，需豁达<br/>");
+                        sb.append("").append(labels[i]).append("与").append(labels[j]).append("同为").append(z).append("，<font color='#F3BA66'><b>自刑</b></font><br/>");
                         hasRel = true;
                     }
                 }
@@ -1655,10 +1603,6 @@ public class DestinyCalculator {
         if (!hasRel) {
             sb.append("<font color='#7C8C9C'>四支无合冲刑害，气场平和独立，各柱有序，利独进。</font>");
         }
-
-        sb.append("<br/><font color='#7C8C9C'><i>※ 合则融洽助力，冲则动荡变化，刑则纠结烦恼。知晓关系，便能趋吉避凶</i></font>");
-        sb.append("<br/><br/>").append(getHalfCombineAnalysis(yearZhi, monthZhi, dayZhi, timeZhi));
-        sb.append("<br/>").append(getXiangHaiAnalysis(yearZhi, monthZhi, dayZhi, timeZhi));
         return sb.toString();
     }
 

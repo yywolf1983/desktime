@@ -494,9 +494,8 @@ public class DestinyActivity extends android.app.Activity {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < 4; i++) {
             sb.append("<font color='#E6C46A'><b>").append(names[i]).append("柱</b></font> ").append(pillarStrs[i]).append("<br/>");
-            sb.append(meanings[i]).append("<br/>");
-            sb.append("<font color='#7C8C9C'>").append(DestinyCalculator.getPillarRichDetail(dayGan, pillars[i][0], pillars[i][1], names[i])).append("</font>");
-            if (i < 3) sb.append("<br/><br/>");
+            sb.append(meanings[i]);
+            if (i < 3) sb.append("<br/>");
         }
         setHtmlText(pillarsDetailText, sb.toString());
     }
@@ -574,8 +573,17 @@ public class DestinyActivity extends android.app.Activity {
 
     private void setHtmlText(TextView tv, String html) {
         if (tv != null) {
-            tv.setText(Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY));
+            tv.setText(Html.fromHtml(breakAfterSentence(html), Html.FROM_HTML_MODE_LEGACY));
         }
+    }
+
+    /**
+     * 句读断行：每句完结处换行，避免多句挤在一行中途折行。
+     * 已带 &lt;br/&gt; 或已到段末的位置不再重复断行。
+     */
+    private static String breakAfterSentence(String html) {
+        if (html == null || !html.contains("。")) return html;
+        return html.replaceAll("。((?:</[^>]+>)*)(?!<br|\\z)", "。$1<br/>");
     }
 
     private String colorSpan(String text, int color) {
